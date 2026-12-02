@@ -1065,19 +1065,37 @@ if (resetBtn) {
   }
 
 
-  /* === V23 LAZY-LOADED GOOGLE TRANSLATE SWITCHER === */
-  function readGoogTransCookie() {
-    var m = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
-    if (!m) return "";
-    var val = decodeURIComponent(m[1] || "");
-    var parts = val.split("/");
-    return parts.length >= 3 ? parts[2] : "";
+  /* === V23 AUTOMATIC BROWSER-LANGUAGE GOOGLE TRANSLATE SWITCHER === */
+  var GT_EU24 = "bg,cs,da,de,el,en,es,et,fi,fr,ga,hr,hu,it,lt,lv,mt,nl,pl,pt,ro,sk,sl,sv";
+  var GT_EU24_SET = {};
+  GT_EU24.split(",").forEach(function (c) { GT_EU24_SET[c] = true; });
+  var GT_PREF_KEY = "ga_gt_pref_v1";
+
+  function getPageLang() {
+    var raw = (document.documentElement.lang || "en").toLowerCase().split("-")[0];
+    return raw === "nl" ? "nl" : "en";
   }
 
-  function setGoogTransCookie(lang) {
+  function getBrowserLang() {
+    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    return String(nav).toLowerCase().split("-")[0].trim();
+  }
+
+  function readGtPref() {
+    try { return localStorage.getItem(GT_PREF_KEY) || ""; } catch (e) { return ""; }
+  }
+
+  function writeGtPref(val) {
+    try {
+      if (val) localStorage.setItem(GT_PREF_KEY, val);
+      else localStorage.removeItem(GT_PREF_KEY);
+    } catch (e) {}
+  }
+
+  function setGoogTransCookie(targetLang, sourceLang) {
     var host = window.location.hostname || "";
-    var val = lang ? "/auto/" + lang : "";
-    var exp = lang ? "" : "; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+    var val = targetLang ? "/" + (sourceLang || "en") + "/" + targetLang : "";
+    var exp = targetLang ? "" : "; expires=Thu, 01 Jan 1970 00:00:00 GMT";
     document.cookie = "googtrans=" + val + exp + "; path=/; SameSite=Lax";
     if (host && host.indexOf(".") !== -1) {
       document.cookie = "googtrans=" + val + exp + "; path=/; domain=." + host.replace(/^www\./, "") + "; SameSite=Lax";
@@ -1087,7 +1105,7 @@ if (resetBtn) {
     }
   }
 
-  function loadGoogleTranslateScript() {
+  function loadGoogleTranslateScript(pageLang) {
     if (window.__gtScriptLoaded) return;
     window.__gtScriptLoaded = true;
     var hostDiv = document.getElementById("google_translate_element");
@@ -1101,8 +1119,8 @@ if (resetBtn) {
     window.googleTranslateElementInit = function () {
       if (!window.google || !window.google.translate) return;
       new window.google.translate.TranslateElement({
-        pageLanguage: document.documentElement.lang || "en",
-        includedLanguages: "en,nl,fr,de,it,es,pl,pt,sv,da,ro,cs,el,hu",
+        pageLanguage: pageLang,
+        includedLanguages: GT_EU24,
         autoDisplay: false
       }, "google_translate_element");
     };
@@ -1113,23 +1131,52 @@ if (resetBtn) {
   }
 
   function setupGoogleTranslate() {
+    var pageLang = getPageLang();
+    var browserLang = getBrowserLang();
+    var pref = readGtPref();
+    var activeTarget = "";
+
+    if (pref === "orig") {
+      setGoogTransCookie("", pageLang);
+      activeTarget = "";
+    } else if (pref && GT_EU24_SET[pref]) {
+      if (pref === pageLang) {
+        setGoogTransCookie("", pageLang);
+        activeTarget = "";
+      } else {
+        setGoogTransCookie(pref, pageLang);
+        activeTarget = pref;
+        loadGoogleTranslateScript(pageLang);
+      }
+    } else {
+      if (browserLang && GT_EU24_SET[browserLang] && browserLang !== pageLang) {
+        setGoogTransCookie(browserLang, pageLang);
+        activeTarget = browserLang;
+        loadGoogleTranslateScript(pageLang);
+      } else {
+        setGoogTransCookie("", pageLang);
+        activeTarget = "";
+      }
+    }
+
     var sel = document.getElementById("siteLangSelect");
-    var activeLang = readGoogTransCookie();
     if (sel) {
-      if (activeLang) sel.value = activeLang;
+      sel.value = activeTarget;
       sel.addEventListener("change", function () {
         var chosen = sel.value || "";
-        setGoogTransCookie(chosen);
         if (!chosen) {
-          window.location.reload();
-          return;
+          writeGtPref("orig");
+          setGoogTransCookie("", pageLang);
+        } else {
+          writeGtPref(chosen);
+          if (chosen === pageLang) {
+            setGoogTransCookie("", pageLang);
+          } else {
+            setGoogTransCookie(chosen, pageLang);
+          }
         }
-        loadGoogleTranslateScript();
         window.location.reload();
       });
-    }
-    if (activeLang) {
-      loadGoogleTranslateScript();
     }
   }
   /* === END V23 GOOGLE TRANSLATE SWITCHER === */
