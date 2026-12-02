@@ -670,7 +670,7 @@
           '<img class="babel-flag-img" src="' + esc(item.file) + '" alt="' + esc(nm) + '" loading="lazy" width="60" height="40"/>' +
         '</span>' +
         '<span class="babel-flag-meta">' +
-          '<span class="babel-flag-name">' + esc(nm) + '</span>' +
+          '<span class="babel-flag-name notranslate" translate="no">' + esc(nm) + '</span>' +
           (badgeText ? '<span class="babel-flag-badge">' + esc(badgeText) + '</span>' : "") +
         '</span>' +
         '<span class="babel-flag-plus" aria-hidden="true">+</span>' +
