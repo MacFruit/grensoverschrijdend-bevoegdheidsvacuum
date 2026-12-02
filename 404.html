@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Page Moved — grensarbeid.org</title>
+  <meta name="robots" content="noindex"/>
+  <link rel="stylesheet" href="/assets/site.css"/>
+  <script>
+    (function () {
+      var p = (window.location.pathname || "").toLowerCase();
+      var target = null;
+      if (p.indexOf("home_int") !== -1 || p.indexOf("patronen") !== -1) target = "/eu/patterns.html";
+      else if (p.indexOf("doc_0") !== -1 || p.indexOf("eu_nomad") !== -1) target = "/eu/proposal.html";
+      else if (p.indexOf("doc_a") !== -1) target = "/nl/overzicht.html";
+      else if (p.indexOf("doc_b") !== -1) target = "/nl/feitenregister.html";
+      else if (p.indexOf("doc_c") !== -1) target = "/nl/organisaties.html";
+      else if (p.indexOf("doc_d") !== -1) target = "/nl/rechten-en-blokkades.html";
+      else if (p.indexOf("doc_e") !== -1 || p.indexOf("download") !== -1) target = "/eu/downloads.html";
+      else if (p.indexOf("kaart") !== -1 || p.indexOf("map") !== -1) target = "/eu/countries.html";
+      if (target) window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main class="page-main" style="max-width:680px;margin:4rem auto;padding:1.5rem;text-align:center;">
+    <span class="eyebrow" translate="no">grensarbeid.org</span>
+    <h1>Page Not Found or Moved</h1>
+    <p>The address you opened may have moved to the updated Eight Scales &amp; Cross-Border Audit structure.</p>
+    <p style="margin-top:1.5rem;">
+      <a class="primary-cta" href="/index.html">Return to Start &rarr;</a>
+      <a class="secondary-cta" href="/eu/patterns.html" style="margin-left:0.5rem;">Open Eight Scales &rarr;</a>
+    </p>
+  </main>
+</body>
+</html>
