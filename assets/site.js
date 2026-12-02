@@ -1181,7 +1181,243 @@ if (resetBtn) {
   }
   /* === END V23 GOOGLE TRANSLATE SWITCHER === */
 
+
+  /* === V23 WEB SPEECH AUDIO READER === */
+  function setupSiteAudioReader() {
+    var btn = document.getElementById("siteAudioBtn");
+    if (!btn) return;
+    if (!("speechSynthesis" in window) || typeof window.SpeechSynthesisUtterance !== "function") {
+      btn.style.display = "none";
+      return;
+    }
+
+    var synth = window.speechSynthesis;
+    var RATE_KEY = "ga_tts_rate_v1";
+    var rates = [0.9, 1.0, 1.15, 1.3];
+    var currentRate = 1.0;
+    try {
+      var savedRate = parseFloat(localStorage.getItem(RATE_KEY) || "1.0");
+      if (rates.indexOf(savedRate) !== -1) currentRate = savedRate;
+    } catch (e) {}
+
+    var chunks = [];
+    var idx = 0;
+    var isActive = false;
+    var isPaused = false;
+    var bar = null;
+    var playBtn = null;
+    var rateBtn = null;
+    var progEl = null;
+
+    function detectSpeechLang2() {
+      var m = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
+      if (m) {
+        var parts = decodeURIComponent(m[1] || "").split("/");
+        if (parts.length >= 3 && parts[2]) {
+          return parts[2].toLowerCase().slice(0, 2);
+        }
+      }
+      var docLang = (document.documentElement.lang || "en").toLowerCase().slice(0, 2);
+      return docLang === "nl" ? "nl" : "en";
+    }
+
+    function pickVoice(lang2) {
+      var voices = synth.getVoices ? synth.getVoices() : [];
+      if (!voices || !voices.length) return null;
+      var exact = null;
+      var fallback = null;
+      for (var i = 0; i < voices.length; i++) {
+        var v = voices[i];
+        var vl = (v.lang || "").toLowerCase();
+        if (vl.indexOf(lang2) === 0) {
+          if (!fallback) fallback = v;
+          if ((lang2 === "nl" && vl === "nl-nl") || (lang2 === "en" && (vl === "en-gb" || vl === "en-us"))) {
+            exact = v;
+            break;
+          }
+        }
+      }
+      return exact || fallback;
+    }
+
+    function extractMainText() {
+      var mainEl = document.querySelector("main") || document.body;
+      var clone = mainEl.cloneNode(true);
+      var rm = clone.querySelectorAll("script,style,nav,footer,svg,button,.sr-only,[hidden]");
+      for (var i = 0; i < rm.length; i++) {
+        if (rm[i].parentNode) rm[i].parentNode.removeChild(rm[i]);
+      }
+      var raw = (clone.innerText || clone.textContent || "").replace(/\s+/g, " ").trim();
+      if (!raw) return [];
+      var sentences = raw.match(/[^.!?\n]+[.!?]+|[^.!?\n]+$/g) || [raw];
+      var out = [];
+      var buf = "";
+      for (var j = 0; j < sentences.length; j++) {
+        var s = sentences[j].trim();
+        if (!s) continue;
+        if (buf && (buf.length + 1 + s.length) > 320) {
+          out.push(buf);
+          buf = s;
+        } else {
+          buf = buf ? (buf + " " + s) : s;
+        }
+        if (buf.length >= 220) {
+          out.push(buf);
+          buf = "";
+        }
+      }
+      if (buf) out.push(buf);
+      return out;
+    }
+
+    function ensureBar() {
+      if (bar) return;
+      bar = document.createElement("div");
+      bar.id = "siteAudioBar";
+      bar.className = "site-audio-bar notranslate";
+      bar.setAttribute("translate", "no");
+      bar.setAttribute("role", "region");
+      bar.setAttribute("aria-label", "Audio reader controls");
+      bar.hidden = true;
+
+      playBtn = document.createElement("button");
+      playBtn.type = "button";
+      playBtn.className = "site-audio-ctrl";
+      playBtn.textContent = "⏯";
+      playBtn.setAttribute("aria-label", "Play or pause");
+      playBtn.addEventListener("click", togglePause);
+
+      var stopBtn = document.createElement("button");
+      stopBtn.type = "button";
+      stopBtn.className = "site-audio-ctrl";
+      stopBtn.textContent = "⏹";
+      stopBtn.setAttribute("aria-label", "Stop reading");
+      stopBtn.addEventListener("click", stopReading);
+
+      rateBtn = document.createElement("button");
+      rateBtn.type = "button";
+      rateBtn.className = "site-audio-ctrl site-audio-rate";
+      rateBtn.textContent = currentRate + "x";
+      rateBtn.setAttribute("aria-label", "Reading speed");
+      rateBtn.addEventListener("click", cycleRate);
+
+      progEl = document.createElement("span");
+      progEl.className = "site-audio-progress";
+      progEl.textContent = "0 / 0";
+
+      var closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "site-audio-ctrl";
+      closeBtn.textContent = "✕";
+      closeBtn.setAttribute("aria-label", "Close audio bar");
+      closeBtn.addEventListener("click", stopReading);
+
+      bar.appendChild(playBtn);
+      bar.appendChild(stopBtn);
+      bar.appendChild(rateBtn);
+      bar.appendChild(progEl);
+      bar.appendChild(closeBtn);
+      document.body.appendChild(bar);
+    }
+
+    function updateUi() {
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+      if (isActive) btn.classList.add("is-active");
+      else btn.classList.remove("is-active");
+      if (bar) bar.hidden = !isActive;
+      if (progEl && chunks.length) {
+        progEl.textContent = Math.min(idx + 1, chunks.length) + " / " + chunks.length;
+      }
+      if (playBtn) playBtn.textContent = isPaused ? "▶" : "⏯";
+      if (rateBtn) rateBtn.textContent = currentRate + "x";
+    }
+
+    function speakCurrent() {
+      if (!isActive || idx >= chunks.length) {
+        stopReading();
+        return;
+      }
+      updateUi();
+      var utt = new window.SpeechSynthesisUtterance(chunks[idx]);
+      var lang2 = detectSpeechLang2();
+      utt.lang = lang2 === "nl" ? "nl-NL" : (lang2 === "en" ? "en-US" : lang2);
+      utt.rate = currentRate;
+      var v = pickVoice(lang2);
+      if (v) utt.voice = v;
+      utt.onend = function () {
+        if (!isActive || isPaused) return;
+        idx += 1;
+        speakCurrent();
+      };
+      utt.onerror = function () {
+        if (!isActive) return;
+        idx += 1;
+        speakCurrent();
+      };
+      synth.speak(utt);
+    }
+
+    function startReading() {
+      synth.cancel();
+      chunks = extractMainText();
+      if (!chunks.length) return;
+      idx = 0;
+      isActive = true;
+      isPaused = false;
+      ensureBar();
+      updateUi();
+      speakCurrent();
+    }
+
+    function togglePause() {
+      if (!isActive) return;
+      if (isPaused) {
+        isPaused = false;
+        if (synth.paused) synth.resume();
+        else speakCurrent();
+      } else {
+        isPaused = true;
+        synth.pause();
+      }
+      updateUi();
+    }
+
+    function cycleRate() {
+      var pos = rates.indexOf(currentRate);
+      currentRate = rates[(pos + 1) % rates.length];
+      try { localStorage.setItem(RATE_KEY, String(currentRate)); } catch (e) {}
+      if (isActive && !isPaused) {
+        synth.cancel();
+        speakCurrent();
+      } else {
+        updateUi();
+      }
+    }
+
+    function stopReading() {
+      isActive = false;
+      isPaused = false;
+      synth.cancel();
+      updateUi();
+    }
+
+    if (synth.onvoiceschanged !== undefined) {
+      synth.onvoiceschanged = function () {};
+    }
+
+    btn.addEventListener("click", function () {
+      if (!isActive) startReading();
+      else togglePause();
+    });
+
+    window.addEventListener("beforeunload", function () {
+      synth.cancel();
+    });
+  }
+  /* === END V23 WEB SPEECH AUDIO READER === */
+
   document.addEventListener("DOMContentLoaded", function () {
+    setupSiteAudioReader();
     setupGoogleTranslate();
     applyThemeAndPrefs();
     setupSettingsAndAudio();
