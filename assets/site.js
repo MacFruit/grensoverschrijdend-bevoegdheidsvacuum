@@ -1187,7 +1187,10 @@ if (resetBtn) {
     var btn = document.getElementById("siteAudioBtn");
     if (!btn) return;
     if (!("speechSynthesis" in window) || typeof window.SpeechSynthesisUtterance !== "function") {
-      btn.style.display = "none";
+      btn.addEventListener("click", function () {
+        var isNl = (document.documentElement.lang || "").toLowerCase().indexOf("nl") === 0;
+        window.alert(isNl ? "Voorlezen wordt door deze mobiele browser niet ondersteund." : "Text-to-speech is not supported by this mobile browser.");
+      });
       return;
     }
 

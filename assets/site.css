@@ -7700,6 +7700,14 @@ body {
     padding: 0.3rem 0.48rem;
     font-size: 0.82rem;
   }
+  #siteAudioBtn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    min-height: 36px;
+    flex-shrink: 0;
+  }
   #globalSearchBtn .ctrl-short-icon,
   #siteAudioBtn .ctrl-short-icon,
   #settingsToggleBtn .ctrl-short-icon {
@@ -7739,6 +7747,6 @@ body {
     font-size: 0.92rem;
     word-break: normal;
     overflow-wrap: break-word;
-    hyphens: auto;
+    hyphens: none;
   }
 }
