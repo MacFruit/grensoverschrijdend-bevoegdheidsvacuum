@@ -1245,7 +1245,45 @@ window.BABEL_DATA = {
           "mirror_label": "Symmetric Reminder Logging (Mirroring):",
           "mirror_body": "Automated systems used by businesses and public agencies generate a first formal reminder in the file immediately after a payment or submission deadline expires. This audit applies the exact same procedural standard in reverse: when a contacted institution lets the stated 7-day response deadline pass without a substantive answer, a first reminder is factually logged in the dossier on day 1 past due, followed by a second reminder upon repeated non-compliance.",
           "time_label": "Unequal Processing Time and Broken Reciprocity:",
-          "time_body": "In ordinary market services, reciprocity applies: a customer can inspect a product, return it, or exit when the provider fails to deliver. Mandatory social insurance removes that exit while inverting processing time: a citizen who misses a short deadline loses rights immediately, whereas public agencies can take months or years without legal consequence. The entire operational risk is thus shifted unilaterally onto the person who compulsorily funds the system."
+          "time_body": "In ordinary market services, reciprocity applies: a customer can inspect a product, return it, or exit when the provider fails to deliver. Mandatory social insurance removes that exit while inverting processing time: a citizen who misses a short deadline loses rights immediately, whereas public agencies can take months or years without legal consequence. The entire operational risk is thus shifted unilaterally onto the person who compulsorily funds the system.",
+          "deadline_table": {
+            "title": "Statutory and Standard Deadlines: Paying Citizen vs. Institution",
+            "col_sector": "Sector",
+            "col_citizen": "Deadline & Consequence for Citizen",
+            "col_institution": "Deadline & Consequence for Institution",
+            "rows": [
+                        {
+                                    "sector": "Healthcare (NL, e.g. neurology)",
+                                    "citizen": "Cancelling an appointment less than 24 to 48 hours in advance triggers a no-show invoice at the patient's own expense.",
+                                    "institution": "The Treeknorm for a first outpatient visit is max 4 weeks (non-binding guideline); actual neurology waiting times average around 60 days per NZa figures and reach up to 380 days without compensation."
+                        },
+                        {
+                                    "sector": "Privacy / GDPR and DPO (EU / NL)",
+                                    "citizen": "After a refusal by a public authority, max 6 weeks to object; the citizen must gather evidence, send reminders, and issue a formal notice of default (2 weeks).",
+                                    "institution": "The organisation or DPO gets 1 month, extendable to 3 months. A complaint to the Dutch DPA (AP) takes an average of 6 months with no individual compensation."
+                        },
+                        {
+                                    "sector": "Social security (NL, UWV / Awb)",
+                                    "citizen": "Strict statutory objection deadline of 6 weeks (only 2 weeks for specific Sickness Benefits Act decisions).",
+                                    "institution": "Awb art. 7:10 grants 6 to 12 weeks plus 6 weeks adjournment; UWV applies 13 to 17 weeks after the objection period expires, plus 6 extra weeks backlog on medical decisions."
+                        },
+                        {
+                                    "sector": "Social security (BE, CM / RIZIV)",
+                                    "citizen": "Late declaration of incapacity for work triggers an immediate 10% benefit reduction per day of delay.",
+                                    "institution": "The Charter of the Socially Insured (art. 10) grants institutions 4 months to decide, extendable to 8 months."
+                        },
+                        {
+                                    "sector": "Tax Authority (NL)",
+                                    "citizen": "Once a short payment deadline expires, automated reminders, a writ of execution, and attachment of income or property follow immediately.",
+                                    "institution": "Additional assessment period of 5 years (12 years for foreign income or assets) and an extendable 5-year attachment period."
+                        },
+                        {
+                                    "sector": "Energy and water (NL)",
+                                    "citizen": "At least 14 days per payment reminder; after 3 reminders, debt collection or threat of disconnection follows.",
+                                    "institution": "In case of wrongful disconnection or dispute, the citizen must independently send a registered formal notice or file with a disputes board."
+                        }
+            ]
+}
         }
       },
       {
