@@ -1316,7 +1316,7 @@ window.BABEL_DATA = {
           },
           "banking_contradiction": {
           "title": "Documented 19-Hour Institutional Contradiction in Banking (2-3 December 2026)",
-          "body": "On 2 December 2026 (14:01), following a formal duty-of-care request (art. 4:25 Wft and art. 22 GDPR), the household bank granted a written provisional payment and interest pause until 1 February 2027. Less than 19 hours later (3 December 2026, 08:43), the exact same department issued a formal BKR credit-registry pre-notification with a 2-week deadline alleging an unauthorised payment arrear, even though every originally agreed monthly instalment of € 286.55 has been and continues to be paid punctually under protest."
+          "body": "On 2 December 2026 (14:01), following a formal duty-of-care request (art. 4:25 Wft and art. 22 GDPR), the household bank granted a written provisional payment and interest pause until 1 February 2027. Less than 19 hours later (3 December 2026, 08:43), the exact same department issued a formal BKR credit-registry pre-notification with a 2-week deadline alleging an unauthorised payment arrear, even though every originally agreed monthly instalment of € 286.55 has been and continues to be paid punctually under protest. The formal BKR notice of 3 December 2026 (signed by the same management that confirmed the € 286.55 monthly repayment plan on 21 April 2026) inaccurately claims no replenishment took place and no plan exists. Bank statements document that € 2,855.75 has already been repaid (€ 563.35 ahead of schedule; balance reduced from € 6,709.33 to € 3,887.03)."
 },
           "eu_deadline_table": {
                     "title": "European Cross-Sector Pattern: EU, EEA, EFTA, and UK",
