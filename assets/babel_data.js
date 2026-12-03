@@ -1283,6 +1283,45 @@ window.BABEL_DATA = {
                                     "institution": "In case of wrongful disconnection or dispute, the citizen must independently send a registered formal notice or file with a disputes board."
                         }
             ]
+},
+          "eu_deadline_table": {
+            "title": "European Pattern: Identical Asymmetry Across EU, EEA, EFTA, and UK",
+            "col_country": "Country or Bloc",
+            "col_citizen": "Deadline & Consequence for Citizen",
+            "col_institution": "Deadline & Consequence for Institution",
+            "rows": [
+                        {
+                                    "country": "Germany",
+                                    "citizen": "Fixed 1-month objection deadline (Widerspruchsfrist); paying 1 day late to the Finanzamt or Krankenkasse triggers immediate late-payment surcharges (Säumniszuschläge).",
+                                    "institution": "Agencies receive up to 6 months for an application and 3 months for an objection before a citizen can file an action for failure to act (Untätigkeitsklage). The 2013 Genehmigungsfiktion in healthcare (automatic approval after 3 to 5 weeks) was later largely curtailed by the highest social court."
+                        },
+                        {
+                                    "country": "France",
+                                    "citizen": "Late contribution payments to URSSAF trigger an immediate 5% surcharge plus interest; the standard objection deadline after a refusal is 2 months.",
+                                    "institution": "In social security and tax matters, silence vaut rejet applies: after 2 months of silence, non-response counts automatically as a refusal, forcing the citizen to litigate again."
+                        },
+                        {
+                                    "country": "Spain and Italy",
+                                    "citizen": "Short, strict payment and appeal deadlines with immediate automated surcharges (recargos) or tax attachment.",
+                                    "institution": "In Spain, social benefit claims are generally governed by silencio administrativo negativo after 3 months; in Italy, proceedings at INPS and the tax authority routinely stretch to many months or years with no automatic penalty for the agency."
+                        },
+                        {
+                                    "country": "Switzerland (EFTA)",
+                                    "citizen": "Non-extendable 30-day objection deadline (Einsprachefrist); in several cantons, health insurers may suspend non-emergency care when premiums are in arrears.",
+                                    "institution": "For disability claims (IV), medical assessments and decisions regularly take 6 months to over 1 year with no financial sanction against the institution."
+                        },
+                        {
+                                    "country": "Norway (EEA)",
+                                    "citizen": "3 to 6-week appeal deadline and immediate clawbacks or sanctions for late or inaccurate reporting to benefit agency NAV.",
+                                    "institution": "Actual appeal waiting times at NAV frequently reach 4 to 8 months; during the NAV scandal, citizens were severely sanctioned for years while the agency itself misapplied EEA rules."
+                        },
+                        {
+                                    "country": "United Kingdom",
+                                    "citizen": "With HMRC or DWP, filing 1 day late or missing 1 appointment triggers an automatic penalty or benefit sanction.",
+                                    "institution": "Mandatory Reconsiderations and appeal hearings take months to more than 1 year, while NHS specialist waiting times accumulate without automatic compensation."
+                        }
+            ],
+            "closing": "This European comparison shows that the imbalance is not a local Dutch-Belgian anomaly, but a structural feature of vertical administrative systems where scale and monopoly leave the citizen without an exit. Even statutory attempts to restore balance, such as the German Genehmigungsfiktion and the Dutch Penalty Act (Wet dwangsom, suspended during structural backlogs), are scaled back whenever the apparatus cannot keep pace. In cross-border work, that effect multiplies because two vertical systems simultaneously point to each other's clock."
 }
         }
       },
