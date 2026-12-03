@@ -1238,6 +1238,10 @@ window.BABEL_DATA = {
               "body": "Eighty years of close cooperation among Belgium, the Netherlands, and Luxembourg still cannot stop three separate national offices from closing ranks the moment illness, disability, or retirement crosses the border [1]."
             }
           ]
+        },
+        "enforcement_asymmetry": {
+          "title": "One-Sided Enforcement Asymmetry",
+          "body": "In an ordinary service relationship, paying customers are protected by reciprocity: when a provider fails to deliver on time, the customer can send a formal notice, suspend payment, or switch providers. Mandatory social insurance removes that exit while keeping enforcement strictly one-sided. Citizens finance these institutions through compulsory contributions and taxes, and a single missed payment date or missing form triggers automated reminders, penalties, or immediate suspension of rights. When the institution itself fails to decide or disburse on time, however, the contributing citizen holds no equivalent enforcement mechanism. Administrative delay carries zero automatic penalty for the agency, while the full financial and medical risk falls unilaterally on the person who funded the system."
         }
       },
       {
