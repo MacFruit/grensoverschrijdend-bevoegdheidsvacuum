@@ -1045,7 +1045,7 @@ function openDoubleParadoxModal(cardIdx, triggerEl) {
           '</table>' +
         '</div>' +
         (vs.closing ? '<p class="babel-t5-vs-closing">' + esc(vs.closing) + '</p>' : "") +
-        (tier.enforcement_asymmetry && tier.enforcement_asymmetry.body ? '<div class="choice-card" style="margin-top:0.85rem;cursor:default;">' +'<h5 style="margin:0 0 0.35rem 0;font-size:0.98rem;">' + esc(tier.enforcement_asymmetry.title || '') + '</h5>' +'<p style="margin:0;">' + esc(tier.enforcement_asymmetry.body) + '</p></div>' : "") +
+        (tier.enforcement_asymmetry && tier.enforcement_asymmetry.body ? '<div class="choice-card" style="margin-top:0.85rem;cursor:default;">' +'<h5 style="margin:0 0 0.35rem 0;font-size:0.98rem;">' + esc(tier.enforcement_asymmetry.title || '') + '</h5>' +'<p style="margin:0;">' + esc(tier.enforcement_asymmetry.body) + '</p>' +(tier.enforcement_asymmetry.mirror_body ? '<p style="margin:0.6rem 0 0 0;"><strong>' + esc(tier.enforcement_asymmetry.mirror_label || '') + '</strong> ' + esc(tier.enforcement_asymmetry.mirror_body) + '</p>' : '') +'</div>' : "") +
       '</section>'
     );
   }
