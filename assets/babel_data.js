@@ -1247,82 +1247,112 @@ window.BABEL_DATA = {
           "time_label": "Unequal Processing Time and Broken Reciprocity:",
           "time_body": "In ordinary market services, reciprocity applies: a customer can inspect a product, return it, or exit when the provider fails to deliver. Mandatory social insurance removes that exit while inverting processing time: a citizen who misses a short deadline loses rights immediately, whereas public agencies can take months or years without legal consequence. The entire operational risk is thus shifted unilaterally onto the person who compulsorily funds the system.",
           "deadline_table": {
-            "title": "Statutory and Standard Deadlines: Paying Citizen vs. Institution",
-            "col_sector": "Sector",
-            "col_citizen": "Deadline & Consequence for Citizen",
-            "col_institution": "Deadline & Consequence for Institution",
-            "rows": [
-                        {
-                                    "sector": "Healthcare (NL, e.g. neurology)",
-                                    "citizen": "Cancelling an appointment less than 24 to 48 hours in advance triggers a no-show invoice at the patient's own expense.",
-                                    "institution": "The Treeknorm for a first outpatient visit is max 4 weeks (non-binding guideline); actual neurology waiting times average around 60 days per NZa figures and reach up to 380 days without compensation."
-                        },
-                        {
-                                    "sector": "Privacy / GDPR and DPO (EU / NL)",
-                                    "citizen": "After a refusal by a public authority, max 6 weeks to object; the citizen must gather evidence, send reminders, and issue a formal notice of default (2 weeks).",
-                                    "institution": "The organisation or DPO gets 1 month, extendable to 3 months. A complaint to the Dutch DPA (AP) takes an average of 6 months with no individual compensation."
-                        },
-                        {
-                                    "sector": "Social security (NL, UWV / Awb)",
-                                    "citizen": "Strict statutory objection deadline of 6 weeks (only 2 weeks for specific Sickness Benefits Act decisions).",
-                                    "institution": "Awb art. 7:10 grants 6 to 12 weeks plus 6 weeks adjournment; UWV applies 13 to 17 weeks after the objection period expires, plus 6 extra weeks backlog on medical decisions."
-                        },
-                        {
-                                    "sector": "Social security (BE, CM / RIZIV)",
-                                    "citizen": "Late declaration of incapacity for work triggers an immediate 10% benefit reduction per day of delay.",
-                                    "institution": "The Charter of the Socially Insured (art. 10) grants institutions 4 months to decide, extendable to 8 months."
-                        },
-                        {
-                                    "sector": "Tax Authority (NL)",
-                                    "citizen": "Once a short payment deadline expires, automated reminders, a writ of execution, and attachment of income or property follow immediately.",
-                                    "institution": "Additional assessment period of 5 years (12 years for foreign income or assets) and an extendable 5-year attachment period."
-                        },
-                        {
-                                    "sector": "Energy and water (NL)",
-                                    "citizen": "At least 14 days per payment reminder; after 3 reminders, debt collection or threat of disconnection follows.",
-                                    "institution": "In case of wrongful disconnection or dispute, the citizen must independently send a registered formal notice or file with a disputes board."
-                        }
-            ]
-},
+                    "title": "Statutory and Standard Deadlines: Paying Citizen vs. Institution",
+                    "col_sector": "Sector",
+                    "col_citizen": "Deadline & Consequence for Citizen",
+                    "col_institution": "Deadline & Consequence for Institution",
+                    "rows": [
+                              {
+                                        "sector": "Healthcare (NL, e.g. neurology)",
+                                        "citizen": "Cancelling an appointment less than 24 to 48 hours in advance triggers a no-show invoice at the patient's own expense.",
+                                        "institution": "The Treeknorm for a first outpatient visit is max 4 weeks (non-binding guideline); actual neurology waiting times average around 60 days per NZa figures and reach up to 380 days without compensation."
+                              },
+                              {
+                                        "sector": "Privacy / GDPR and DPO (EU / NL)",
+                                        "citizen": "After a refusal by a public authority, max 6 weeks to object; the citizen must gather evidence, send reminders, and issue a formal notice of default (2 weeks).",
+                                        "institution": "The organisation or DPO gets 1 month, extendable to 3 months. A complaint to the Dutch DPA (AP) takes an average of 6 months with no individual compensation."
+                              },
+                              {
+                                        "sector": "Social security (NL, UWV / Awb)",
+                                        "citizen": "Strict statutory objection deadline of 6 weeks (only 2 weeks for specific Sickness Benefits Act decisions).",
+                                        "institution": "Awb art. 7:10 grants 6 to 12 weeks plus 6 weeks adjournment; UWV applies 13 to 17 weeks after the objection period expires, plus 6 extra weeks backlog on medical decisions."
+                              },
+                              {
+                                        "sector": "Social security (BE, CM / RIZIV)",
+                                        "citizen": "Late declaration of incapacity for work triggers an immediate 10% benefit reduction per day of delay.",
+                                        "institution": "The Charter of the Socially Insured (art. 10) grants institutions 4 months to decide, extendable to 8 months."
+                              },
+                              {
+                                        "sector": "Tax Authority (NL)",
+                                        "citizen": "Once a short payment deadline expires, automated reminders, a writ of execution, and attachment of income or property follow immediately.",
+                                        "institution": "Additional assessment period of 5 years (12 years for foreign income or assets) and an extendable 5-year attachment period."
+                              },
+                              {
+                                        "sector": "Energy and water (NL)",
+                                        "citizen": "At least 14 days per payment reminder; after 3 reminders, debt collection or threat of disconnection follows.",
+                                        "institution": "In case of wrongful disconnection or dispute, the citizen must independently send a registered formal notice or file with a disputes board."
+                              },
+                              {
+                                        "sector": "Healthcare (BE) and medical aids",
+                                        "citizen": "Cancelling an appointment less than 24 to 48 hours ahead leads to a no-show invoice; when reimbursement is refused, the citizen must pay upfront or appeal to the labour court within 3 months.",
+                                        "institution": "Specialist waiting times and approval of medical aids via health funds take weeks to months with no automatic compensation or sanction."
+                              },
+                              {
+                                        "sector": "Banks and financial sector (NL, BE, EU)",
+                                        "citizen": "One missed instalment or payment arrear triggers immediate default interest, collection fees, account blocking, or BKR/CKP credit registration.",
+                                        "institution": "Internal complaints and PSD2/GDPR requests take 15 working days to 3 months; dispute proceedings at Kifid or Ombudsfin typically take 6 to 12 months with no automatic fine for the bank."
+                              },
+                              {
+                                        "sector": "Municipalities, WMO, special transport and civil registry",
+                                        "citizen": "Short payment deadlines for local levies with immediate reminders and writs of execution; for special transport, immediate fines or sanctions for late cancellation; 6-week objection deadline.",
+                                        "institution": "Under the Wmo 2015, 6 weeks of assessment plus 2 weeks for a decision (8 weeks) and 6 to 18 weeks on objection apply; for cancelled or delayed rides, the passenger receives no automatic compensation."
+                              },
+                              {
+                                        "sector": "Telecom, internet and infrastructure (NL, EU)",
+                                        "citizen": "After a 14-day payment reminder, collection fees, disconnection, or service blocking follow immediately.",
+                                        "institution": "In case of outage, failure, or delayed fibre connection, the customer must complain independently, wait through processing times, and potentially litigate for months before a disputes board."
+                              },
+                              {
+                                        "sector": "Education, labour market and trade union (NL, BE)",
+                                        "citizen": "Strict enrolment, notification, contribution, and compulsory-schooling deadlines with immediate consequences for parent or worker.",
+                                        "institution": "Administrative disputes, file transfers, and mediation carry no binding statutory sanction deadline upon delay."
+                              },
+                              {
+                                        "sector": "Ombudsman offices, courts, EU oversight and politics",
+                                        "citizen": "Strict statutory appeal deadlines for the citizen: 6 weeks at the Dutch administrative court, 3 months at the Belgian labour court, and 4 months at the ECtHR.",
+                                        "institution": "Turnaround times of 10 weeks (SOLVIT), 6 to 18 months (ombudsmen and courts) up to several years (European Commission and ECtHR), often yielding non-binding opinions; parliaments and political bodies have no statutory duty to give a substantive reply."
+                              }
+                    ]
+          },
           "eu_deadline_table": {
-            "title": "European Pattern: Identical Asymmetry Across EU, EEA, EFTA, and UK",
-            "col_country": "Country or Bloc",
-            "col_citizen": "Deadline & Consequence for Citizen",
-            "col_institution": "Deadline & Consequence for Institution",
-            "rows": [
-                        {
-                                    "country": "Germany",
-                                    "citizen": "Fixed 1-month objection deadline (Widerspruchsfrist); paying 1 day late to the Finanzamt or Krankenkasse triggers immediate late-payment surcharges (Säumniszuschläge).",
-                                    "institution": "Agencies receive up to 6 months for an application and 3 months for an objection before a citizen can file an action for failure to act (Untätigkeitsklage). The 2013 Genehmigungsfiktion in healthcare (automatic approval after 3 to 5 weeks) was later largely curtailed by the highest social court."
-                        },
-                        {
-                                    "country": "France",
-                                    "citizen": "Late contribution payments to URSSAF trigger an immediate 5% surcharge plus interest; the standard objection deadline after a refusal is 2 months.",
-                                    "institution": "In social security and tax matters, silence vaut rejet applies: after 2 months of silence, non-response counts automatically as a refusal, forcing the citizen to litigate again."
-                        },
-                        {
-                                    "country": "Spain and Italy",
-                                    "citizen": "Short, strict payment and appeal deadlines with immediate automated surcharges (recargos) or tax attachment.",
-                                    "institution": "In Spain, social benefit claims are generally governed by silencio administrativo negativo after 3 months; in Italy, proceedings at INPS and the tax authority routinely stretch to many months or years with no automatic penalty for the agency."
-                        },
-                        {
-                                    "country": "Switzerland (EFTA)",
-                                    "citizen": "Non-extendable 30-day objection deadline (Einsprachefrist); in several cantons, health insurers may suspend non-emergency care when premiums are in arrears.",
-                                    "institution": "For disability claims (IV), medical assessments and decisions regularly take 6 months to over 1 year with no financial sanction against the institution."
-                        },
-                        {
-                                    "country": "Norway (EEA)",
-                                    "citizen": "3 to 6-week appeal deadline and immediate clawbacks or sanctions for late or inaccurate reporting to benefit agency NAV.",
-                                    "institution": "Actual appeal waiting times at NAV frequently reach 4 to 8 months; during the NAV scandal, citizens were severely sanctioned for years while the agency itself misapplied EEA rules."
-                        },
-                        {
-                                    "country": "United Kingdom",
-                                    "citizen": "With HMRC or DWP, filing 1 day late or missing 1 appointment triggers an automatic penalty or benefit sanction.",
-                                    "institution": "Mandatory Reconsiderations and appeal hearings take months to more than 1 year, while NHS specialist waiting times accumulate without automatic compensation."
-                        }
-            ],
-            "closing": "This European comparison shows that the imbalance is not a local Dutch-Belgian anomaly, but a structural feature of vertical administrative systems where scale and monopoly leave the citizen without an exit. Even statutory attempts to restore balance, such as the German Genehmigungsfiktion and the Dutch Penalty Act (Wet dwangsom, suspended during structural backlogs), are scaled back whenever the apparatus cannot keep pace. In cross-border work, that effect multiplies because two vertical systems simultaneously point to each other's clock."
-}
+                    "title": "European Cross-Sector Pattern: EU, EEA, EFTA, and UK",
+                    "col_country": "Country or Bloc",
+                    "col_citizen": "Deadline & Consequence for Citizen",
+                    "col_institution": "Deadline & Consequence for Institution",
+                    "rows": [
+                              {
+                                        "country": "Germany",
+                                        "citizen": "Fixed 1-month objection deadline (Widerspruchsfrist); paying 1 day late to the Finanzamt, Krankenkasse, bank, or utility triggers immediate surcharges (Säumniszuschläge), debt collection, or disconnection.",
+                                        "institution": "Public agencies and insurers receive up to 6 months for an application and 3 months for an objection before litigation is possible (Untätigkeitsklage); GDPR complaints take months and the 2013 Genehmigungsfiktion in healthcare was later largely curtailed."
+                              },
+                              {
+                                        "country": "France",
+                                        "citizen": "Late payment to URSSAF, the tax office, a bank, or an energy supplier triggers immediate surcharges (5% plus interest at URSSAF) or contractual penalties; the objection deadline is typically 2 months.",
+                                        "institution": "In administrative law, social security, and taxes, silence vaut rejet applies (2 months of silence automatically counts as refusal); disputes with banks, telecoms, and healthcare take months with no automatic fine for the institution."
+                              },
+                              {
+                                        "country": "Spain and Italy",
+                                        "citizen": "Short, strict payment and appeal deadlines with immediate automated surcharges (recargos), account freezes, or attachment by the tax authority, banks, and utilities.",
+                                        "institution": "Benefit and public-authority decisions are often governed by silencio administrativo negativo after 3 months (Spain); files at INPS, tax offices, healthcare, and regulators in Italy regularly take months or years without automatic compensation."
+                              },
+                              {
+                                        "country": "Switzerland (EFTA)",
+                                        "citizen": "Non-extendable 30-day objection deadline (Einsprachefrist); arrears on health premiums, taxes, or invoices trigger immediate reminders, debt enforcement (Betreibung), or suspension of non-emergency care.",
+                                        "institution": "Medical and administrative decisions at disability insurance (IV), public agencies, and regulators regularly take 6 months to over 1 year with no financial sanction for the institution."
+                              },
+                              {
+                                        "country": "Norway (EEA)",
+                                        "citizen": "3 to 6-week appeal deadline and immediate clawbacks, debt collection, or sanctions for late reporting or payment at NAV, the tax authority, banks, or utilities.",
+                                        "institution": "Actual appeal turnaround times at NAV and public bodies reach 4 to 8 months; during the NAV scandal, citizens were severely sanctioned for years while the authority itself misapplied EEA rules."
+                              },
+                              {
+                                        "country": "United Kingdom",
+                                        "citizen": "With HMRC, DWP, local councils, banks, or energy suppliers, filing 1 day late, missing 1 appointment, or payment arrears triggers automatic penalties, benefit sanctions, or credit reporting.",
+                                        "institution": "Mandatory Reconsiderations, tribunal appeals, ombudsman procedures (FOS and Energy Ombudsman), and NHS waiting times take months to over 1 year without automatic compensation."
+                              }
+                    ],
+                    "closing": "Because the exact same imbalance appears across all 12 sectors and across all European legal systems, this is not a local healthcare or benefit anomaly but a structural scale and power asymmetry between large institutions and individual citizens. Even statutory remedies, such as the German Genehmigungsfiktion and the Dutch Penalty Act (Wet dwangsom), are scaled back or suspended whenever the apparatus cannot keep pace. In cross-border work, this effect multiplies between two national systems."
+          }
         }
       },
       {
