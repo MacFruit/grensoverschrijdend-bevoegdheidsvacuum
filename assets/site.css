@@ -8637,3 +8637,116 @@ html.tts-click-mode #siteFootnotePopover li:hover {
   outline-offset: 3px;
   border-radius: 6px;
 }
+/* === V23 DROPDOWN SEP, PAGE BOTTOM PAGER & LINK-SAFE CTR === */
+.nav-dropdown-sep {
+  height: 1px;
+  background: var(--au-border);
+  margin: 0.35rem 0.45rem;
+}
+.nav-dropdown-group-label {
+  padding: 0.2rem 0.75rem 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--au-text-muted);
+  white-space: nowrap;
+}
+.page-bottom-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  margin: 1.5rem 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--au-border);
+  border-radius: 12px;
+  background: var(--au-surface-alt);
+}
+.pager-actions-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+.pager-meta {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--au-text-muted);
+}
+.pager-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.42rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--au-border);
+  background: var(--au-surface);
+  color: var(--au-text);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+.pager-link:hover,
+.pager-link:focus-visible {
+  border-color: var(--au-accent-strong);
+  background: var(--au-accent-bg);
+  color: var(--au-accent-strong);
+}
+.pager-link.is-next {
+  border-color: var(--au-accent);
+  background: var(--au-accent);
+  color: var(--au-btn-text);
+}
+.pager-link.is-next:hover,
+.pager-link.is-next:focus-visible {
+  filter: brightness(1.06);
+  color: var(--au-btn-text);
+}
+html[data-theme="hc"] .page-bottom-pager,
+html[data-theme="hc"] .pager-link {
+  background: #000000;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+html[data-theme="hc"] .pager-link.is-next,
+html[data-theme="hc"] .pager-link:hover {
+  background: #00e5ff;
+  color: #000000;
+  border-color: #00e5ff;
+}
+@media (max-width: 768px) {
+  .page-bottom-pager {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pager-actions-right {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pager-link {
+    justify-content: center;
+    text-align: center;
+  }
+}
+html.tts-click-mode a[href] p:hover,
+html.tts-click-mode a[href] h3:hover,
+html.tts-click-mode a[href] strong:hover,
+html.tts-click-mode a[href].babel-t8-exit-card:hover {
+  outline: none;
+}
+/* === V23 CALM DARK-MODE DOC-C & D0 CONTAINERS === */
+html[data-theme="dark"] details.docc-figure-card,
+html[data-theme="dark"] details.d0-intermezzo-toggle {
+  background: var(--au-surface-alt, #151b23);
+  border-color: var(--au-border);
+}
+html[data-theme="dark"] .docc-svg-wrap {
+  background: #141921;
+  border-color: var(--au-border);
+}
+html[data-theme="dark"] .docc-svg-wrap svg {
+  filter: invert(0.86) hue-rotate(180deg) contrast(0.95);
+}

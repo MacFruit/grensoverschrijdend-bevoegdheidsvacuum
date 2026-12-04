@@ -1692,6 +1692,7 @@ if (resetBtn) {
       for (var i = 0; i < queue.length; i++) {
         var el = queue[i].el;
         if (el && el.nodeType === 1 && !el.hasAttribute("data-tts-idx")) {
+          if (el.closest && el.closest("a[href]")) continue;
           el.classList.add("tts-clickable");
           el.setAttribute("data-tts-idx", String(i));
         }
@@ -2141,7 +2142,7 @@ if (resetBtn) {
       else togglePause();
     });
 
-    var UNIFORM_CTR_SELECTOR = "p, li, h1, h2, h3, h4, h5, blockquote, aside.method-note, .babel-pillar-col, .babel-t5-pillar-card, .babel-ex-card, .babel-t8-action-item, .prop-card, .prop-road-card, .choice-card, .babel-t8-exit-card";
+    var UNIFORM_CTR_SELECTOR = "p, li, h1, h2, h3, h4, h5, blockquote, aside.method-note, .babel-pillar-col, .babel-t5-pillar-card, .babel-ex-card, .babel-t8-action-item, .prop-card, .prop-road-card, .choice-card";
 
     function buildContainerQueue(containerEl) {
       var segs = [];
