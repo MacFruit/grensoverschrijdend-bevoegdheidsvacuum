@@ -81,9 +81,9 @@
     escModeSerial: "",
     escModeClimax: "Conclusion: Two Ways to Live",
     paradoxEyebrow: "From One Angle to Both Sides",
-    ofOfTitle: "1. Looking at only one side",
-    enEnTitle: "2. Looking from a wider distance to see both sides",
-    bodyTollLabel: "3. The direct toll on body, mind, and family",
+    ofOfTitle: "Looking at only one side",
+    enEnTitle: "Looking from a wider distance to see both sides",
+    bodyTollLabel: "The direct toll on body, mind, and family",
     examplesTitle: "Top 5 everyday examples at this level (click + for details)",
     readMorePrefix: "Historical context",
     readMoreHint: "Timeline and milestones",
@@ -96,7 +96,7 @@
     humanLabel: "The Human Behind the Machine",
     revealEyebrow: "Eight Levels Synthesis · Level 8",
     revealTitle: "All 8 levels stacked together: six recurring patterns",
-    revealLead: "For seven scales you saw a different world with its own working terms and units. Click below to overlay all eight levels and uncover how the exact same six rules recur everywhere.",
+    revealLead: "For seven levels you saw a different world with its own working terms and units. Click below to overlay all eight levels and uncover how the exact same six rules recur everywhere.",
     dropMaskOpen: "Hide the 8-scale comparison",
     dropMaskClosed: "Overlay all 8 levels: uncover the 6 universal patterns",
     revealCascadeTitle: "Same mechanism across all 8 levels",
@@ -111,11 +111,11 @@
     closeLabel: "Close",
     topOfFlags: "↑ Top of flags",
     t1LeftHead: "0 metres: nose against the brick",
-    t1RightHead: "Serial (EITHER / OR) versus Parallel (BOTH / AND)",
+    t1RightHead: "One-track lock versus Parallel bridge",
     t1WallLabel: "Every brick feels normal",
     t1CoffeeLabel: "Same daily coffee habit",
-    t1SerialLbl: "Serial (EITHER / OR) → Locked",
-    t1ParallelLbl: "Parallel (BOTH / AND) → Clear passage",
+    t1SerialLbl: "One-track lock → Stalled",
+    t1ParallelLbl: "Parallel bridge → Clear passage",
     t2BounceBtn: "Bounce ticket ↔",
     t2DeskALines: ["Service Desk A", "Infrastructure"],
     t2DeskBLines: ["Service Desk B", "Delivery & Billing"],
@@ -178,11 +178,11 @@
     t8DiptychEyebrow: "Architectural & Legal Detail · Serial vs. Parallel",
     t8SettledNodes: ["Born", "Living", "Working", "Care"],
     t8SettledCenter: "1 City · 1 Flag",
-    t8NomadBroken: "Serial EITHER/OR → Caught across 4 desks",
-    t8NomadBridge: "Parallel BOTH/AND → EU-Nomad links A → B → C → D",
+    t8NomadBroken: "One-track lock → Caught across 4 desks",
+    t8NomadBridge: "Parallel bridge → EU-Nomad links A → B → C → D",
     t8WhyNomads: "Why mobile citizens remain",
-    t8SerialFail: "Where serial (EITHER/OR) breaks down",
-    t8ParallelOut: "The parallel way forward (BOTH/AND)",
+    t8SerialFail: "Where a one-track lock breaks down",
+    t8ParallelOut: "The parallel bridge forward",
     t8TowerEyebrow: "Full 8-Scale Cross-Section",
     t8TowerTitle: "All 8 levels in one cross-section (click any floor to jump, or tap frame to enlarge ⤢)",
     t8TowerAxis: "Moving outward from 0 m to Full 8-Level View ↑",
@@ -231,15 +231,6 @@
     return esc(str).replace(/\[(\d+)\]/g, '<sup class="babel-fn-ref" data-tts-skip="true"><button type="button" class="fn-trigger" data-fn-ref="$1" aria-expanded="false" aria-label="Footnote $1">[$1]</button></sup>');
   }
 
-  function renderLocalFootnotesStrip(tier) {
-    var fns = tier && Array.isArray(tier.footnotes) ? tier.footnotes : [];
-    if (!fns.length) return "";
-    var items = fns.map(function (fn) {
-      var shortLabel = (fn.code || fn.text || "").slice(0, 62);
-      return '<button type="button" class="fn-trigger section-fn-item" data-fn-ref="' + esc(fn.ref) + '" aria-expanded="false" aria-label="Footnote ' + esc(fn.ref) + ': ' + esc(shortLabel) + '"><strong>[' + esc(fn.ref) + ']</strong> ' + esc(shortLabel) + '</button>';
-    }).join("");
-    return '<div class="section-footnotes-strip" data-tts-skip="true" role="note" aria-label="Footnotes for this level"><span class="section-fn-label">Sources:</span>' + items + '</div>';
-  }
 
   function renderZoneCollisions(zc) {
     if (!zc || !Array.isArray(zc.cards) || !zc.cards.length) return "";
@@ -287,11 +278,13 @@
         '</div>';
     }
     return (
-      '<aside class="babel-footnotes" aria-label="Technical references and footnotes">' +
-        '<h4 class="babel-footnotes-title">Technical References &amp; Footnotes</h4>' +
-        '<ul class="babel-footnotes-list">' + itemsHtml + '</ul>' +
-        sbHtml +
-      '</aside>'
+      '<details class="tech-refs-accordion" data-tts-skip="true">' +
+        '<summary class="tech-refs-summary">Technical references &amp; sources (' + fns.length + ')</summary>' +
+        '<aside class="babel-footnotes" aria-label="Technical references and footnotes">' +
+          '<ul class="babel-footnotes-list">' + itemsHtml + '</ul>' +
+          sbHtml +
+        '</aside>' +
+      '</details>'
     );
   }
 
@@ -411,12 +404,24 @@
             '<span class="babel-modal-badge" id="babelPopupBadge"></span>' +
             '<h3 class="babel-modal-title" id="babelPopupTitle"></h3>' +
           '</div>' +
-          '<button type="button" class="babel-modal-close" id="babelPopupClose" aria-label="Close popup">× ' + esc(UI.closeLabel) + '</button>' +
+          '<div class="babel-modal-actions">' +
+            '<button type="button" class="popup-listen-btn" id="babelPopupListen" aria-pressed="false"><span aria-hidden="true">\uD83D\uDD0A</span> <span class="audio-btn-label">Listen</span></button>' +
+            '<button type="button" class="babel-modal-close" id="babelPopupClose" aria-label="Close popup">\u00D7 ' + esc(UI.closeLabel) + '</button>' +
+          '</div>' +
         '</div>' +
         '<div class="babel-modal-body" id="babelPopupBody"></div>' +
       '</div>';
     document.body.appendChild(modal);
 
+    var listenBtn = modal.querySelector("#babelPopupListen");
+    if (listenBtn) {
+      listenBtn.addEventListener("click", function () {
+        var bEl = modal.querySelector("#babelPopupBody");
+        var tEl = modal.querySelector("#babelPopupTitle");
+        var txt = ((tEl ? tEl.innerText : "") + ". " + (bEl ? bEl.innerText : "")).trim();
+        if (typeof window.siteSpeakPopup === "function") window.siteSpeakPopup(txt, listenBtn);
+      });
+    }
     var closeBtn = modal.querySelector("#babelPopupClose");
     if (closeBtn) {
       closeBtn.addEventListener("click", closePopupModal);
@@ -548,6 +553,7 @@
   }
 
   function closePopupModal() {
+    if (typeof window.siteStopPopupAudio === "function") window.siteStopPopupAudio();
     var modal = document.getElementById("babelPopupModal");
     if (!modal || modal.hidden) return;
     modal.hidden = true;
@@ -688,13 +694,7 @@
     );
   }
 
-  function renderTopOfFlagsLink(targetId) {
-    return (
-      '<div class="babel-top-flags-row">' +
-        '<a class="babel-top-flags-link" href="#' + esc(targetId) + '" data-scroll-target="' + esc(targetId) + '">' + esc(UI.topOfFlags) + '</a>' +
-      '</div>'
-    );
-  }
+  function renderTopOfFlagsLink() { return ""; }
 
   function wrapZoomableSvg(svgHtml, diagTitle, diagId) {
     return (
@@ -707,129 +707,138 @@
   }
 
   function renderTier1ProjectionCard() {
-    var projSvg =
-      '<svg class="babel-stage-svg" id="babelMechL1Svg" viewBox="0 0 640 210" role="img" aria-label="2D versus 3D perspective projection diagram">' +
-        '<rect x="12" y="12" width="616" height="186" rx="12" class="bsvg-panel"/>' +
-        '<rect x="30" y="38" width="132" height="124" rx="8" class="bsvg-box"/>' +
-        '<circle cx="96" cy="96" r="34" class="bsvg-proj-shape"/>' +
-        '<text x="96" y="148" text-anchor="middle" class="bsvg-small">Circle (2D)</text>' +
-        '<text x="96" y="30" text-anchor="middle" class="bsvg-muted">View A</text>' +
-        '<line x1="162" y1="66" x2="268" y2="66" class="bsvg-proj-ray"/>' +
-        '<line x1="162" y1="128" x2="268" y2="128" class="bsvg-proj-ray"/>' +
-        '<ellipse cx="284" cy="97" rx="16" ry="32" class="bsvg-proj-cyl"/>' +
-        '<rect x="284" y="65" width="72" height="64" class="bsvg-proj-cyl"/>' +
-        '<ellipse cx="356" cy="97" rx="16" ry="32" class="bsvg-proj-cyl"/>' +
-        '<text x="320" y="152" text-anchor="middle" class="bsvg-title">3D Object</text>' +
-        '<line x1="372" y1="66" x2="478" y2="66" class="bsvg-proj-ray"/>' +
-        '<line x1="372" y1="128" x2="478" y2="128" class="bsvg-proj-ray"/>' +
-        '<rect x="478" y="38" width="132" height="124" rx="8" class="bsvg-box"/>' +
-        '<rect x="508" y="65" width="72" height="64" rx="3" class="bsvg-proj-shape"/>' +
-        '<text x="544" y="148" text-anchor="middle" class="bsvg-small">Rectangle (2D)</text>' +
-        '<text x="544" y="30" text-anchor="middle" class="bsvg-muted">View B</text>' +
-      '</svg>';
+    var stage =
+      '<div class="diag-stage" style="aspect-ratio:640/210;" role="img" aria-label="2D versus 3D perspective projection diagram">' +
+        '<svg class="diag-bg-svg" id="babelMechL1Svg" viewBox="0 0 640 210" aria-hidden="true">' +
+          '<rect x="12" y="12" width="616" height="186" rx="12" class="bsvg-panel"/>' +
+          '<rect x="30" y="38" width="132" height="124" rx="8" class="bsvg-box"/>' +
+          '<circle cx="96" cy="92" r="30" class="bsvg-proj-shape"/>' +
+          '<line x1="162" y1="66" x2="268" y2="66" class="bsvg-proj-ray"/>' +
+          '<line x1="162" y1="128" x2="268" y2="128" class="bsvg-proj-ray"/>' +
+          '<ellipse cx="284" cy="97" rx="16" ry="32" class="bsvg-proj-cyl"/>' +
+          '<rect x="284" y="65" width="72" height="64" class="bsvg-proj-cyl"/>' +
+          '<ellipse cx="356" cy="97" rx="16" ry="32" class="bsvg-proj-cyl"/>' +
+          '<line x1="372" y1="66" x2="478" y2="66" class="bsvg-proj-ray"/>' +
+          '<line x1="372" y1="128" x2="478" y2="128" class="bsvg-proj-ray"/>' +
+          '<rect x="478" y="38" width="132" height="124" rx="8" class="bsvg-box"/>' +
+          '<rect x="508" y="64" width="72" height="58" rx="3" class="bsvg-proj-shape"/>' +
+        '</svg>' +
+        '<span class="diag-lbl is-muted" style="left:15%;top:12%;">View A</span>' +
+        '<span class="diag-lbl is-small" style="left:15%;top:71%;">Circle (2D)</span>' +
+        '<span class="diag-lbl is-title" style="left:50%;top:73%;">3D Object</span>' +
+        '<span class="diag-lbl is-muted" style="left:85%;top:12%;">View B</span>' +
+        '<span class="diag-lbl is-small" style="left:85%;top:71%;">Rectangle (2D)</span>' +
+      '</div>';
     return (
       '<div class="babel-mech-card" id="babelMechL1Card">' +
-        wrapZoomableSvg(projSvg, "2D Shadows vs. 3D Reality", "mech-l1-2d3d") +
+        wrapZoomableSvg(stage, "2D Shadows vs. 3D Reality", "mech-l1-2d3d") +
         '<p class="babel-mech-caption">One fixed angle sees only a flat 2D shadow, while combining both angles reveals the real 3D object.</p>' +
       '</div>'
     );
   }
 
   function renderTier3FrameworkCard() {
-    var fwSvg =
-      '<svg class="babel-stage-svg" id="babelMechL3Svg" viewBox="0 0 640 220" role="img" aria-label="National framework law above Municipality A and Municipality B">' +
-        '<rect x="12" y="12" width="616" height="196" rx="12" class="bsvg-panel"/>' +
-        '<rect x="32" y="26" width="576" height="38" rx="8" class="bsvg-box is-lit"/>' +
-        '<text x="320" y="50" text-anchor="middle" class="bsvg-title">National framework</text>' +
-        '<rect x="32" y="82" width="264" height="108" rx="10" class="bsvg-ok-flow"/>' +
-        '<text x="164" y="108" text-anchor="middle" class="bsvg-title">Municipality A</text>' +
-        '<text x="164" y="132" text-anchor="middle" class="bsvg-small">Active support</text>' +
-        '<text x="164" y="156" text-anchor="middle" class="bsvg-muted">Local rules A</text>' +
-        '<line x1="320" y1="76" x2="320" y2="194" class="bsvg-wall" stroke-dasharray="6 4"/>' +
-        '<rect x="344" y="82" width="264" height="108" rx="10" class="bsvg-stop-flow"/>' +
-        '<text x="476" y="108" text-anchor="middle" class="bsvg-title">Municipality B</text>' +
-        '<text x="476" y="132" text-anchor="middle" class="bsvg-small">New check / pause</text>' +
-        '<text x="476" y="156" text-anchor="middle" class="bsvg-muted">Local rules B</text>' +
-        '<line x1="244" y1="136" x2="392" y2="136" class="bsvg-arrow is-lit"/>' +
-        '<polygon points="398,136 386,130 386,142" class="bsvg-arrowhead"/>' +
-        '<circle cx="240" cy="136" r="7" class="bsvg-proj-cyl"/>' +
-        '<rect x="292" y="112" width="56" height="20" rx="6" class="bsvg-box"/>' +
-        '<text x="320" y="126" text-anchor="middle" class="bsvg-small">5 km</text>' +
-      '</svg>';
+    var stage =
+      '<div class="diag-stage" style="aspect-ratio:640/220;" role="img" aria-label="National framework law above Municipality A and Municipality B">' +
+        '<svg class="diag-bg-svg" id="babelMechL3Svg" viewBox="0 0 640 220" aria-hidden="true">' +
+          '<rect x="12" y="12" width="616" height="196" rx="12" class="bsvg-panel"/>' +
+          '<rect x="32" y="24" width="576" height="38" rx="8" class="bsvg-box is-lit"/>' +
+          '<rect x="32" y="80" width="264" height="112" rx="10" class="bsvg-ok-flow"/>' +
+          '<line x1="320" y1="74" x2="320" y2="196" class="bsvg-wall" stroke-dasharray="6 4"/>' +
+          '<rect x="344" y="80" width="264" height="112" rx="10" class="bsvg-stop-flow"/>' +
+          '<line x1="244" y1="136" x2="392" y2="136" class="bsvg-arrow is-lit"/>' +
+          '<polygon points="398,136 386,130 386,142" class="bsvg-arrowhead"/>' +
+          '<circle cx="240" cy="136" r="7" class="bsvg-proj-cyl"/>' +
+        '</svg>' +
+        '<span class="diag-lbl is-title" style="left:50%;top:20%;">National framework</span>' +
+        '<span class="diag-lbl is-title" style="left:25.5%;top:47%;">Municipality A</span>' +
+        '<span class="diag-lbl is-small" style="left:25.5%;top:60%;">Active support</span>' +
+        '<span class="diag-lbl is-muted" style="left:25.5%;top:73%;">Local rules A</span>' +
+        '<span class="diag-lbl is-badge" style="left:50%;top:53%;">5 km</span>' +
+        '<span class="diag-lbl is-title" style="left:74.5%;top:47%;">Municipality B</span>' +
+        '<span class="diag-lbl is-small" style="left:74.5%;top:60%;">New check / pause</span>' +
+        '<span class="diag-lbl is-muted" style="left:74.5%;top:73%;">Local rules B</span>' +
+      '</div>';
     return (
       '<div class="babel-mech-card" id="babelMechL3Card">' +
-        wrapZoomableSvg(fwSvg, "National Framework vs. Local Municipal Rules", "mech-l3-framework") +
+        wrapZoomableSvg(stage, "National Framework vs. Local Municipal Rules", "mech-l3-framework") +
         '<p class="babel-mech-caption">One national framework sits above both towns, yet moving five kilometres from Municipality A to Municipality B can halt support under different local rules.</p>' +
       '</div>'
     );
   }
 
   function renderTier4GridCard() {
-    var gridSvg =
-      '<svg class="babel-stage-svg" id="babelMechL4Svg" viewBox="0 0 640 216" role="img" aria-label="Daily life radius overlaid on a 2x2 regional grid">' +
-        '<rect x="12" y="12" width="616" height="192" rx="12" class="bsvg-panel"/>' +
-        '<rect x="120" y="26" width="198" height="78" rx="6" class="bsvg-box"/>' +
-        '<rect x="322" y="26" width="198" height="78" rx="6" class="bsvg-box"/>' +
-        '<rect x="120" y="108" width="198" height="78" rx="6" class="bsvg-box"/>' +
-        '<rect x="322" y="108" width="198" height="78" rx="6" class="bsvg-box"/>' +
-        '<text x="164" y="50" text-anchor="middle" class="bsvg-muted">Region A</text>' +
-        '<text x="476" y="50" text-anchor="middle" class="bsvg-muted">Region B</text>' +
-        '<text x="164" y="174" text-anchor="middle" class="bsvg-muted">Region C</text>' +
-        '<text x="476" y="174" text-anchor="middle" class="bsvg-muted">Region D</text>' +
-        '<circle cx="320" cy="106" r="62" class="bsvg-life-circle"/>' +
-        '<text x="320" y="102" text-anchor="middle" class="bsvg-title">Daily life radius</text>' +
-        '<text x="320" y="122" text-anchor="middle" class="bsvg-small">30 to 50 km</text>' +
-      '</svg>';
+    var stage =
+      '<div class="diag-stage" style="aspect-ratio:640/216;" role="img" aria-label="Daily life radius overlaid on a 2x2 regional grid">' +
+        '<svg class="diag-bg-svg" id="babelMechL4Svg" viewBox="0 0 640 216" aria-hidden="true">' +
+          '<rect x="12" y="12" width="616" height="192" rx="12" class="bsvg-panel"/>' +
+          '<rect x="120" y="26" width="198" height="78" rx="6" class="bsvg-box"/>' +
+          '<rect x="322" y="26" width="198" height="78" rx="6" class="bsvg-box"/>' +
+          '<rect x="120" y="108" width="198" height="78" rx="6" class="bsvg-box"/>' +
+          '<rect x="322" y="108" width="198" height="78" rx="6" class="bsvg-box"/>' +
+          '<circle cx="320" cy="106" r="62" class="bsvg-life-circle"/>' +
+        '</svg>' +
+        '<span class="diag-lbl is-muted" style="left:26%;top:22%;">Region A</span>' +
+        '<span class="diag-lbl is-muted" style="left:74%;top:22%;">Region B</span>' +
+        '<span class="diag-lbl is-muted" style="left:26%;top:80%;">Region C</span>' +
+        '<span class="diag-lbl is-muted" style="left:74%;top:80%;">Region D</span>' +
+        '<span class="diag-lbl is-title" style="left:50%;top:46%;">Daily life radius</span>' +
+        '<span class="diag-lbl is-small" style="left:50%;top:58%;">30 to 50 km</span>' +
+      '</div>';
     return (
       '<div class="babel-mech-card" id="babelMechL4Card">' +
-        wrapZoomableSvg(gridSvg, "Daily Life Radius on an Administrative Grid", "mech-l4-grid") +
+        wrapZoomableSvg(stage, "Daily Life Radius on an Administrative Grid", "mech-l4-grid") +
         '<p class="babel-mech-caption">Work, schooling, and care form one smooth daily circle, even when internal provincial or regional lines cut that circle into four separate jurisdictions.</p>' +
       '</div>'
     );
   }
 
   function renderTier1Stage(tier) {
-    var leftSvg =
-      '<svg class="babel-stage-svg" viewBox="0 0 320 156" role="img" aria-label="' + esc(UI.t1LeftHead) + '">' +
-        '<rect x="6" y="6" width="308" height="144" rx="10" class="bsvg-panel"/>' +
-        '<rect x="20" y="20" width="66" height="24" rx="3" class="bsvg-brick"/>' +
-        '<rect x="92" y="20" width="66" height="24" rx="3" class="bsvg-brick is-lit"/>' +
-        '<rect x="164" y="20" width="66" height="24" rx="3" class="bsvg-brick"/>' +
-        '<rect x="236" y="20" width="64" height="24" rx="3" class="bsvg-brick"/>' +
-        '<rect x="20" y="50" width="38" height="24" rx="3" class="bsvg-brick"/>' +
-        '<rect x="64" y="50" width="66" height="24" rx="3" class="bsvg-brick"/>' +
-        '<rect x="136" y="50" width="66" height="24" rx="3" class="bsvg-brick is-lit"/>' +
-        '<rect x="208" y="50" width="92" height="24" rx="3" class="bsvg-brick"/>' +
-        '<rect x="20" y="80" width="76" height="24" rx="3" class="bsvg-brick"/>' +
-        '<rect x="102" y="80" width="66" height="24" rx="3" class="bsvg-brick"/>' +
-        '<rect x="174" y="80" width="126" height="24" rx="3" class="bsvg-brick"/>' +
-        '<text x="160" y="130" text-anchor="middle" class="bsvg-small">' + esc(UI.t1WallLabel + " · " + UI.t1CoffeeLabel) + '</text>' +
-      '</svg>';
+    var leftStage =
+      '<div class="diag-stage" style="aspect-ratio:320/156;" role="img" aria-label="' + esc(UI.t1LeftHead) + '">' +
+        '<svg class="diag-bg-svg" viewBox="0 0 320 156" aria-hidden="true">' +
+          '<rect x="6" y="6" width="308" height="144" rx="10" class="bsvg-panel"/>' +
+          '<rect x="20" y="20" width="66" height="24" rx="3" class="bsvg-brick"/>' +
+          '<rect x="92" y="20" width="66" height="24" rx="3" class="bsvg-brick is-lit"/>' +
+          '<rect x="164" y="20" width="66" height="24" rx="3" class="bsvg-brick"/>' +
+          '<rect x="236" y="20" width="64" height="24" rx="3" class="bsvg-brick"/>' +
+          '<rect x="20" y="50" width="38" height="24" rx="3" class="bsvg-brick"/>' +
+          '<rect x="64" y="50" width="66" height="24" rx="3" class="bsvg-brick"/>' +
+          '<rect x="136" y="50" width="66" height="24" rx="3" class="bsvg-brick is-lit"/>' +
+          '<rect x="208" y="50" width="92" height="24" rx="3" class="bsvg-brick"/>' +
+          '<rect x="20" y="80" width="76" height="24" rx="3" class="bsvg-brick"/>' +
+          '<rect x="102" y="80" width="66" height="24" rx="3" class="bsvg-brick"/>' +
+          '<rect x="174" y="80" width="126" height="24" rx="3" class="bsvg-brick"/>' +
+        '</svg>' +
+        '<span class="diag-lbl is-small" style="left:50%;top:82%;width:90%;">' + esc(UI.t1WallLabel + " · " + UI.t1CoffeeLabel) + '</span>' +
+      '</div>';
 
-    var rightSvg =
-      '<svg class="babel-stage-svg" viewBox="0 0 320 156" role="img" aria-label="' + esc(UI.t1RightHead) + '">' +
-        '<rect x="6" y="6" width="308" height="144" rx="10" class="bsvg-panel"/>' +
-        '<rect x="22" y="24" width="276" height="44" rx="8" class="bsvg-box"/>' +
-        '<line x1="38" y1="46" x2="178" y2="46" class="bsvg-arrow"/>' +
-        '<line x1="184" y1="32" x2="184" y2="60" class="bsvg-wall"/>' +
-        '<text x="242" y="50" text-anchor="middle" class="bsvg-small">EITHER / OR</text>' +
-        '<text x="160" y="82" text-anchor="middle" class="bsvg-muted">' + esc(UI.t1SerialLbl) + '</text>' +
-        '<rect x="22" y="92" width="276" height="36" rx="8" class="bsvg-box is-lit"/>' +
-        '<line x1="38" y1="110" x2="274" y2="110" class="bsvg-arrow is-lit"/>' +
-        '<polygon points="282,110 270,104 270,116" class="bsvg-arrowhead"/>' +
-        '<text x="160" y="142" text-anchor="middle" class="bsvg-small">' + esc(UI.t1ParallelLbl) + '</text>' +
-      '</svg>';
+    var rightStage =
+      '<div class="diag-stage" style="aspect-ratio:320/156;" role="img" aria-label="' + esc(UI.t1RightHead) + '">' +
+        '<svg class="diag-bg-svg" viewBox="0 0 320 156" aria-hidden="true">' +
+          '<rect x="6" y="6" width="308" height="144" rx="10" class="bsvg-panel"/>' +
+          '<rect x="22" y="20" width="276" height="42" rx="8" class="bsvg-box"/>' +
+          '<line x1="36" y1="41" x2="168" y2="41" class="bsvg-arrow"/>' +
+          '<line x1="176" y1="28" x2="176" y2="54" class="bsvg-wall"/>' +
+          '<rect x="22" y="92" width="276" height="34" rx="8" class="bsvg-box is-lit"/>' +
+          '<line x1="36" y1="109" x2="272" y2="109" class="bsvg-arrow is-lit"/>' +
+          '<polygon points="280,109 268,103 268,115" class="bsvg-arrowhead"/>' +
+        '</svg>' +
+        '<span class="diag-lbl is-small" style="left:74%;top:26%;">One-sided lock</span>' +
+        '<span class="diag-lbl is-muted" style="left:50%;top:50%;width:90%;">' + esc(UI.t1SerialLbl) + '</span>' +
+        '<span class="diag-lbl is-small" style="left:50%;top:88%;width:90%;">' + esc(UI.t1ParallelLbl) + '</span>' +
+      '</div>';
 
     return (
       renderTier1ProjectionCard() +
       '<div class="babel-t1-grid">' +
         '<div class="babel-t1-panel">' +
           '<h4>' + esc(UI.t1LeftHead) + '</h4>' +
-          wrapZoomableSvg(leftSvg, UI.t1LeftHead, "t1-left") +
+          wrapZoomableSvg(leftStage, UI.t1LeftHead, "t1-left") +
         '</div>' +
         '<div class="babel-t1-panel">' +
           '<h4>' + esc(UI.t1RightHead) + '</h4>' +
-          wrapZoomableSvg(rightSvg, UI.t1RightHead, "t1-right") +
+          wrapZoomableSvg(rightStage, UI.t1RightHead, "t1-right") +
         '</div>' +
       '</div>'
     );
@@ -1455,51 +1464,29 @@ function renderTier6Stage(tier) {
 
     var hingeSvg =
       '<div class="babel-t8-hinge-svg-wrap">' +
-        '<h4 class="babel-t8-hinge-title">The Single Hinge: From EITHER/OR Locks to a Parallel BOTH/AND Bridge</h4>' +
-        '<svg class="babel-t8-hinge-svg" viewBox="0 0 820 260" role="img" aria-label="Diagram comparing 27 national homes behind a closed EITHER/OR gate on the left, one compact BOTH/AND parallel hinge in the center, and all 27 national homes intact with continuous cross-border flow for Movers on the right">' +
-          /* Left box: EITHER / OR lock */
-          '<rect x="14" y="18" width="252" height="224" rx="12" class="bsvg-panel"/>' +
-          '<text x="140" y="44" text-anchor="middle" class="bsvg-title">27 National Homes</text>' +
-          '<text x="140" y="64" text-anchor="middle" class="bsvg-muted">Closed EITHER / OR Gate</text>' +
-          '<rect x="34" y="80" width="96" height="44" rx="7" class="bsvg-box"/>' +
-          '<text x="82" y="106" text-anchor="middle" class="bsvg-small">Home A</text>' +
-          '<rect x="150" y="80" width="96" height="44" rx="7" class="bsvg-box"/>' +
-          '<text x="198" y="106" text-anchor="middle" class="bsvg-small">Home B</text>' +
-          '<line x1="140" y1="74" x2="140" y2="132" class="bsvg-wall"/>' +
-          '<rect x="34" y="142" width="212" height="36" rx="7" class="bsvg-box"/>' +
-          '<text x="140" y="164" text-anchor="middle" class="bsvg-small">Settlers protected inside</text>' +
-          '<rect x="34" y="188" width="212" height="36" rx="7" class="bsvg-box is-blocked"/>' +
-          '<text x="140" y="210" text-anchor="middle" class="bsvg-small">Movers stalled on the seam</text>' +
-
-          /* Arrow Left -> Center */
-          '<line x1="272" y1="130" x2="298" y2="130" class="bsvg-arrow is-lit"/>' +
-
-          /* Center box: BOTH / AND Hinge */
-          '<rect x="304" y="34" width="212" height="192" rx="14" class="bsvg-box is-lit"/>' +
-          '<text x="410" y="72" text-anchor="middle" class="bsvg-title">1 BOTH / AND Hinge</text>' +
-          '<text x="410" y="96" text-anchor="middle" class="bsvg-small">Voluntary Parallel Bridge</text>' +
-          '<rect x="326" y="114" width="168" height="36" rx="7" class="bsvg-panel"/>' +
-          '<text x="410" y="136" text-anchor="middle" class="bsvg-small">No flags erased</text>' +
-          '<rect x="326" y="160" width="168" height="36" rx="7" class="bsvg-panel"/>' +
-          '<text x="410" y="182" text-anchor="middle" class="bsvg-small">No welfare home dismantled</text>' +
-
-          /* Arrow Center -> Right */
-          '<line x1="522" y1="130" x2="548" y2="130" class="bsvg-arrow is-lit"/>' +
-
-          /* Right box: Both intact + continuous flow */
-          '<rect x="554" y="18" width="252" height="224" rx="12" class="bsvg-panel"/>' +
-          '<text x="680" y="44" text-anchor="middle" class="bsvg-title">All 27 Homes Intact</text>' +
-          '<text x="680" y="64" text-anchor="middle" class="bsvg-muted">Continuous Cross-Border Flow</text>' +
-          '<rect x="574" y="80" width="96" height="44" rx="7" class="bsvg-box"/>' +
-          '<text x="622" y="106" text-anchor="middle" class="bsvg-small">Home A</text>' +
-          '<rect x="690" y="80" width="96" height="44" rx="7" class="bsvg-box"/>' +
-          '<text x="738" y="106" text-anchor="middle" class="bsvg-small">Home B</text>' +
-          '<line x1="670" y1="102" x2="690" y2="102" class="bsvg-arrow is-lit"/>' +
-          '<rect x="574" y="140" width="212" height="38" rx="7" class="bsvg-bar-ok"/>' +
-          '<text x="680" y="163" text-anchor="middle" class="bsvg-on-accent">Health · Work · Pensions · Tax</text>' +
-          '<rect x="574" y="188" width="212" height="36" rx="7" class="bsvg-box"/>' +
-          '<text x="680" y="210" text-anchor="middle" class="bsvg-small">Settlers &amp; Movers both covered</text>' +
-        '</svg>' +
+        '<h4 class="babel-t8-hinge-title">The Single Hinge: From Closed Gates to a Parallel Bridge</h4>' +
+        '<div class="diag-t8-hinge-grid" role="img" aria-label="Diagram comparing 27 national homes behind a closed gate, one voluntary parallel bridge in the center, and all 27 national homes intact with continuous cross-border flow">' +
+          '<div class="diag-t8-col">' +
+            '<strong>27 National Homes</strong>' +
+            '<span class="diag-t8-muted">Closed one-sided gate</span>' +
+            '<div class="diag-t8-pair"><span>Home A</span><span class="diag-t8-wall" aria-hidden="true"></span><span>Home B</span></div>' +
+            '<div class="diag-t8-pill">Settlers protected inside</div>' +
+            '<div class="diag-t8-pill is-blocked">Movers stalled on the seam</div>' +
+          '</div>' +
+          '<div class="diag-t8-col is-hinge">' +
+            '<strong>1 Parallel Bridge</strong>' +
+            '<span class="diag-t8-muted">Voluntary hinge</span>' +
+            '<div class="diag-t8-pill">No flags erased</div>' +
+            '<div class="diag-t8-pill">No welfare home dismantled</div>' +
+          '</div>' +
+          '<div class="diag-t8-col">' +
+            '<strong>All 27 Homes Intact</strong>' +
+            '<span class="diag-t8-muted">Continuous cross-border flow</span>' +
+            '<div class="diag-t8-pair"><span>Home A</span><span class="diag-t8-arrow" aria-hidden="true">↔</span><span>Home B</span></div>' +
+            '<div class="diag-t8-pill is-ok">Health · Work · Pensions · Tax</div>' +
+            '<div class="diag-t8-pill">Settlers &amp; Movers both covered</div>' +
+          '</div>' +
+        '</div>' +
       '</div>';
 
     return '<section class="babel-t8-hero-visual">' + flagStrip + hingeSvg + '</section>';
@@ -1508,7 +1495,7 @@ function renderTier6Stage(tier) {
   function renderTier8SharedCore(sc) {
     if (!sc || !sc.already_works || !sc.missing_hinge) return "";
     return (
-      '<section class="babel-t8-core" aria-label="' + esc(sc.title || "What All Seven Scales Share") + '">' +
+      '<section class="babel-t8-core" aria-label="' + esc(sc.title || "What All Seven Levels Share") + '">' +
         '<div class="babel-t8-core-head">' +
           '<span class="eyebrow">' + esc(sc.eyebrow || "Common Thread") + '</span>' +
           '<h4>' + esc(sc.title || "") + '</h4>' +
@@ -1550,7 +1537,7 @@ function renderTier6Stage(tier) {
       );
     }).join("");
     return (
-      '<section class="babel-t8-steps" aria-label="' + esc(ss.title || "Seven Practical BOTH/AND Steps") + '">' +
+      '<section class="babel-t8-steps" aria-label="' + esc(ss.title || "Seven Practical Steps") + '">' +
         '<div class="babel-t8-steps-head">' +
           '<span class="eyebrow">' + esc(ss.eyebrow || "Action Board") + '</span>' +
           '<h4>' + esc(ss.title || "") + '</h4>' +
@@ -1564,28 +1551,32 @@ function renderTier6Stage(tier) {
   function renderTier8PracticeExit() {
     if (state.tierIdx !== (TOTAL_SCALES - 1)) return "";
     return (
-      '<section class="babel-t8-exit-wrap" aria-label="Explore the Evidence in Practice">' +
+      '<section class="babel-t8-exit-wrap" aria-label="From Theory to Practice">' +
         '<div class="babel-t8-exit-head">' +
-          '<span class="eyebrow">Theory to Practice</span>' +
-          '<h3>Explore the Evidence in Practice</h3>' +
-          '<p>Move directly from the eight-level pattern into the concrete 2030 blueprint, the European hotspot map, or the documented Netherlands–Belgium case file.</p>' +
+          '<span class="eyebrow">From Theory to Practice</span>' +
+          '<h3>From Theory to Practice: what you can do at your level</h3>' +
+          '<p>Move directly from understanding the pattern to the three practical routes below: the policy solution, the European systems map, or the empirical field audit and two-page practice map.</p>' +
         '</div>' +
         '<div class="babel-t8-exit-grid">' +
           '<a class="babel-t8-exit-card" href="proposal.html">' +
-            '<span class="babel-t8-exit-tag">Deepens Scales 5, 6 &amp; 8</span>' +
+            '<span class="babel-t8-exit-tag">1. The Solution</span>' +
             '<strong>EU-Nomad 2030 (Proposal) &#8594;</strong>' +
-            '<p>Three legally feasible 2030 building blocks that plug onto national systems without dismantling domestic welfare homes.</p>' +
+            '<p>The voluntary parallel track and its three legally feasible 2030 building blocks that protect mobile citizens without dismantling national welfare homes.</p>' +
           '</a>' +
           '<a class="babel-t8-exit-card" href="countries.html">' +
-            '<span class="babel-t8-exit-tag">Deepens Levels 4 to 7</span>' +
-            '<strong>EU-27 Hotspots (Map) &#8594;</strong>' +
-            '<p>Interactive European vector map showing ten live cross-border commuter corridors and national financing families.</p>' +
+            '<span class="babel-t8-exit-tag">2. Europe\'s Systems</span>' +
+            '<strong>EU-27 Map &amp; Hotspots &#8594;</strong>' +
+            '<p>Interactive vector map of 27 EU member states, 5 microstates, historic regions, and 10 live cross-border commuter corridors.</p>' +
           '</a>' +
-          '<a class="babel-t8-exit-card" href="../nl/overzicht.html" lang="nl">' +
-            '<span class="babel-t8-exit-tag" lang="en">Empirical Proof · Scales 1 to 5</span>' +
-            '<strong lang="en">NL–BE Field Audit (NL) &#8594;</strong>' +
-            '<p lang="en">The chronological Netherlands–Belgium forensic register spanning 18+ months, 1,000+ records, and 65+ authorities.</p>' +
-          '</a>' +
+          '<div class="babel-t8-exit-card babel-t8-exit-dual">' +
+            '<span class="babel-t8-exit-tag">3. Field Audit &amp; Levers</span>' +
+            '<strong>Empirical Dossier &amp; 2-Page Practice Map</strong>' +
+            '<p>Inspect the full 18+ months fieldwork dossier (65+ authorities, 1,000+ records) or download the direct 2-page Practice Map for advisers.</p>' +
+            '<div class="babel-t8-dual-links">' +
+              '<a class="secondary-cta" href="../nl/overzicht.html" hreflang="nl">Open NL Field Audit &#8594;</a>' +
+              '<a class="primary-cta" style="margin-top:0;" href="downloads.html#sec-practice-maps">2-Page Practice Map (NL/EN/DE) &#8594;</a>' +
+            '</div>' +
+          '</div>' +
         '</div>' +
       '</section>'
     );
@@ -1611,66 +1602,68 @@ function renderTier6Stage(tier) {
     if (vt === "pingpong_tickets") {
       var isA = state.t2Side === "A";
       var activeMsg = isA ? UI.t2MsgA : UI.t2MsgB;
-      var t2Svg =
-        '<svg class="babel-stage-svg" viewBox="0 0 640 226" role="img" aria-label="' + esc(tier.visual_caption) + '">' +
-          '<rect x="20" y="20" width="210" height="94" rx="10" class="bsvg-box' + (isA ? " is-lit" : "") + '"/>' +
-          '<text x="125" y="46" text-anchor="middle" class="bsvg-title">' +
-            '<tspan x="125" dy="0">' + esc(UI.t2DeskALines[0]) + '</tspan>' +
-            '<tspan x="125" dy="18">' + esc(UI.t2DeskALines[1]) + '</tspan>' +
-          '</text>' +
-          '<text x="125" y="92" text-anchor="middle" class="bsvg-muted">Ticket #A · Closed</text>' +
-          '<rect x="410" y="20" width="210" height="94" rx="10" class="bsvg-box' + (!isA ? " is-lit" : "") + '"/>' +
-          '<text x="515" y="46" text-anchor="middle" class="bsvg-title">' +
-            '<tspan x="515" dy="0">' + esc(UI.t2DeskBLines[0]) + '</tspan>' +
-            '<tspan x="515" dy="18">' + esc(UI.t2DeskBLines[1]) + '</tspan>' +
-          '</text>' +
-          '<text x="515" y="92" text-anchor="middle" class="bsvg-muted">Ticket #B · Closed</text>' +
-          '<line x1="238" y1="56" x2="402" y2="56" class="bsvg-arrow' + (isA ? " is-lit" : "") + '"/>' +
-          '<polygon points="402,56 392,50 392,62" class="bsvg-arrowhead"/>' +
-          '<line x1="402" y1="80" x2="238" y2="80" class="bsvg-arrow' + (!isA ? " is-lit" : "") + '"/>' +
-          '<polygon points="238,80 248,74 248,86" class="bsvg-arrowhead"/>' +
-          '<rect x="150" y="138" width="340" height="72" rx="10" class="bsvg-panel"/>' +
-          '<circle cx="182" cy="174" r="10" class="bsvg-lamp-blink"/>' +
-          '<text x="342" y="166" text-anchor="middle" class="bsvg-title">' + esc(UI.t2Center) + '</text>' +
-          '<text x="342" y="190" text-anchor="middle" class="bsvg-muted">' + esc(UI.t2CenterStatus) + '</text>' +
-        '</svg>';
+      var t2Stage =
+        '<div class="diag-stage" style="aspect-ratio:640/226;" role="img" aria-label="' + esc(tier.visual_caption) + '">' +
+          '<svg class="diag-bg-svg" viewBox="0 0 640 226" aria-hidden="true">' +
+            '<rect x="20" y="20" width="210" height="94" rx="10" class="bsvg-box' + (isA ? " is-lit" : "") + '"/>' +
+            '<rect x="410" y="20" width="210" height="94" rx="10" class="bsvg-box' + (!isA ? " is-lit" : "") + '"/>' +
+            '<line x1="238" y1="56" x2="402" y2="56" class="bsvg-arrow' + (isA ? " is-lit" : "") + '"/>' +
+            '<polygon points="402,56 392,50 392,62" class="bsvg-arrowhead"/>' +
+            '<line x1="402" y1="80" x2="238" y2="80" class="bsvg-arrow' + (!isA ? " is-lit" : "") + '"/>' +
+            '<polygon points="238,80 248,74 248,86" class="bsvg-arrowhead"/>' +
+            '<rect x="150" y="138" width="340" height="72" rx="10" class="bsvg-panel"/>' +
+            '<circle cx="182" cy="174" r="10" class="bsvg-lamp-blink"/>' +
+          '</svg>' +
+          '<span class="diag-lbl is-title" style="left:19.5%;top:23%;width:30%;">' + esc(UI.t2DeskALines.join(" ")) + '</span>' +
+          '<span class="diag-lbl is-muted" style="left:19.5%;top:41%;">Ticket #A · Closed</span>' +
+          '<span class="diag-lbl is-title" style="left:80.5%;top:23%;width:30%;">' + esc(UI.t2DeskBLines.join(" ")) + '</span>' +
+          '<span class="diag-lbl is-muted" style="left:80.5%;top:41%;">Ticket #B · Closed</span>' +
+          '<span class="diag-lbl is-title" style="left:53%;top:72%;width:44%;">' + esc(UI.t2Center) + '</span>' +
+          '<span class="diag-lbl is-muted" style="left:53%;top:84%;width:44%;">' + esc(UI.t2CenterStatus) + '</span>' +
+        '</div>';
       return (
         '<div class="babel-stage-controls">' +
           '<button type="button" class="babel-chip-btn is-active" data-t2-bounce="1" aria-pressed="' + (isA ? "true" : "false") + '">' + esc(UI.t2BounceBtn) + '</button>' +
           '<span class="babel-stage-status">' + esc(activeMsg) + '</span>' +
         '</div>' +
-        wrapZoomableSvg(t2Svg, tier.title, "t2-desks")
+        wrapZoomableSvg(t2Stage, tier.title, "t2-desks")
       );
     }
 
     if (vt === "village_fences") {
       var isVillage = state.t3View === "village";
-      var t3Svg =
-        '<svg class="babel-stage-svg" viewBox="0 0 640 220" role="img" aria-label="' + esc(tier.visual_caption) + '">' +
-          '<rect x="16" y="16" width="608" height="188" rx="12" class="bsvg-panel"/>' +
-          (isVillage
-            ? '<circle cx="248" cy="100" r="74" class="bsvg-estate-a"/>' +
+      var t3Stage = isVillage
+        ? '<div class="diag-stage" style="aspect-ratio:640/220;" role="img" aria-label="' + esc(tier.visual_caption) + '">' +
+            '<svg class="diag-bg-svg" viewBox="0 0 640 220" aria-hidden="true">' +
+              '<rect x="16" y="16" width="608" height="188" rx="12" class="bsvg-panel"/>' +
+              '<circle cx="248" cy="100" r="74" class="bsvg-estate-a"/>' +
               '<circle cx="392" cy="100" r="74" class="bsvg-estate-b"/>' +
               '<line x1="320" y1="24" x2="320" y2="172" class="bsvg-wall" stroke-dasharray="6 4"/>' +
               '<rect x="258" y="82" width="124" height="36" rx="8" class="bsvg-box is-lit"/>' +
-              '<text x="196" y="104" text-anchor="middle" class="bsvg-title">' + esc(UI.t3FamA) + '</text>' +
-              '<text x="444" y="104" text-anchor="middle" class="bsvg-title">' + esc(UI.t3FamB) + '</text>' +
-              '<text x="320" y="104" text-anchor="middle" class="bsvg-small">Shared daily life</text>' +
-              '<text x="320" y="38" text-anchor="middle" class="bsvg-muted">Hard boundary line</text>' +
-              '<text x="320" y="194" text-anchor="middle" class="bsvg-muted">' + esc(UI.t3Center) + '</text>'
-            : '<rect x="44" y="64" width="160" height="72" rx="10" class="bsvg-box"/>' +
-              '<text x="124" y="104" text-anchor="middle" class="bsvg-title">Non-standard file</text>' +
+            '</svg>' +
+            '<span class="diag-lbl is-muted" style="left:50%;top:15%;">Hard boundary line</span>' +
+            '<span class="diag-lbl is-title" style="left:30%;top:46%;">' + esc(UI.t3FamA) + '</span>' +
+            '<span class="diag-lbl is-title" style="left:70%;top:46%;">' + esc(UI.t3FamB) + '</span>' +
+            '<span class="diag-lbl is-small" style="left:50%;top:46%;">Shared daily life</span>' +
+            '<span class="diag-lbl is-muted" style="left:50%;top:88%;width:92%;">' + esc(UI.t3Center) + '</span>' +
+          '</div>'
+        : '<div class="diag-stage" style="aspect-ratio:640/220;" role="img" aria-label="' + esc(tier.visual_caption) + '">' +
+            '<svg class="diag-bg-svg" viewBox="0 0 640 220" aria-hidden="true">' +
+              '<rect x="16" y="16" width="608" height="188" rx="12" class="bsvg-panel"/>' +
+              '<rect x="44" y="64" width="160" height="72" rx="10" class="bsvg-box"/>' +
               '<line x1="210" y1="100" x2="262" y2="100" class="bsvg-arrow is-lit"/>' +
               '<rect x="268" y="54" width="328" height="92" rx="10" class="bsvg-box is-lit"/>' +
-              '<text x="432" y="92" text-anchor="middle" class="bsvg-title">' + esc(UI.t3DeskBox) + '</text>' +
-              '<text x="432" y="118" text-anchor="middle" class="bsvg-muted">No tailored ruling, pushed back into the template</text>') +
-        '</svg>';
+            '</svg>' +
+            '<span class="diag-lbl is-title" style="left:19.4%;top:46%;width:22%;">Non-standard file</span>' +
+            '<span class="diag-lbl is-title" style="left:67.5%;top:41%;width:46%;">' + esc(UI.t3DeskBox) + '</span>' +
+            '<span class="diag-lbl is-muted" style="left:67.5%;top:55%;width:46%;">No tailored ruling, pushed back into the template</span>' +
+          '</div>';
       return (
         '<div class="babel-stage-controls">' +
           '<button type="button" class="babel-chip-btn' + (isVillage ? " is-active" : "") + '" data-t3-view="village" aria-pressed="' + (isVillage ? "true" : "false") + '">' + esc(UI.t3ViewVillage) + '</button>' +
           '<button type="button" class="babel-chip-btn' + (!isVillage ? " is-active" : "") + '" data-t3-view="desk" aria-pressed="' + (!isVillage ? "true" : "false") + '">' + esc(UI.t3ViewDesk) + '</button>' +
         '</div>' +
-        wrapZoomableSvg(t3Svg, tier.title, "t3-village") +
+        wrapZoomableSvg(t3Stage, tier.title, "t3-village") +
         renderTier3FrameworkCard()
       );
     }
@@ -1681,33 +1674,20 @@ function renderTier6Stage(tier) {
 
     if (vt === "sector_silos") {
       var rooms = UI.t5Rooms;
-      var curR = rooms[state.t5SiloIdx % rooms.length];
-      var xs = [32, 184, 336, 488];
-      var siloRects = rooms.map(function (s, idx) {
+      var roomsHtml = rooms.map(function (s, idx) {
         var lit = idx === state.t5SiloIdx;
-        return '<g class="bsvg-silo' + (lit ? " is-lit" : "") + '" role="button" tabindex="0" data-t5-silo="' + idx + '" aria-pressed="' + (lit ? "true" : "false") + '" aria-label="' + esc(s.label) + ' — inspect room">' +
-          '<rect x="' + xs[idx] + '" y="24" width="120" height="106" rx="10" class="bsvg-box' + (lit ? " is-lit" : "") + '"/>' +
-          '<text x="' + (xs[idx] + 60) + '" y="64" text-anchor="middle" class="bsvg-title">' + esc(s.label) + '</text>' +
-          '<text x="' + (xs[idx] + 60) + '" y="94" text-anchor="middle" class="bsvg-muted">Sealed screen</text>' +
-          '</g>' +
-          (idx < 3 ? '<line x1="' + (xs[idx] + 136) + '" y1="22" x2="' + (xs[idx] + 136) + '" y2="132" class="bsvg-wall"/>' : '');
+        return '<button type="button" class="diag-silo-room' + (lit ? " is-lit" : "") + '" data-t5-silo="' + idx + '" aria-pressed="' + (lit ? "true" : "false") + '">' +
+          '<strong class="diag-silo-title">' + esc(s.label) + '</strong>' +
+          '<span class="diag-silo-sub">Sealed screen</span>' +
+        '</button>';
       }).join("");
-      var t5SvgHtml =
-        '<svg class="babel-stage-svg" id="babelT5SiloSvg" viewBox="0 0 640 210" role="img" aria-label="' + esc(tier.visual_caption) + '">' +
-          siloRects +
-          '<rect x="32" y="150" width="576" height="44" rx="8" class="bsvg-panel"/>' +
-          '<text x="320" y="177" text-anchor="middle" class="bsvg-title">' + esc(UI.t5IdLabel) + ' · ' + esc(UI.t5WallNote) + '</text>' +
-        '</svg>';
+      var t5Stage =
+        '<div class="babel-t5-interactive" id="babelT5SiloSvg" role="region" aria-label="' + esc(tier.visual_caption) + '">' +
+          '<div class="diag-silo-grid">' + roomsHtml + '</div>' +
+          '<div class="diag-silo-footer">' + esc(UI.t5IdLabel) + ' · ' + esc(UI.t5WallNote) + '</div>' +
+        '</div>';
       return (
-        '<div class="babel-stage-bar-split">' +
-          '<div class="babel-stage-controls">' +
-            rooms.map(function (s, idx) {
-              return '<button type="button" class="babel-chip-btn' + (idx === state.t5SiloIdx ? " is-active" : "") + '" data-t5-silo="' + idx + '" aria-pressed="' + (idx === state.t5SiloIdx ? "true" : "false") + '">' + esc(s.short) + '</button>';
-            }).join("") +
-          '</div>' +
-          '<button type="button" class="babel-zoom-pill is-btn" data-enlarge-target="babelT5SiloSvg" data-diag-title="' + esc(tier.title) + '">' + esc(UI.tapToEnlarge) + '</button>' +
-        '</div>' +
-        '<div class="babel-diagram-frame babel-t5-frame">' + t5SvgHtml + '</div>' +
+        '<div class="babel-diagram-frame babel-t5-frame">' + t5Stage + '</div>' +
         renderTier5PillarPanel(tier, state.t5SiloIdx)
       );
     }
@@ -1724,6 +1704,23 @@ function renderTier6Stage(tier) {
   }
 
   function renderEnEnParadox(tier) {
+    if (tier && tier.id === TOTAL_SCALES) {
+      return (
+        '<section class="babel-t8-turning-point" role="region" aria-label="Synthesis and Turning Point">' +
+          '<div class="babel-paradox-head"><span class="eyebrow">Synthesis &amp; Turning Point</span></div>' +
+          '<div class="babel-paradox-grid">' +
+            '<div class="babel-paradox-col is-either">' +
+              '<h4>The common thread across Levels 1 to 7</h4>' +
+              '<p>From one local desk at zero metres to neighbouring municipalities, provinces, ministries, and 193 nations, the same design habit repeats: each system works cleanly inside its own box yet stalls the moment real human life crosses a boundary. People do not fall through the cracks because of bad intentions, but because closed screens never look across the seam. Seeing the whole chain turns isolated frustration into a clear structural picture.</p>' +
+            '</div>' +
+            '<div class="babel-paradox-col is-both">' +
+              '<h4>Why this is not a reason to shrug</h4>' +
+              '<p>Seeing that the same bottleneck repeats everywhere is not an excuse for fatalism; it is the exact opposite. Because the same small hinge is missing at every level, every concrete action multiplies: one caseworker who pauses to look across the desk, one municipality that softens a local threshold, one border adviser who shares a two-page practice map, or one policymaker who opens a voluntary parallel bridge creates visible, lasting change.</p>' +
+            '</div>' +
+          '</div>' +
+        '</section>'
+      );
+    }
     var p = tier.en_en_paradox;
     if (!p) return "";
     var ofRule = p.either_or_rule || p.of_of_rule || "";
@@ -1737,17 +1734,15 @@ function renderTier6Stage(tier) {
         '</div>' +
         '<div class="babel-paradox-grid">' +
           '<div class="babel-paradox-col is-either">' +
-            '<span class="tts-only">First, when you look at only one side: </span>' +
             '<h4>' + esc(UI.ofOfTitle) + '</h4>' +
             '<p>' + escProse(ofRule) + '</p>' +
           '</div>' +
           '<div class="babel-paradox-col is-both">' +
-            '<span class="tts-only">Second, when you look from a wider distance and see both sides together: </span>' +
             '<h4>' + esc(UI.enEnTitle) + '</h4>' +
             '<p>' + escProse(enRule) + '</p>' +
           '</div>' +
         '</div>' +
-        '<div class="babel-paradox-toll"><span class="tts-only">As a direct result, </span><strong>' + esc(UI.bodyTollLabel) + ':</strong> ' + escProse(p.body_toll || "") + '</div>' +
+        '<div class="babel-paradox-toll"><strong>' + esc(UI.bodyTollLabel) + ':</strong> ' + escProse(p.body_toll || "") + '</div>' +
       '</div>'
     );
   }
@@ -2051,7 +2046,7 @@ function renderTier6Stage(tier) {
             '<p class="babel-tier-sub">' + esc(tier.subtitle) + '</p>' +
           '</header>' +
 
-          '<div class="babel-prose babel-tier-intro"><p>' + escProse(tier.summary) + '</p>' + renderLocalFootnotesStrip(tier) + '</div>' +
+          '<div class="babel-prose babel-tier-intro"><p>' + escProse(tier.summary) + '</p></div>' +
 
           '<div class="babel-visual-stage" aria-label="' + esc(UI.stageHint) + '">' +
             renderVisualStage(tier) +
@@ -2059,10 +2054,6 @@ function renderTier6Stage(tier) {
           '</div>' +
 
           renderEnEnParadox(tier) +
-
-          renderSecondaryCollapsibles(tier) +
-
-          renderTierFootnotes(tier) +
 
           '<div class="babel-block">' +
             '<h3>' + esc(UI.examplesTitle) + '</h3>' +
@@ -2086,24 +2077,18 @@ function renderTier6Stage(tier) {
 
 
 
+          renderSecondaryCollapsibles(tier) +
+          renderTierFootnotes(tier) +
           '<div class="babel-tier-footer">' +
             '<div class="babel-tier-nav">' +
               '<button type="button" class="secondary-cta babel-nav-btn" data-nav-dir="-1"' + (state.tierIdx === 0 ? " disabled" : "") + '>' + esc(UI.prevTier) + '</button>' +
-              '<button type="button" class="primary-cta babel-nav-btn" style="margin-top:0;" data-nav-dir="1"' + (state.tierIdx === (TOTAL_SCALES - 1) ? " disabled" : "") + '>' + esc(UI.nextTier) + '</button>' +
+              (state.tierIdx < (TOTAL_SCALES - 1) ? '<button type="button" class="primary-cta babel-nav-btn" style="margin-top:0;" data-nav-dir="1">' + esc(UI.nextTier) + '</button>' : '') +
             '</div>' +
           '</div>' +
         '</div>' +
       '</section>' +
 
-      (state.tierIdx === (TOTAL_SCALES - 1)
-        ? '<div class="babel-collapsibles-stack" style="margin-top:1.25rem;">' +
-            renderCollapsible(
-              "Six Recurring Patterns Across All 8 Levels",
-              "Inspect the six structural mechanisms that repeat from 0 metres to 10,000 kilometres.",
-              renderBabelReveal()
-            ) +
-          '</div>'
-        : "") +
+      
       renderTier8PracticeExit();
 
     root.innerHTML = html;
@@ -2174,8 +2159,8 @@ function renderTier6Stage(tier) {
     var diagFrame = t.closest("[data-enlarge-svg]");
     if (diagFrame) {
       ev.preventDefault();
-      var innerSvg = diagFrame.querySelector("svg");
-      openSvgPopupModal(innerSvg, diagFrame.getAttribute("data-diag-title") || "", DATA.tiers[state.tierIdx].visual_caption, diagFrame);
+      var innerStage = diagFrame.querySelector(".diag-stage") || diagFrame.querySelector("svg");
+      openSvgPopupModal(innerStage, diagFrame.getAttribute("data-diag-title") || "", DATA.tiers[state.tierIdx].visual_caption, diagFrame);
       return;
     }
 

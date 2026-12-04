@@ -26,7 +26,7 @@ window.BABEL_DATA = {
         "title": "Nose Against the Brick: Why the Wall Disappears at Zero Metres",
         "subtitle": "When you stand too close, daily checklists feel like reality.",
         "visual_type": "workfloor_split",
-        "visual_caption": "Serial EITHER/OR boxes vs. parallel craft lane.",
+        "visual_caption": "One-track lock boxes vs. parallel craft lane.",
         "visual_scene": {
           "left_pole": {
             "label": "Fixed Role Template",
@@ -592,7 +592,7 @@ window.BABEL_DATA = {
           "serial_rule": "EITHER you belong to one administrative nest, OR to the other — never across the regional, language, or enclave boundary.",
           "build_up_line": "At five kilometres up, local pride appears as a dense mosaic of provinces, regions, language laws, and enclaves — each united under its national flag, yet clashing along internal seams."
         },
-        "summary": "Now rise above the rooftops across a thirty to fifty kilometre region. Even inside one passport and one national tax system, internal provincial, regional, and federal-state borders create different care budgets, schooling rules, and waiting times. Across the Netherlands (12 provinces) and Belgium (3 Regions, 3 Communities, and 10 provinces), daily life moves in a natural circle while internal administrative lines divide that circle into separate squares.",
+        "summary": "Now rise above the rooftops across a thirty to fifty kilometre region. Even inside one passport and one national tax system, internal provincial, regional, and federal-state borders create different care budgets, schooling rules, and waiting times. Across the Netherlands (12 provinces) and Belgium (3 Regions, 3 Communities, and 10 provinces), daily life moves in a natural circle while internal administrative lines divide that circle into separate squares. Recognising that this same pattern repeats across regions is not a reason to resign; it shows that one clearer local bridge immediately helps families on both sides of the line.",
         "everyday_examples": [
           {
             "tag": "The Netherlands · 1579 Union",
@@ -1645,7 +1645,7 @@ window.BABEL_DATA = {
           "serial_rule": "EITHER you fit completely inside one national state, OR you fall between 27 flags — never both rooted and cross-border.",
           "build_up_line": "At one thousand kilometres, the divide between 50 US states under one flag and 27 European states side by side turns into a continental deadlock for 14M+ mobile citizens."
         },
-        "summary": "Across the Atlantic, the European Union and the United States operate as opposite templates, and both leave the inverse profile stranded inside their own borders. The EU was built for Settlers who stay inside one Member State with strong local healthcare and social protection, yet makes everyday life deeply difficult for Movers crossing borders. The US was built for Movers with one federal labour market across 50 states, yet exposes Settlers who rely on a stable local safety net to employer-tied healthcare and uneven state-level Medicaid and unemployment rules.",
+        "summary": "Across the Atlantic, the European Union and the United States operate as opposite templates, and both leave the inverse profile stranded inside their own borders. The EU was built for Settlers who stay inside one Member State with strong local healthcare and social protection, yet makes everyday life deeply difficult for Movers crossing borders. The US was built for Movers with one federal labour market across 50 states, yet exposes Settlers who rely on a stable local safety net to employer-tied healthcare and uneven state-level Medicaid and unemployment rules. Seeing the same mechanism across twenty-seven countries is not grounds for fatalism, because every modest, voluntary bridge built at national or regional level adds up to real change.",
         "everyday_examples": [
           {
             "tag": "Scale & Mobility (14M+ / 7M+)",
@@ -1911,7 +1911,7 @@ window.BABEL_DATA = {
           "serial_rule": "EITHER a state sits 100% inside every uniform box, OR mobile workers hit treaty seams between EEA, bilateral, euro, and opt-out rings.",
           "build_up_line": "At 2,500 kilometres, Europe is not one uniform super-state, but concentric rings of neighbours who want friendship and trade while guarding their own identity."
         },
-        "summary": "Move outward to a distance of 2,500 kilometres until Europe's outer ring comes into view. Around the twenty-seven Member States sit close European neighbours outside the European Union — Norway, Iceland, Liechtenstein, Switzerland, the United Kingdom, Montenegro, Kosovo, and five European microstates. Each links to the European single market, Schengen, or the euro through separate treaties while guarding its own institutions and currency [1]. For citizens working across those external seams, separate treaty frameworks create sudden gaps in healthcare, pensions, and residency rights.",
+        "summary": "Move outward to a distance of 2,500 kilometres until Europe's outer ring comes into view. Around the twenty-seven Member States sit close European neighbours outside the European Union — Norway, Iceland, Liechtenstein, Switzerland, the United Kingdom, Montenegro, Kosovo, and five European microstates. Each links to the European single market, Schengen, or the euro through separate treaties while guarding its own institutions and currency [1]. For citizens working across those external seams, separate treaty frameworks create sudden gaps in healthcare, pensions, and residency rights. The fact that the same seam appears along every outer corridor is not an excuse to shrug: practical bilateral fixes at one border quickly become a working blueprint for the next.",
         "everyday_examples": [
           {
             "tag": "Switzerland · 120+ Bilateral Accords",
@@ -2194,9 +2194,9 @@ window.BABEL_DATA = {
           "eyebrow": "The Structural Synthesis · Serial vs. Parallel",
           "title": "Why Serial (EITHER/OR) Always Locks Up for Nomads & Why Parallel (BOTH/AND) Protects Both Worlds",
           "serial_vs_parallel": {
-            "serial_title": "Serial model (EITHER / OR)",
+            "serial_title": "One-track lock model",
             "serial_summary": "One line, one country, one compartment at a time. For anyone remaining inside a single circle for life, a serial system works clearly and reliably. As soon as a life connects multiple places, however, serial rules demand that you surrender your accrued rights or drop to zero.",
-            "parallel_title": "Parallel track (BOTH / AND — EU-Nomad)",
+            "parallel_title": "Parallel bridge (EU-Nomad)",
             "parallel_summary": "Leave all 27 national homes, flags, budgets, and languages and traditions 100% untouched. Lay one narrow, voluntary parallel translation lane alongside them for citizens whose lives span more than one member state."
           },
           "settled_vs_nomad": {
@@ -2233,7 +2233,7 @@ window.BABEL_DATA = {
                 }
               ],
               "why_nomads_stay": "In every era of human history, a vital share of people move between cities and regions — through border-basin employment, specialist craft, study, love, or medical care.",
-              "serial_failure": "A serial EITHER/OR system cannot process A → B → C → D: it forces mobile citizens to give up their identity or traps them between 27 disconnected counters.",
+              "serial_failure": "A one-track lock system cannot process A → B → C → D: it forces mobile citizens to give up their identity or traps them between 27 disconnected counters.",
               "parallel_exit": "The voluntary parallel track (EU-Nomad) connects A → B → C → D cleanly while leaving every one of the 27 national homes, flags, languages and traditions 100% whole."
             }
           },
@@ -2249,7 +2249,7 @@ window.BABEL_DATA = {
         },
         "escalation_step": {
           "conflict_label": "The Conclusion — Two Ways to Live & One Parallel Track",
-          "serial_rule": "Serial EITHER/OR forces rooted nests and mobile citizens to fight over one mould; parallel BOTH/AND lets both ways of life flourish side by side.",
+          "serial_rule": "A one-track lock forces rooted nests and mobile citizens to fight over one mould; parallel BOTH/AND lets both ways of life flourish side by side.",
           "build_up_line": "With all eight levels in view, the penny drops: from the smallest work order to Europe's outer ring, the exact same mechanism repeats under different names."
         },
         "summary": "From zero metres at a local counter to ten thousand kilometres across 193 United Nations countries, the exact same design habit repeats at every distance. Capital, supervision, and tax data move automatically across borders, while everyday healthcare, work history, and disability protection stall at invisible institutional walls. Unlocking that gap does not require erasing any national home — only a small, voluntary BOTH/AND hinge at each scale.",
@@ -2457,8 +2457,8 @@ window.BABEL_DATA = {
           }
         ],
         "shared_core": {
-          "eyebrow": "Step B · Common Thread Across Scales 1 to 7",
-          "title": "What All Seven Scales Share — And the Small Hinge That Unlocks Them",
+          "eyebrow": "Common Thread Across Levels 1 to 7",
+          "title": "What All Seven Levels Share: And the Small Hinge That Unlocks Them",
           "already_works": {
             "badge": "What Already Works Across Every Scale",
             "title": "Strong Homes, Living Languages & Reliable Solidarity",
@@ -2466,13 +2466,13 @@ window.BABEL_DATA = {
           },
           "missing_hinge": {
             "badge": "The Single Missing Hinge",
-            "title": "From Rigid EITHER / OR to Practical BOTH / AND",
+            "title": "From a Rigid One-Track Lock to a Practical Parallel Bridge",
             "body": "At every level, from a local counter form to a global treaty, administrative design forces citizens into a rigid EITHER / OR choice. Real lives are BOTH / AND. No sweeping constitutional overhaul is needed, and no country has to give up its own language, culture, or social security: small, targeted BOTH / AND bridges are enough to stay yourself and cooperate seamlessly."
           }
         },
         "seven_steps": {
           "eyebrow": "Step C · Legally Feasible Reform Map",
-          "title": "Seven Practical BOTH/AND Steps — One Realistic Fix per Scale",
+          "title": "Seven Practical Steps: One Realistic Fix per Level",
           "intro": "Grounded in documented cross-border audit findings, each scale can be unlocked with one targeted, legally feasible bridge that leaves existing national homes intact.",
           "steps": [
             {
@@ -2658,7 +2658,7 @@ window.BABEL_DATA = {
       {
         "id": "p1",
         "number": "01",
-        "title": "The EITHER/OR Clamp Versus BOTH/AND Reality",
+        "title": "One-Track Locks Versus Parallel Reality",
         "subtitle": "Same mechanism, different names: systems accept EITHER box A OR box B, but lock up when life is BOTH/AND.",
         "mechanism": "Whether it is a job code on Scale 1, a work status on Level 5, or two countries on Level 6: forms demand one single box and reject any life that touches two at once.",
         "everyday_trace": "The teacher or nurse balancing screen rules and human care, or the worker combining two roles or two countries.",

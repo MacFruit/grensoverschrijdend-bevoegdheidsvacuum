@@ -1232,7 +1232,7 @@ if (resetBtn) {
       "noscript", "sup", ".sr-only", "[hidden]", "[data-tts-skip]",
       ".filter-bar", ".btn-group", ".kbd-hint", ".meta-chip", ".eyebrow",
       ".badge", ".babel-zoom-bar", ".babel-flag-wall", ".babel-t8-flag-strip",
-      ".babel-footnotes", ".section-footnotes-strip", "#siteFootnotePopover", ".fn-trigger", ".sandbox-support-box", "details:not([open])", "table"
+      ".babel-footnotes", "details.tech-refs-accordion", ".section-footnotes-strip", "#siteFootnotePopover", ".fn-trigger", ".sandbox-support-box", "details:not([open])", "table"
     ].join(",");
 
     var INLINE_SKIP_SELECTOR = "script,style,svg,button,sup,.fn-trigger,.section-footnotes-strip,.sr-only,[hidden],[data-tts-skip],.badge,.eyebrow,.meta-chip,.kbd-hint";
@@ -1248,7 +1248,10 @@ if (resetBtn) {
     var speakToken = 0;
     var pauseTimer = null;
     var activeHighlightEl = null;
-    var lastDetectedBase = "";
+    var lockedPageLang = null;
+    var lockedLangSig = "";
+    var popupSpeakToken = 0;
+    var activePopupBtn = null;
 
     var bar = null;
     var prevBtn = null;
@@ -1283,41 +1286,45 @@ if (resetBtn) {
       return makeLangInfo(base, raw);
     }
 
-    function detectSpokenLang(text) {
-      var fallback = lastDetectedBase ? makeLangInfo(lastDetectedBase, "") : detectSpeechLang();
-      if (!text) return fallback;
+    function getLangSignal() {
+      var docLang = (document.documentElement.lang || "").trim().toLowerCase();
+      var m = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
+      var gt = m ? decodeURIComponent(m[1] || "") : "";
+      var tr = document.documentElement.classList.contains("translated-ltr") || document.documentElement.classList.contains("translated-rtl") ? "1" : "0";
+      return docLang + "|" + gt + "|" + tr;
+    }
+
+    function scoreLangFromText(text) {
+      if (!text) return "";
       var words = String(text).toLowerCase().match(/[a-z\u00e0-\u00ff]+/g);
-      if (!words || words.length < 3) return fallback;
-
+      if (!words || words.length < 4) return "";
       var langs = ["nl", "en", "de", "fr", "es", "it"];
-      var bestLang = "";
-      var bestScore = 0;
-      var secondScore = 0;
+      var bestLang = "", bestScore = 0, secondScore = 0;
       for (var i = 0; i < langs.length; i++) {
-        var l = langs[i];
-        var dict = STOPWORDS[l];
-        var score = 0;
-        for (var j = 0; j < words.length; j++) {
-          if (dict[words[j]]) score += 1;
-        }
-        if (score > bestScore) {
-          secondScore = bestScore;
-          bestScore = score;
-          bestLang = l;
-        } else if (score > secondScore) {
-          secondScore = score;
-        }
+        var l = langs[i], dict = STOPWORDS[l], sc = 0;
+        for (var j = 0; j < words.length; j++) { if (dict[words[j]]) sc += 1; }
+        if (sc > bestScore) { secondScore = bestScore; bestScore = sc; bestLang = l; }
+        else if (sc > secondScore) { secondScore = sc; }
       }
+      return (bestLang && bestScore >= 3 && bestScore > secondScore) ? bestLang : "";
+    }
 
-      if (bestLang && bestScore >= 2 && bestScore > secondScore) {
-        lastDetectedBase = bestLang;
-        return makeLangInfo(bestLang, "");
+    function detectPageSpokenLang(forceRefresh) {
+      var sig = getLangSignal();
+      if (!forceRefresh && lockedPageLang && sig === lockedLangSig) {
+        return lockedPageLang;
       }
-      if (bestLang && bestScore === 1 && secondScore === 0 && words.length <= 6) {
-        lastDetectedBase = bestLang;
-        return makeLangInfo(bestLang, "");
-      }
-      return fallback;
+      var mainEl = document.querySelector("main") || document.body;
+      var sample = (mainEl.innerText || mainEl.textContent || "").replace(/\s+/g, " ").trim().slice(0, 1800);
+      var fallback = detectSpeechLang();
+      var byText = sample.length >= 400 ? scoreLangFromText(sample) : scoreLangFromText(sample);
+      lockedPageLang = byText ? makeLangInfo(byText, "") : fallback;
+      lockedLangSig = sig;
+      return lockedPageLang;
+    }
+
+    function detectSpokenLang() {
+      return detectPageSpokenLang(false);
     }
 
     function pickVoice(langInfo) {
@@ -1594,7 +1601,7 @@ if (resetBtn) {
       var mainEl = document.querySelector("main") || document.body;
       var segments = [];
       var visited = [];
-      lastDetectedBase = "";
+      detectPageSpokenLang(true);
 
       // Pre-detect page language from main visible text so short headings stay locked to live translated language
       var sampleText = (mainEl.innerText || mainEl.textContent || "").slice(0, 1400);
@@ -1829,7 +1836,7 @@ if (resetBtn) {
     }
 
     function updateUi() {
-      var isNlUi = (lastDetectedBase || detectSpeechLang().base) === "nl";
+      var isNlUi = detectPageSpokenLang(false).base === "nl";
       // Never overwrite visible text inside #siteAudioBtn so Chrome Translate stays intact
       btn.setAttribute("aria-pressed", (isActive && !isPaused) ? "true" : "false");
       btn.classList.toggle("is-active", !!isActive);
@@ -2016,6 +2023,28 @@ if (resetBtn) {
       if (!mainEl.contains(t)) return;
       if (t.closest(INTERACTIVE_IGNORE_SELECTOR)) return;
 
+      var openRefItem = t.closest("details.tech-refs-accordion[open] li, details.tech-refs-accordion[open] p");
+      if (openRefItem) {
+        ev.preventDefault();
+        var refTxt = extractCleanElementText(openRefItem);
+        if (refTxt) {
+          speakToken += 1;
+          clearPauseTimer();
+          synth.cancel();
+          applyHighlight(openRefItem);
+          var rLang = detectPageSpokenLang(false);
+          var rNorm = normalizeForSpeech(refTxt, rLang.base);
+          if (rNorm) {
+            var rUtt = new window.SpeechSynthesisUtterance(rNorm);
+            rUtt.lang = rLang.bcp47;
+            rUtt.rate = currentRate;
+            var rv = pickVoice(rLang);
+            if (rv) rUtt.voice = rv;
+            synth.speak(rUtt);
+          }
+        }
+        return;
+      }
       var clickable = t.closest(".tts-clickable[data-tts-idx]");
       if (!clickable) return;
       var targetIdx = parseInt(clickable.getAttribute("data-tts-idx"), 10);
@@ -2038,6 +2067,55 @@ if (resetBtn) {
         }, 90);
       }
     });
+
+    window.siteStopPopupAudio = function () {
+      popupSpeakToken += 1;
+      if (activePopupBtn) {
+        activePopupBtn.classList.remove("is-playing");
+        activePopupBtn.setAttribute("aria-pressed", "false");
+        activePopupBtn = null;
+      }
+      if (!isActive || isPaused) synth.cancel();
+    };
+
+    window.siteSpeakPopup = function (rawText, triggerBtn) {
+      if (activePopupBtn && activePopupBtn === triggerBtn && triggerBtn.classList.contains("is-playing")) {
+        window.siteStopPopupAudio();
+        return;
+      }
+      if (isActive && !isPaused) {
+        togglePause();
+      }
+      window.siteStopPopupAudio();
+      var langInfo = detectPageSpokenLang(false);
+      var norm = normalizeForSpeech(rawText, langInfo.base);
+      if (!norm) return;
+      var parts = splitTextToStrings(norm);
+      if (!parts.length) return;
+      var myPopToken = ++popupSpeakToken;
+      activePopupBtn = triggerBtn || null;
+      if (activePopupBtn) {
+        activePopupBtn.classList.add("is-playing");
+        activePopupBtn.setAttribute("aria-pressed", "true");
+      }
+      synth.cancel();
+      var pi = 0;
+      function nextPop() {
+        if (myPopToken !== popupSpeakToken || pi >= parts.length) {
+          if (myPopToken === popupSpeakToken) window.siteStopPopupAudio();
+          return;
+        }
+        var u = new window.SpeechSynthesisUtterance(parts[pi]);
+        u.lang = langInfo.bcp47;
+        u.rate = currentRate;
+        var pv = pickVoice(langInfo);
+        if (pv) u.voice = pv;
+        u.onend = function () { if (myPopToken !== popupSpeakToken) return; pi += 1; nextPop(); };
+        u.onerror = function () { if (myPopToken !== popupSpeakToken) return; pi += 1; nextPop(); };
+        synth.speak(u);
+      }
+      nextPop();
+    };
 
     window.addEventListener("beforeunload", function () {
       speakToken += 1;
@@ -2110,8 +2188,23 @@ if (resetBtn) {
       popCloseBtn.setAttribute("aria-label", "Close footnote");
       popCloseBtn.addEventListener("click", function () { closePopover(true); });
 
+      var popActions = document.createElement("div");
+      popActions.className = "site-fn-pop-actions";
+      var popListenBtn = document.createElement("button");
+      popListenBtn.type = "button";
+      popListenBtn.className = "popup-listen-btn";
+      popListenBtn.setAttribute("aria-pressed", "false");
+      var isNlInit = (document.documentElement.lang || "").toLowerCase().indexOf("nl") === 0;
+      popListenBtn.innerHTML = '<span aria-hidden="true">\uD83D\uDD0A</span> <span class="audio-btn-label">' + (isNlInit ? "Luister" : "Listen") + '</span>';
+      popListenBtn.addEventListener("click", function () {
+        if (typeof window.siteSpeakPopup === "function" && popBodyEl) {
+          window.siteSpeakPopup((popBodyEl.innerText || popBodyEl.textContent || "").trim(), popListenBtn);
+        }
+      });
+      popActions.appendChild(popListenBtn);
+      popActions.appendChild(popCloseBtn);
       head.appendChild(titleWrap);
-      head.appendChild(popCloseBtn);
+      head.appendChild(popActions);
 
       popBodyEl = document.createElement("div");
       popBodyEl.className = "site-fn-pop-body";
@@ -2142,6 +2235,7 @@ if (resetBtn) {
     }
 
     function closePopover(restoreFocus) {
+      if (typeof window.siteStopPopupAudio === "function") window.siteStopPopupAudio();
       if (popover) popover.hidden = true;
       if (activeTrigger) {
         activeTrigger.setAttribute("aria-expanded", "false");
