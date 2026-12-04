@@ -235,7 +235,7 @@ window.FLAG_MANIFEST = {
     {
       "code": "be_prov_brabant_wallon",
       "name_nl": "Brabant wallon",
-      "name_en": "Brabant wallon",
+      "name_en": "Province of Walloon Brabant",
       "file": "../assets/vlaggen/be_prov_brabant_wallon.svg",
       "group": "be_provinces",
       "fact_nl": "French-speaking university and life-science province south of Brussels established in 1995.",

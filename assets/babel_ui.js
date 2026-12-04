@@ -1549,7 +1549,7 @@ function renderTier6Stage(tier) {
         '<div class="babel-t8-exit-head">' +
           '<span class="eyebrow">From Theory to Practice</span>' +
           '<h3>From Theory to Practice: what you can do at your level</h3>' +
-          '<p>Move directly from understanding the pattern to the three practical routes below: the policy solution, the European systems map, or the empirical field audit and two-page practice map.</p>' +
+          '<p>Move directly from understanding the pattern to the four practical routes below: the policy solution, the European systems map, the empirical field audit, or the neutral mirroring method for citizens.</p>' +
         '</div>' +
         '<div class="babel-t8-exit-grid">' +
           '<a class="babel-t8-exit-card" href="proposal.html">' +
@@ -1571,6 +1571,11 @@ function renderTier6Stage(tier) {
               '<a class="primary-cta" style="margin-top:0;" href="downloads.html#sec-practice-maps">2-Page Practice Map (NL/EN/DE) &#8594;</a>' +
             '</div>' +
           '</div>' +
+          '<a class="babel-t8-exit-card" href="method.html">' +
+            '<span class="babel-t8-exit-tag">4. For Citizens</span>' +
+            '<strong>For citizens: the neutral mirroring method &#8594;</strong>' +
+            '<p>Four calm steps to log written contradictions, escalate free of charge to independent oversight bodies, and protect household autonomy without burning out in court.</p>' +
+          '</a>' +
         '</div>' +
       '</section>'
     );
