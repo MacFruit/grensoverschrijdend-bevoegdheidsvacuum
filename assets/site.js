@@ -1209,7 +1209,7 @@ if (resetBtn) {
       BKR: 1, ING: 1, AVG: 1, WIA: 1, WMO: 1, GGD: 1, ACM: 1, AP: 1,
       VAT: 1, GDP: 1, ISO: 1, PDF: 1, CC: 1, BY: 1, PETI: 1, EC: 1,
       EESSI: 1, DAC: 1, CRS: 1, RIZIV: 1, RSZ: 1, ICD: 1, ICF: 1,
-      GIP: 1, EURES: 1, KIFID: 1, AFM: 1, CPLT: 1
+      GIP: 1, EURES: 1, KIFID: 1, AFM: 1, CPLT: 1, BSN: 1, GDPR: 1
     };
 
     var LOCALE_MAP = {
