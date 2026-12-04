@@ -1642,15 +1642,17 @@ function renderTier6Stage(tier) {
         '</div>' +
         '<div class="babel-paradox-grid">' +
           '<div class="babel-paradox-col is-either">' +
+            '<span class="tts-only">On the one hand: </span>' +
             '<h4>' + esc(UI.ofOfTitle) + '</h4>' +
             '<p>' + escProse(ofRule) + '</p>' +
           '</div>' +
           '<div class="babel-paradox-col is-both">' +
+            '<span class="tts-only">On the other hand: </span>' +
             '<h4>' + esc(UI.enEnTitle) + '</h4>' +
             '<p>' + escProse(enRule) + '</p>' +
           '</div>' +
         '</div>' +
-        '<div class="babel-paradox-toll"><strong>' + esc(UI.bodyTollLabel) + ':</strong> ' + escProse(p.body_toll || "") + '</div>' +
+        '<div class="babel-paradox-toll"><span class="tts-only">In short: </span><strong>' + esc(UI.bodyTollLabel) + ':</strong> ' + escProse(p.body_toll || "") + '</div>' +
       '</div>'
     );
   }
@@ -1972,6 +1974,7 @@ function renderTier6Stage(tier) {
 
           '<div class="babel-block">' +
             '<h3>' + esc(UI.examplesTitle) + '</h3>' +
+            '<span class="tts-only tts-cue">Examples are:</span>' +
             '<div class="babel-examples-grid">' +
               tier.everyday_examples.map(function (ex, idx) {
                 var key = tier.id + "-" + idx;
@@ -2036,6 +2039,7 @@ function renderTier6Stage(tier) {
     if (next !== state.tierIdx) {
       state.tierIdx = next;
       render(DATA.tiers[next].scale_label + ": " + DATA.tiers[next].title, { onTierSwitch: true });
+      window.dispatchEvent(new CustomEvent("site:storyChanged", { detail: { tierIdx: next, tierId: DATA.tiers[next].id } }));
     }
   }
 
@@ -2237,6 +2241,7 @@ function renderTier6Stage(tier) {
     if (idx !== state.tierIdx) {
       state.tierIdx = idx;
       render(DATA.tiers[idx].scale_label + ": " + DATA.tiers[idx].title, { onTierSwitch: true });
+      window.dispatchEvent(new CustomEvent("site:storyChanged", { detail: { tierIdx: idx, tierId: DATA.tiers[idx].id } }));
     }
   });
 

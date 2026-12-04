@@ -1182,7 +1182,7 @@ if (resetBtn) {
   /* === END V23 GOOGLE TRANSLATE SWITCHER === */
 
 
-  /* === V23 WEB SPEECH AUDIO READER === */
+  /* === V23 WEB SPEECH AUDIO READER (STORY MODE) === */
   function setupSiteAudioReader() {
     var btn = document.getElementById("siteAudioBtn");
     if (!btn) return;
@@ -1196,81 +1196,443 @@ if (resetBtn) {
 
     var synth = window.speechSynthesis;
     var RATE_KEY = "ga_tts_rate_v1";
-    var rates = [0.9, 1.0, 1.15, 1.3];
+    var rates = [0.9, 1.0, 1.15];
     var currentRate = 1.0;
     try {
       var savedRate = parseFloat(localStorage.getItem(RATE_KEY) || "1.0");
       if (rates.indexOf(savedRate) !== -1) currentRate = savedRate;
     } catch (e) {}
 
-    var chunks = [];
+    var ACRONYM_ALLOW = {
+      EU: 1, UN: 1, US: 1, UK: 1, NL: 1, BE: 1, UWV: 1, SVB: 1, CM: 1,
+      BKR: 1, ING: 1, AVG: 1, WIA: 1, WMO: 1, GGD: 1, ACM: 1, AP: 1,
+      VAT: 1, GDP: 1, ISO: 1, PDF: 1
+    };
+
+    var SKIP_SELECTOR = [
+      "script", "style", "nav", "header.site-topbar", "footer", "svg",
+      "button", "form", "select", "option", "input", "textarea", "label",
+      "noscript", "sup", ".sr-only", "[hidden]", "[data-tts-skip]",
+      ".filter-bar", ".btn-group", ".kbd-hint", ".meta-chip", ".eyebrow",
+      ".badge", ".babel-zoom-bar", ".babel-flag-wall", ".babel-t8-flag-strip",
+      ".babel-footnotes", ".sandbox-support-box", "details:not([open])", "table"
+    ].join(",");
+
+    var INLINE_SKIP_SELECTOR = "script,style,svg,button,sup,.sr-only,[hidden],[data-tts-skip],.badge,.eyebrow,.meta-chip,.kbd-hint";
+    var EXAMPLE_CARD_SELECTOR = ".babel-ex-card,.babel-example,.example-card";
+    var GENERIC_CARD_SELECTOR = ".card,.grid-card,.pillar-card,.summary-card";
+
+    var queue = [];
     var idx = 0;
     var isActive = false;
     var isPaused = false;
+    var speakToken = 0;
+    var pauseTimer = null;
+    var activeHighlightEl = null;
+
     var bar = null;
+    var prevBtn = null;
     var playBtn = null;
+    var nextBtn = null;
     var rateBtn = null;
     var progEl = null;
 
-    function detectSpeechLang2() {
+    function detectSpeechLang() {
+      var raw = "";
       var m = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
       if (m) {
         var parts = decodeURIComponent(m[1] || "").split("/");
         if (parts.length >= 3 && parts[2]) {
-          return parts[2].toLowerCase().slice(0, 2);
+          raw = parts[2].trim().toLowerCase();
         }
       }
-      var docLang = (document.documentElement.lang || "en").toLowerCase().slice(0, 2);
-      return docLang === "nl" ? "nl" : "en";
+      var docLang = (document.documentElement.lang || "").trim().toLowerCase();
+      if (!raw || raw === "auto") {
+        raw = docLang || "en";
+      } else if (docLang && docLang.indexOf(raw) === 0 && docLang.length > raw.length) {
+        raw = docLang;
+      }
+      var base = raw.split("-")[0] || "en";
+      var localeMap = {
+        nl: "nl-NL", en: "en-US", de: "de-DE", fr: "fr-FR",
+        es: "es-ES", it: "it-IT", pt: "pt-PT", pl: "pl-PL"
+      };
+      var bcp47 = raw.indexOf("-") !== -1 ? raw : (localeMap[base] || raw);
+      return { base: base, full: bcp47.toLowerCase(), bcp47: bcp47 };
     }
 
-    function pickVoice(lang2) {
+    function pickVoice(langInfo) {
       var voices = synth.getVoices ? synth.getVoices() : [];
       if (!voices || !voices.length) return null;
-      var exact = null;
-      var fallback = null;
+      var base = langInfo.base;
+      var full = langInfo.full;
+      var qualityRe = /Natural|Neural|Online|Google/i;
+      var best = null;
+      var bestScore = -1;
+
       for (var i = 0; i < voices.length; i++) {
         var v = voices[i];
-        var vl = (v.lang || "").toLowerCase();
-        if (vl.indexOf(lang2) === 0) {
-          if (!fallback) fallback = v;
-          if ((lang2 === "nl" && vl === "nl-nl") || (lang2 === "en" && (vl === "en-gb" || vl === "en-us"))) {
-            exact = v;
-            break;
-          }
+        var vl = (v.lang || "").toLowerCase().replace("_", "-");
+        if (!vl) continue;
+        var vBase = vl.split("-")[0];
+        if (vBase !== base) continue;
+
+        var isExact = (vl === full) ||
+          (base === "nl" && vl === "nl-nl") ||
+          (base === "en" && (vl === "en-gb" || vl === "en-us"));
+        var isHighQuality = qualityRe.test(v.name || "");
+
+        var score = 0;
+        if (isExact && isHighQuality) score = 40;
+        else if (isExact) score = 30;
+        else if (isHighQuality) score = 20;
+        else score = 10;
+
+        if (isHighQuality && /Natural|Neural/i.test(v.name || "")) score += 2;
+        if (v.default) score += 1;
+
+        if (score > bestScore) {
+          bestScore = score;
+          best = v;
         }
       }
-      return exact || fallback;
+      return best;
     }
 
-    function extractMainText() {
-      var mainEl = document.querySelector("main") || document.body;
-      var clone = mainEl.cloneNode(true);
-      var rm = clone.querySelectorAll("script,style,nav,footer,svg,button,.sr-only,[hidden]");
+    function normalizeForSpeech(text, langBase) {
+      if (!text) return "";
+      var s = String(text);
+
+      // Strip surrogate-pair emojis and decorative/pictographic Unicode symbols
+      s = s.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, " ");
+      s = s.replace(/[\u2600-\u27BF\uFE0E\uFE0F]/g, " ");
+
+      // Strip stray footnote brackets like [1], [12] and UI expand hints
+      s = s.replace(/\[\d+\]/g, " ");
+      s = s.replace(/\((?:click|klik)\s*\+\s*(?:for|voor)\s+[^)]+\)/gi, " ");
+
+      // Language-aware compound concepts & pairs
+      s = s.replace(/\bOF\s*\/\s*OF\b/g, "of, of");
+      s = s.replace(/\bEN\s*\/\s*EN\b/g, "en, en");
+      s = s.replace(/\bEITHER\s*\/\s*OR\b/g, "either or");
+      s = s.replace(/\bBOTH\s*\/\s*AND\b/g, "both and");
+
+      var nlBePhrase = langBase === "nl"
+        ? "Nederland en Belgi\u00eb"
+        : (langBase === "de" ? "die Niederlande und Belgien" : "the Netherlands and Belgium");
+      s = s.replace(/\bNL\s*[\u2013\u2014\-/]\s*BE\b/g, nlBePhrase);
+      s = s.replace(/\bEU[\-\u2013\s]?27\b/g, "EU 27");
+
+      var dotWord = langBase === "nl" ? "punt" : (langBase === "de" ? "Punkt" : "dot");
+      s = s.replace(/grensarbeid\.org/gi, "grensarbeid " + dotWord + " org");
+
+      // Strip decorative UI arrows, bullets, pipes and geometric glyphs
+      s = s.replace(/[\u2190-\u21FF\u25A0-\u25FF\u2900-\u297F\u2022\u00B7|│▪▫◆◇★☆✓✔✕✖]/g, " ");
+
+      // Convert em-dashes and spaced en-dashes to gentle spoken commas
+      s = s.replace(/\s*[\u2014]\s*/g, ", ");
+      s = s.replace(/\s+[\u2013\-]\s+/g, ", ");
+
+      // Lowercase ALL-CAPS words of 2+ letters except allowlisted acronyms
+      s = s.replace(/\b([A-Z\u00C0-\u00D6\u00D8-\u00DE]{2,})\b/g, function (word) {
+        if (ACRONYM_ALLOW[word]) return word;
+        return word.toLowerCase();
+      });
+
+      // Tidy whitespace and repeated punctuation
+      s = s.replace(/\s+/g, " ").trim();
+      s = s.replace(/\s+([,.;:!?])/g, "$1");
+      s = s.replace(/\.{2,}/g, ".");
+      s = s.replace(/,\s*,+/g, ",");
+      s = s.replace(/:\s*\./g, ":");
+      s = s.replace(/\.\s*,/g, ".");
+      s = s.replace(/^[,\s;:\-]+/, "").trim();
+
+      if (!s || /^[\s.,;:!?'"()\-\/]+$/.test(s)) return "";
+      return s;
+    }
+
+    function splitIntoChunks(text, pauseMs, el) {
+      var MAX_LEN = 220;
+      if (!text) return [];
+      if (text.length <= MAX_LEN) {
+        return [{ text: text, pauseMs: pauseMs, el: el }];
+      }
+
+      var rawSentences = [];
+      var reSent = /[.!?]+(?:\s+|$)/g;
+      var lastSentIdx = 0;
+      var mSent;
+      while ((mSent = reSent.exec(text)) !== null) {
+        var endSentIdx = mSent.index + mSent[0].length;
+        var pieceSent = text.slice(lastSentIdx, endSentIdx).trim();
+        if (pieceSent) rawSentences.push(pieceSent);
+        lastSentIdx = endSentIdx;
+      }
+      if (lastSentIdx < text.length) {
+        var tailSent = text.slice(lastSentIdx).trim();
+        if (tailSent) rawSentences.push(tailSent);
+      }
+      if (!rawSentences.length) rawSentences = [text];
+      var pieces = [];
+      for (var i = 0; i < rawSentences.length; i++) {
+        var sent = rawSentences[i].trim();
+        if (!sent) continue;
+        if (sent.length <= MAX_LEN) {
+          pieces.push(sent);
+        } else {
+          // Gently split extra-long sentences on clause boundaries (ES5/Safari-safe, no lookbehind)
+          var rawParts = sent.split(/([,;:])\s+/);
+          var clauses = [];
+          for (var c = 0; c < rawParts.length; c += 2) {
+            var part = (rawParts[c] || "") + (rawParts[c + 1] || "");
+            if (part.trim()) clauses.push(part.trim());
+          }
+          if (!clauses.length) clauses = [sent];
+          var cBuf = "";
+          for (var j = 0; j < clauses.length; j++) {
+            var cl = clauses[j].trim();
+            if (!cl) continue;
+            if (cBuf && (cBuf.length + 1 + cl.length) > MAX_LEN) {
+              pieces.push(cBuf);
+              cBuf = cl;
+            } else {
+              cBuf = cBuf ? (cBuf + " " + cl) : cl;
+            }
+          }
+          if (cBuf) pieces.push(cBuf);
+        }
+      }
+
+      var packed = [];
+      var buf = "";
+      for (var k = 0; k < pieces.length; k++) {
+        var p = pieces[k];
+        if (buf && (buf.length + 1 + p.length) > MAX_LEN) {
+          packed.push(buf);
+          buf = p;
+        } else {
+          buf = buf ? (buf + " " + p) : p;
+        }
+      }
+      if (buf) packed.push(buf);
+
+      var out = [];
+      for (var m = 0; m < packed.length; m++) {
+        out.push({
+          text: packed[m],
+          pauseMs: (m === packed.length - 1) ? pauseMs : 120,
+          el: el
+        });
+      }
+      return out;
+    }
+
+    function matchesSel(el, sel) {
+      if (!el || el.nodeType !== 1) return false;
+      var fn = el.matches || el.msMatchesSelector || el.webkitMatchesSelector;
+      if (!fn) return false;
+      try { return fn.call(el, sel); } catch (e) { return false; }
+    }
+
+    function isNodeVisible(el) {
+      if (!el || el.nodeType !== 1) return false;
+      if (el.hidden || el.getAttribute("hidden") !== null) return false;
+      if (el.classList && (el.classList.contains("tts-only") || el.classList.contains("tts-story-summary"))) {
+        if (el.closest && el.closest("[hidden], details:not([open])")) return false;
+        return true;
+      }
+      if (el.getAttribute("aria-hidden") === "true") return false;
+      if (window.getComputedStyle) {
+        var cs = window.getComputedStyle(el);
+        if (cs && (cs.display === "none" || cs.visibility === "hidden")) return false;
+      }
+      return true;
+    }
+
+    function extractCleanElementText(el) {
+      var clone = el.cloneNode(true);
+      var rm = clone.querySelectorAll(INLINE_SKIP_SELECTOR);
       for (var i = 0; i < rm.length; i++) {
         if (rm[i].parentNode) rm[i].parentNode.removeChild(rm[i]);
       }
-      var raw = (clone.innerText || clone.textContent || "").replace(/\s+/g, " ").trim();
-      if (!raw) return [];
-      var sentences = raw.match(/[^.!?\n]+[.!?]+|[^.!?\n]+$/g) || [raw];
-      var out = [];
-      var buf = "";
-      for (var j = 0; j < sentences.length; j++) {
-        var s = sentences[j].trim();
-        if (!s) continue;
-        if (buf && (buf.length + 1 + s.length) > 320) {
-          out.push(buf);
-          buf = s;
-        } else {
-          buf = buf ? (buf + " " + s) : s;
-        }
-        if (buf.length >= 220) {
-          out.push(buf);
-          buf = "";
+      return (clone.textContent || "").replace(/\s+/g, " ").trim();
+    }
+
+    function buildStoryQueue() {
+      var mainEl = document.querySelector("main") || document.body;
+      var langBase = detectSpeechLang().base;
+      var segments = [];
+      var visited = [];
+
+      function pushText(raw, pauseMs, el) {
+        var norm = normalizeForSpeech(raw, langBase);
+        if (!norm) return;
+        var split = splitIntoChunks(norm, pauseMs, el);
+        for (var i = 0; i < split.length; i++) {
+          segments.push(split[i]);
         }
       }
-      if (buf) out.push(buf);
-      return out;
+
+      function markVisited(el) {
+        visited.push(el);
+      }
+
+      function isVisited(el) {
+        return visited.indexOf(el) !== -1;
+      }
+
+      function handleExampleCard(card) {
+        var titleEl = card.querySelector(".babel-ex-title, h3, h4, strong");
+        var descEl = card.querySelector(".babel-ex-short, p");
+        var detailEl = card.querySelector(".babel-ex-detail p");
+        var t = titleEl ? extractCleanElementText(titleEl) : "";
+        var d = descEl ? extractCleanElementText(descEl) : "";
+        var det = detailEl ? extractCleanElementText(detailEl) : "";
+        var combined = "";
+        if (t && d) {
+          combined = t.replace(/[:.\s]+$/, "") + ": " + d;
+        } else {
+          combined = t || d || extractCleanElementText(card);
+        }
+        if (det) {
+          combined = combined.replace(/[.\s]+$/, "") + ". " + det;
+        }
+        pushText(combined, 220, card);
+        markVisited(card);
+      }
+
+      function handleGenericCard(card) {
+        if (card.querySelector("table, form, details, section, article")) return false;
+        var titleEl = card.querySelector("h2, h3, h4, strong");
+        var ps = card.querySelectorAll("p");
+        if (!titleEl || ps.length !== 1) return false;
+        var t = extractCleanElementText(titleEl);
+        var d = extractCleanElementText(ps[0]);
+        if (!t || !d) return false;
+        pushText(t.replace(/[:.\s]+$/, "") + ": " + d, 220, card);
+        markVisited(card);
+        return true;
+      }
+
+      function walk(node) {
+        if (!node || node.nodeType !== 1) return;
+        if (isVisited(node)) return;
+
+        var isTtsOnly = node.classList && (node.classList.contains("tts-only") || node.classList.contains("tts-story-summary"));
+        if (isTtsOnly) {
+          if (!isNodeVisible(node)) return;
+          var ttsText = (node.textContent || "").replace(/\s+/g, " ").trim();
+          var pause = (node.classList.contains("tts-story-summary") || ttsText.length > 70) ? 220 : 120;
+          pushText(ttsText, pause, null);
+          markVisited(node);
+          return;
+        }
+
+        if (!isNodeVisible(node)) return;
+
+        // Example cards (checked before SKIP_SELECTOR because babel-ex-card wraps title/short inside a toggle button)
+        if (matchesSel(node, EXAMPLE_CARD_SELECTOR)) {
+          handleExampleCard(node);
+          return;
+        }
+
+        // Strict skip list (but still rescue explicit .tts-story-summary inside non-hidden skipped containers)
+        if (matchesSel(node, SKIP_SELECTOR)) {
+          var tagSkip = (node.tagName || "").toLowerCase();
+          if (tagSkip !== "script" && tagSkip !== "style" && tagSkip !== "noscript" && tagSkip !== "svg" && !matchesSel(node, "[hidden], details:not([open])")) {
+            var summaries = node.querySelectorAll(".tts-story-summary");
+            for (var s = 0; s < summaries.length; s++) {
+              if (!isVisited(summaries[s]) && isNodeVisible(summaries[s])) {
+                pushText((summaries[s].textContent || "").replace(/\s+/g, " ").trim(), 220, null);
+                markVisited(summaries[s]);
+              }
+            }
+          }
+          return;
+        }
+
+        // Simple 2-part summary/grid cards -> combine into 1 smooth sentence
+        if (matchesSel(node, GENERIC_CARD_SELECTOR)) {
+          if (handleGenericCard(node)) return;
+        }
+
+        // Paradox body-toll line (contains .tts-only + <strong> + text directly without <p>)
+        if (node.classList && node.classList.contains("babel-paradox-toll")) {
+          pushText(extractCleanElementText(node), 220, node);
+          markVisited(node);
+          return;
+        }
+
+        var tag = (node.tagName || "").toLowerCase();
+        if (tag === "h1" || tag === "h2" || tag === "h3") {
+          pushText(extractCleanElementText(node), 420, node);
+          markVisited(node);
+          return;
+        }
+        if (tag === "h4") {
+          pushText(extractCleanElementText(node), 220, node);
+          markVisited(node);
+          return;
+        }
+        if (tag === "p" || tag === "blockquote" || tag === "figcaption") {
+          var txt = extractCleanElementText(node);
+          var pPause = txt.length <= 55 ? 120 : 220;
+          pushText(txt, pPause, node);
+          markVisited(node);
+          return;
+        }
+        if (tag === "li") {
+          if (node.querySelector("p, ul, ol, h3, h4")) {
+            var liKids = node.children;
+            for (var k = 0; k < liKids.length; k++) walk(liKids[k]);
+          } else {
+            var liTxt = extractCleanElementText(node);
+            pushText(liTxt, liTxt.length <= 55 ? 120 : 220, node);
+            markVisited(node);
+          }
+          return;
+        }
+
+        var children = node.children;
+        for (var i = 0; i < children.length; i++) {
+          walk(children[i]);
+        }
+      }
+
+      walk(mainEl);
+      return segments;
+    }
+
+    function clearHighlight() {
+      if (activeHighlightEl && activeHighlightEl.classList) {
+        activeHighlightEl.classList.remove("tts-active-segment");
+      }
+      activeHighlightEl = null;
+    }
+
+    function applyHighlight(el) {
+      clearHighlight();
+      if (!el || !el.classList || !document.body.contains(el)) return;
+      el.classList.add("tts-active-segment");
+      activeHighlightEl = el;
+
+      var isQuiet = document.documentElement.getAttribute("data-quiet") === "true";
+      var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!isQuiet && !reducedMotion && typeof el.scrollIntoView === "function") {
+        try {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+        } catch (e) {
+          el.scrollIntoView(false);
+        }
+      }
+    }
+
+    function clearPauseTimer() {
+      if (pauseTimer !== null) {
+        window.clearTimeout(pauseTimer);
+        pauseTimer = null;
+      }
     }
 
     function ensureBar() {
@@ -1283,17 +1645,31 @@ if (resetBtn) {
       bar.setAttribute("aria-label", "Audio reader controls");
       bar.hidden = true;
 
+      prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = "site-audio-ctrl";
+      prevBtn.textContent = "\u23EE";
+      prevBtn.setAttribute("aria-label", "Previous segment");
+      prevBtn.addEventListener("click", function () { jumpSegment(-1); });
+
       playBtn = document.createElement("button");
       playBtn.type = "button";
       playBtn.className = "site-audio-ctrl";
-      playBtn.textContent = "⏯";
+      playBtn.textContent = "\u23EF";
       playBtn.setAttribute("aria-label", "Play or pause");
       playBtn.addEventListener("click", togglePause);
+
+      nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "site-audio-ctrl";
+      nextBtn.textContent = "\u23ED";
+      nextBtn.setAttribute("aria-label", "Next segment");
+      nextBtn.addEventListener("click", function () { jumpSegment(1); });
 
       var stopBtn = document.createElement("button");
       stopBtn.type = "button";
       stopBtn.className = "site-audio-ctrl";
-      stopBtn.textContent = "⏹";
+      stopBtn.textContent = "\u23F9";
       stopBtn.setAttribute("aria-label", "Stop reading");
       stopBtn.addEventListener("click", stopReading);
 
@@ -1311,11 +1687,13 @@ if (resetBtn) {
       var closeBtn = document.createElement("button");
       closeBtn.type = "button";
       closeBtn.className = "site-audio-ctrl";
-      closeBtn.textContent = "✕";
+      closeBtn.textContent = "\u2715";
       closeBtn.setAttribute("aria-label", "Close audio bar");
       closeBtn.addEventListener("click", stopReading);
 
+      bar.appendChild(prevBtn);
       bar.appendChild(playBtn);
+      bar.appendChild(nextBtn);
       bar.appendChild(stopBtn);
       bar.appendChild(rateBtn);
       bar.appendChild(progEl);
@@ -1328,42 +1706,59 @@ if (resetBtn) {
       if (isActive) btn.classList.add("is-active");
       else btn.classList.remove("is-active");
       if (bar) bar.hidden = !isActive;
-      if (progEl && chunks.length) {
-        progEl.textContent = Math.min(idx + 1, chunks.length) + " / " + chunks.length;
+      if (progEl && queue.length) {
+        progEl.textContent = Math.min(idx + 1, queue.length) + " / " + queue.length;
       }
-      if (playBtn) playBtn.textContent = isPaused ? "▶" : "⏯";
+      if (prevBtn) prevBtn.disabled = idx <= 0;
+      if (nextBtn) nextBtn.disabled = idx >= queue.length - 1;
+      if (playBtn) playBtn.textContent = isPaused ? "\u25B6" : "\u23EF";
       if (rateBtn) rateBtn.textContent = currentRate + "x";
     }
 
     function speakCurrent() {
-      if (!isActive || idx >= chunks.length) {
+      clearPauseTimer();
+      if (!isActive || idx >= queue.length) {
         stopReading();
         return;
       }
+      var seg = queue[idx];
+      var myToken = ++speakToken;
       updateUi();
-      var utt = new window.SpeechSynthesisUtterance(chunks[idx]);
-      var lang2 = detectSpeechLang2();
-      utt.lang = lang2 === "nl" ? "nl-NL" : (lang2 === "en" ? "en-US" : lang2);
+      applyHighlight(seg.el);
+
+      var langInfo = detectSpeechLang();
+      var utt = new window.SpeechSynthesisUtterance(seg.text);
+      utt.lang = langInfo.bcp47;
       utt.rate = currentRate;
-      var v = pickVoice(lang2);
+      var v = pickVoice(langInfo);
       if (v) utt.voice = v;
+
       utt.onend = function () {
-        if (!isActive || isPaused) return;
-        idx += 1;
-        speakCurrent();
+        if (myToken !== speakToken || !isActive || isPaused) return;
+        var waitMs = Math.max(80, Math.round((seg.pauseMs || 180) / currentRate));
+        pauseTimer = window.setTimeout(function () {
+          if (myToken !== speakToken || !isActive || isPaused) return;
+          idx += 1;
+          speakCurrent();
+        }, waitMs);
       };
+
       utt.onerror = function () {
-        if (!isActive) return;
+        if (myToken !== speakToken || !isActive || isPaused) return;
         idx += 1;
         speakCurrent();
       };
+
       synth.speak(utt);
     }
 
     function startReading() {
+      speakToken += 1;
+      clearPauseTimer();
+      clearHighlight();
       synth.cancel();
-      chunks = extractMainText();
-      if (!chunks.length) return;
+      queue = buildStoryQueue();
+      if (!queue.length) return;
       idx = 0;
       isActive = true;
       isPaused = false;
@@ -1372,14 +1767,33 @@ if (resetBtn) {
       speakCurrent();
     }
 
+    function jumpSegment(delta) {
+      if (!isActive || !queue.length) return;
+      var target = Math.max(0, Math.min(queue.length - 1, idx + delta));
+      speakToken += 1;
+      clearPauseTimer();
+      synth.cancel();
+      idx = target;
+      if (isPaused) {
+        applyHighlight(queue[idx].el);
+        updateUi();
+      } else {
+        speakCurrent();
+      }
+    }
+
     function togglePause() {
       if (!isActive) return;
       if (isPaused) {
         isPaused = false;
-        if (synth.paused) synth.resume();
-        else speakCurrent();
+        if (synth.paused) {
+          synth.resume();
+        } else {
+          speakCurrent();
+        }
       } else {
         isPaused = true;
+        clearPauseTimer();
         synth.pause();
       }
       updateUi();
@@ -1390,6 +1804,8 @@ if (resetBtn) {
       currentRate = rates[(pos + 1) % rates.length];
       try { localStorage.setItem(RATE_KEY, String(currentRate)); } catch (e) {}
       if (isActive && !isPaused) {
+        speakToken += 1;
+        clearPauseTimer();
         synth.cancel();
         speakCurrent();
       } else {
@@ -1398,6 +1814,9 @@ if (resetBtn) {
     }
 
     function stopReading() {
+      speakToken += 1;
+      clearPauseTimer();
+      clearHighlight();
       isActive = false;
       isPaused = false;
       synth.cancel();
@@ -1413,7 +1832,20 @@ if (resetBtn) {
       else togglePause();
     });
 
+    window.addEventListener("site:storyChanged", function () {
+      if (!isActive) return;
+      var wasPlaying = !isPaused;
+      stopReading();
+      if (wasPlaying) {
+        window.setTimeout(function () {
+          startReading();
+        }, 90);
+      }
+    });
+
     window.addEventListener("beforeunload", function () {
+      speakToken += 1;
+      clearPauseTimer();
       synth.cancel();
     });
   }
