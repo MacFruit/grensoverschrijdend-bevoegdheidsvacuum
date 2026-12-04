@@ -459,20 +459,32 @@ window.BABEL_DATA = {
             "subtitle": "12 Provinces · 1 Language",
             "language_groups": [
               {
-                "name": "Low Saxon (Recognised — European Charter Part II)",
-                "detail": "Spoken across provincial lines in Drenthe (28%–31%), Groningen (19%–26%), Overijssel (20%–24%), and parts of eastern and northern Gelderland (9%–12%)."
+                "name": "Standard Dutch (national administrative language)",
+                "detail": "Primary language of education, law, and public administration across all twelve provinces."
               },
               {
-                "name": "Frisian (Statutory 2nd Administrative Language — Part III)",
-                "detail": "Spoken at home by 40%–42% in Friesland, with binding legal status in administration, courts, and education."
+                "name": "Brabantian (unrecognised regional speech)",
+                "detail": "Spoken widely across Noord-Brabant and into Belgian Antwerp and Brabant; large living speaker base without Charter recognition."
               },
               {
-                "name": "Limburgish (Recognised — European Charter Part II)",
-                "detail": "Spoken at home by 48% in Dutch Limburg — ahead of standard Dutch (46%) — and continuing directly across the Meuse into Belgian Limburg."
+                "name": "Hollandic (unrecognised regional varieties)",
+                "detail": "Historic dialect group across North and South Holland; shapes everyday speech without formal regional status."
               },
               {
-                "name": "Unrecognised Regional Languages (No Charter Status)",
-                "detail": "Zeelandic (25%–30% in Zeeland) and Brabantian (22%–25% in North Brabant) hold no Charter recognition despite rivalling recognised regional languages, while standard Dutch dominates the Randstad provinces (82%–91%)."
+                "name": "Low Saxon (recognised regional language [3])",
+                "detail": "Spoken across Groningen, Drenthe, Overijssel, and parts of Gelderland (~25.5% regional home use)."
+              },
+              {
+                "name": "Limburgish (recognised regional language [3])",
+                "detail": "Spoken across Dutch Limburg (~48% home use) and continuous across the border into Belgian Limburg."
+              },
+              {
+                "name": "West Frisian (co-official in Fryslân [3])",
+                "detail": "Recognised provincial administrative and school language in Fryslân alongside Standard Dutch."
+              },
+              {
+                "name": "Zeelandic (unrecognised regional speech)",
+                "detail": "Spoken across Zeeland (~29.6% home use) and linked to Flemish coastal speech, yet outside formal Charter recognition."
               }
             ]
           },
@@ -530,40 +542,43 @@ window.BABEL_DATA = {
                 "id": "limburg_aachen",
                 "flags_label": "NL · BE · DE",
                 "title": "The Two Limburgs & Aachen / Heinsberg",
-                "short": "One historic duchy and province until 1839 — same dialect, guilds, and carnival across three states.",
-                "detail": "Until the Treaty of London (1839), Dutch and Belgian Limburg formed one undivided province — historically intertwined with Aachen and the Heinsberg Selfkant just across the German border. Residents on all three sides share Limburgish/Ripuarian speech, centuries-old schutterijen (civic shooting guilds), and vastelaovend carnival. Yet the national border splits them cleanly: Limburgish is recognised under European Charter Part II in the Netherlands (48% home use per CBS), unrecognised in Belgian Limburg, and governed by a third national system five minutes away in North Rhine-Westphalia."
+                "short": "One historic duchy and province until 1839, sharing dialect, guilds, and carnival across three states.",
+                "detail": "Until the Treaty of London (1839), Dutch and Belgian Limburg formed one undivided province alongside Aachen and Heinsberg across the German border. Residents on all three sides share Limburgish speech and civic traditions, yet cross-border work and care fall under three separate national regimes."
               },
               {
                 "id": "brabant_baarle",
                 "flags_label": "NL · BE",
                 "title": "The Two Brabants & Baarle's 30 Enclaves",
-                "short": "One Duchy of Brabant split in 1648/1830 — with 30 border enclaves running through houses and cafés.",
-                "detail": "Noord-Brabant (NL), Antwerp, Flemish Brabant, Brussels, and Walloon Brabant (BE) were all part of the same medieval Duchy of Brabant before the 1648 Peace of Westphalia and 1830 independence divided them. They still share a continuous Brabantian dialect spectrum, parish guilds, and Bourgondisch hospitality. In Baarle-Hertog and Baarle-Nassau, 22 Belgian enclaves and 8 Dutch counter-enclaves cut literally through living rooms and shops — forcing two mayors and two national registries to coordinate door by door."
+                "short": "One historic Duchy of Brabant split across two states, with 30 enclaves running through streets and homes.",
+                "detail": "Noord-Brabant, Antwerp, Flemish Brabant, Brussels, and the Province of Walloon Brabant share centuries of history. In Baarle-Hertog and Baarle-Nassau, 22 Belgian enclaves and 8 Dutch counter-enclaves cut directly through houses and shops, requiring two municipalities to coordinate door by door."
               },
               {
                 "id": "zeeland_flanders_westhoek",
                 "flags_label": "NL · BE · FR",
                 "title": "Zeeuws-Vlaanderen, Flanders & French Westhoek",
-                "short": "Physically attached to Flanders and linguistically linked to Dunkirk — divided across three flags.",
-                "detail": "Zeeuws-Vlaanderen sits south of the Western Scheldt, physically attached to Belgian Flanders with thousands of Belgian residents and daily commuters, while its dialect continuum runs seamlessly through West and East Flanders into the French Westhoek (Dunkirk / Nord). One coastal polder culture and shared Flemish-Zeelandic heritage is divided across the Netherlands, Belgium, and France — three separate tax, healthcare, and social security systems within a single afternoon drive."
+                "short": "Physically attached to Flanders and linguistically linked to Dunkirk, divided across three flags.",
+                "detail": "Zeeuws-Vlaanderen sits south of the Western Scheldt, physically attached to Belgian Flanders with thousands of daily commuters, while its dialect continuum runs into French Flanders. One coastal polder community spans Dutch, Belgian, and French tax, care, and social security regimes."
               },
               {
-                "flags_label": "IT · AT",
-                "title": "South Tyrol & Tyrol Across the Brenner Pass",
-                "short": "One Alpine valley and shared German–Ladin heritage divided between Italy and Austria since 1919.",
-                "detail": "Historic Tyrol shares Alpine farming traditions, family networks, and German dialect across the Brenner Pass, yet North and East Tyrol sit inside Austria while South Tyrol is an autonomous Italian province. Daily commuters and mountain clinics navigate separate Austrian and Italian health funds, pension offices, and tax systems despite deep cultural unity."
+                "id": "aosta_gressoney",
+                "flags_label": "IT · FR · CH",
+                "title": "Aosta Valley & Lys / Gressoney Valley",
+                "short": "Officially bilingual Italian-French autonomous region enclosing historic Walser-German mountain villages.",
+                "detail": "The Aosta Valley is an officially bilingual Italian and French autonomous region bordering France and Switzerland. Inside the same valley, the Lys and Gressoney municipalities preserve centuries-old Walser-German heritage and schooling, showing how multiple linguistic layers coexist within a few kilometres while cross-border workers still navigate separate Italian, French, and Swiss funds."
               },
               {
+                "id": "alsace_baden_basel",
                 "flags_label": "FR · DE · CH",
-                "title": "Alsace, Baden & Basel on the Upper Rhine",
-                "short": "One Alemannic Rhine basin split across France, Germany, and Switzerland — with over 100,000 daily commuters.",
-                "detail": "Across Strasbourg, Freiburg, and Basel, Alemannic speech, Rhine trade, and university corridors unite three borders within minutes of each other. Yet crossing a bridge moves a worker between French Sécurité Sociale, German statutory funds, and Swiss cantonal health and withholding-tax regimes."
+                "title": "Alsace, Baden & Basel (Rhine basin)",
+                "short": "One Alemannic Rhine basin split across France, Germany, and Switzerland with over 100,000 daily commuters.",
+                "detail": "Across Strasbourg, Freiburg, and Basel, Alemannic speech, Rhine trade, and university corridors unite three borders within minutes. Crossing a bridge moves a worker between French social security, German statutory funds, and Swiss cantonal health and withholding-tax rules."
               },
               {
-                "flags_label": "ES · FR",
-                "title": "Basque Country & Catalonia Across the Pyrenees",
-                "short": "Two living linguistic nations spanning both sides of the Spanish–French border.",
-                "detail": "Both Basque (Euskara) and Catalan communities straddle the Pyrenees between Spain and France, sharing language, festivals, and cross-border family life. Yet healthcare entitlements, disability recognition, schooling, and labour contracts halt sharply at the Spanish–French administrative border."
+                "id": "schleswig_sonderjylland",
+                "flags_label": "DE · DK",
+                "title": "Schleswig & Sønderjylland",
+                "short": "One historic Danish-German borderland with mutual minority schools and daily commuters across two welfare models.",
+                "detail": "Across Schleswig-Holstein in Germany and Sønderjylland in Denmark, German and Danish minorities share bilingual town signs, cultural centres, and daily commuting corridors. Yet stepping across the border shifts a household between Germany's contribution-based funds and Denmark's residence-funded welfare system."
               }
             ],
             "conclusion": "Within each state, deeply distinct peoples are united under one flag — while identical border communities sharing the same language and customs are split across two or three.",
@@ -592,7 +607,7 @@ window.BABEL_DATA = {
           "serial_rule": "EITHER you belong to one administrative nest, OR to the other — never across the regional, language, or enclave boundary.",
           "build_up_line": "At five kilometres up, local pride appears as a dense mosaic of provinces, regions, language laws, and enclaves — each united under its national flag, yet clashing along internal seams."
         },
-        "summary": "Now rise above the rooftops across a thirty to fifty kilometre region. Even inside one passport and one national tax system, internal provincial, regional, and federal-state borders create different care budgets, schooling rules, and waiting times. Across the Netherlands (12 provinces) and Belgium (3 Regions, 3 Communities, and 10 provinces), daily life moves in a natural circle while internal administrative lines divide that circle into separate squares. Recognising that this same pattern repeats across regions is not a reason to resign; it shows that one clearer local bridge immediately helps families on both sides of the line.",
+        "summary": "Now rise above the rooftops across a thirty to fifty kilometre region. Even inside one passport and one national tax system, internal provincial, regional, and federal-state borders create different care budgets, schooling rules, and waiting times. Across the Netherlands (12 provinces) and Belgium (3 Regions, 3 Communities, and 10 provinces), daily life moves in a natural circle while internal administrative lines divide that circle into separate squares. Whenever one regional desk simplifies a local handoff, families on both sides feel the relief immediately.",
         "everyday_examples": [
           {
             "tag": "The Netherlands · 1579 Union",
@@ -722,7 +737,7 @@ window.BABEL_DATA = {
         "zoom_distance": "100 km — The national facade & tax pipe",
         "scale_label": "Level 5 of 8: National Silos, Schengen & The Tax Gap (100 km)",
         "title": "The National Facade: Open Borders for the Wallet, Sealed Rooms for Care",
-        "subtitle": "Open borders for earnings, sealed rooms for care and protection.",
+        "subtitle": "Automatic tax reporting crosses internal borders in days, while healthcare and social security files stop at the frontier.",
         "visual_type": "sector_silos",
         "visual_caption": "Four national rooms indexing one citizen ID.",
         "visual_scene": {
@@ -868,9 +883,9 @@ window.BABEL_DATA = {
             "label": "Health & Care",
             "short": "Health & Care",
             "tag": "Pillar 1 of 4 · Clinical & Care Systems",
-            "history_legal": "Built around EU social security coordination under European social security coordination rules [1], the Cross-Border Healthcare Directive [2], and the European health insurance card [2]. These instruments coordinate emergency coverage and reimbursement rules, not a unified European clinical record.",
-            "network_reality": "Even inside a single EU Member State, national or regional health networks — such as autonomous regional patient portals in Spain and Italy, fragmented hospital IT in Germany and France, regional health hubs in Belgium, and separate electronic health record systems in the Netherlands — rarely communicate seamlessly and are often walled off from medical assessment boards. When clinical records stall inside one country, they stall completely across 27.",
-            "eu_practice": "The European health insurance card [2] guarantees emergency treatment while travelling, yet citizens who live, work, or seek ongoing care across borders must manually gather and carry medical files, specialist reports, and chronic-illness or disability recognitions from one authority to the next."
+            "history_legal": "Each EU Member State designs and funds its own national health basket, hospital tariffs, and reimbursement rules. EU coordination rules guarantee emergency access during temporary stays, yet full patient records remain inside separate national hospital and pharmacy databases.",
+            "network_reality": "Inside one country, family doctors, specialists, and pharmacies share structured digital summaries within seconds. The moment a patient lives in one Member State and receives specialist care across the border, those national medical networks stop talking directly to one another.",
+            "eu_practice": "When someone lives or stays abroad and needs urgent or specialist care, the treating doctor often cannot view the full medical record, medication history, or prior test results. Clinicians are forced to piece together care from partial paper summaries, raising the risk of medical errors, while a language barrier makes misunderstandings even harder to catch."
           },
           {
             "key": "tax",
@@ -1346,7 +1361,7 @@ window.BABEL_DATA = {
       {
         "id": 6,
         "zoom_distance": "1,000 km — Continent & ocean",
-        "scale_label": "Level 6 of 8: US vs. EU-27, 5 Microstates & 14M+ Movers (1,000 km)",
+        "scale_label": "Level 6 of 8: United States vs. European Union (1,000 km)",
         "title": "Continent & Ocean: 50 States Under One Flag Versus 27 Homes Beside One Flag",
         "subtitle": "Two inverted systems — each built for one human profile and blind to the other.",
         "visual_type": "flags_us_vs_eu",
@@ -1504,56 +1519,6 @@ window.BABEL_DATA = {
               "contrast_point": "A voluntary parallel track (EU-Nomad) fulfils Europe's promise: keep your own nationality and luggage without falling to zero income at the border."
             }
           ],
-          "microstates_block": {
-            "eyebrow": "Small States & Microstates · Inside vs. Beside the EU-27",
-            "title": "Cyprus, Malta & Luxembourg Are Full EU-27 Members — While 5 Non-EU Microstates Guard Their Own Mini-State",
-            "flag_codes": [
-              "micro_AD",
-              "micro_MC",
-              "micro_SM",
-              "micro_LI",
-              "micro_VA"
-            ],
-            "eu_small_members_note": "Cyprus, Malta, and Luxembourg are full EU-27 Member States with full voting rights and EU passports. Alongside them sit 5 historic European microstates — Andorra, Monaco, San Marino, Liechtenstein, and Vatican City — that are not EU members.",
-            "summary": "Five European microstates sit outside the EU-27 and span the entire spectrum from open to closed borders: Liechtenstein pairs EEA and Schengen with the Swiss franc and a residence quota; Andorra and San Marino negotiated EU Association Agreements; Monaco paused talks to guard local housing and work priority; and Vatican City operates as a fully closed sovereign enclave with office-based citizenship (jus officii), the Pontifical Swiss Guard, and separate Lateran Treaty rules for commuting lay staff.",
-            "items": [
-              {
-                "code": "micro_AD",
-                "name": "Andorra",
-                "currency": "Euro (monetary accord)",
-                "eu_relation": "EU EU Association Agreement (subject to national ratification) · automatic financial-account tax reporting [5]",
-                "story": "Pyrenean co-principality since 1278: uses the euro and signed the EU association accord (October 2026) with phased labour safeguards and automatic financial-account tax reporting [5]."
-              },
-              {
-                "code": "micro_MC",
-                "name": "Monaco",
-                "currency": "Euro & French customs union",
-                "eu_relation": "Paused EU association talks to protect national priority · automatic financial-account tax reporting [5]",
-                "story": "Mediterranean principality in a customs union with France (~50,000 daily French/Italian commuters): paused EU association talks to protect domestic housing and employment priority for Monegasques, while exchanging tax data automatically."
-              },
-              {
-                "code": "micro_SM",
-                "name": "San Marino",
-                "currency": "Euro (monetary accord)",
-                "eu_relation": "EU EU Association Agreement (subject to national ratification) · automatic financial-account tax reporting [5]",
-                "story": "World's oldest constitutional republic (founded 301, statutes of 1600) enclaved in Italy: uses the euro, exchanges automatic financial-account reporting [5] tax data, and joined the October 2026 EU association framework."
-              },
-              {
-                "code": "micro_LI",
-                "name": "Liechtenstein",
-                "currency": "Swiss franc and Swiss customs union",
-                "eu_relation": "EEA & Schengen Member (since 1995/2011) with permanent residence quota safeguard",
-                "story": "Alpine principality between Switzerland and Austria: uses the Swiss franc, belongs to the EEA and Schengen with a permanent residence quota safeguard, and exchanges automatic financial-account reporting [5] tax data automatically."
-              },
-              {
-                "code": "micro_VA",
-                "name": "Vatican City",
-                "currency": "Euro (monetary convention with Italy/EU)",
-                "eu_relation": "Non-EU enclave in Rome · Open border & monetary convention",
-                "story": "44-hectare enclave inside Rome established by the 1929 Lateran Treaty: uses the euro by monetary convention while thousands of lay employees commute daily across the open Rome city boundary."
-              }
-            ]
-          },
           "historical_bridge": {
             "eyebrow": "Historical Origin",
             "title": "Old Continent vs. New World: Why Two Opposite Templates Emerged",
@@ -1645,7 +1610,7 @@ window.BABEL_DATA = {
           "serial_rule": "EITHER you fit completely inside one national state, OR you fall between 27 flags — never both rooted and cross-border.",
           "build_up_line": "At one thousand kilometres, the divide between 50 US states under one flag and 27 European states side by side turns into a continental deadlock for 14M+ mobile citizens."
         },
-        "summary": "Across the Atlantic, the European Union and the United States operate as opposite templates, and both leave the inverse profile stranded inside their own borders. The EU was built for Settlers who stay inside one Member State with strong local healthcare and social protection, yet makes everyday life deeply difficult for Movers crossing borders. The US was built for Movers with one federal labour market across 50 states, yet exposes Settlers who rely on a stable local safety net to employer-tied healthcare and uneven state-level Medicaid and unemployment rules. Seeing the same mechanism across twenty-seven countries is not grounds for fatalism, because every modest, voluntary bridge built at national or regional level adds up to real change.",
+        "summary": "Move outward to one thousand kilometres and compare two continental unions. In the United States, fifty states share one federal citizenship and one portable social security number across state lines. In Europe, twenty-seven sovereign nations deliberately kept their own languages, flags, and welfare laws beside one shared Union. That choice is not a dead end: a single voluntary bridge lets mobile families stay protected while every national home remains untouched.",
         "everyday_examples": [
           {
             "tag": "Scale & Mobility (14M+ / 7M+)",
@@ -1745,56 +1710,6 @@ window.BABEL_DATA = {
           "label": "Open the European route: the voluntary parallel track EU-Nomad",
           "url": "../eu/proposal.html"
         },
-        "microstates_block": {
-          "eyebrow": "Small States & Microstates · Inside vs. Beside the EU-27",
-          "title": "Cyprus, Malta & Luxembourg Are Full EU-27 Members — While 5 Non-EU Microstates Guard Their Own Mini-State",
-          "flag_codes": [
-            "micro_AD",
-            "micro_MC",
-            "micro_SM",
-            "micro_LI",
-            "micro_VA"
-          ],
-          "eu_small_members_note": "Cyprus, Malta, and Luxembourg are full EU-27 Member States with full voting rights and EU passports. Alongside them sit 5 historic European microstates — Andorra, Monaco, San Marino, Liechtenstein, and Vatican City — that are not EU members.",
-          "summary": "Five European microstates sit outside the EU-27 and span the entire spectrum from open to closed borders: Liechtenstein pairs EEA and Schengen with the Swiss franc and a residence quota; Andorra and San Marino negotiated EU Association Agreements; Monaco paused talks to guard local housing and work priority; and Vatican City operates as a fully closed sovereign enclave with office-based citizenship (jus officii), the Pontifical Swiss Guard, and separate Lateran Treaty rules for commuting lay staff.",
-          "items": [
-            {
-              "code": "micro_AD",
-              "name": "Andorra",
-              "currency": "Euro (monetary accord)",
-              "eu_relation": "EU EU Association Agreement (subject to national ratification) · automatic financial-account tax reporting [5]",
-              "story": "Pyrenean co-principality since 1278: uses the euro and signed the EU association accord (October 2026) with phased labour safeguards and automatic financial-account tax reporting [5]."
-            },
-            {
-              "code": "micro_MC",
-              "name": "Monaco",
-              "currency": "Euro & French customs union",
-              "eu_relation": "Paused EU association talks to protect national priority · automatic financial-account tax reporting [5]",
-              "story": "Mediterranean principality in a customs union with France (~50,000 daily French/Italian commuters): paused EU association talks to protect domestic housing and employment priority for Monegasques, while exchanging tax data automatically."
-            },
-            {
-              "code": "micro_SM",
-              "name": "San Marino",
-              "currency": "Euro (monetary accord)",
-              "eu_relation": "EU EU Association Agreement (subject to national ratification) · automatic financial-account tax reporting [5]",
-              "story": "World's oldest constitutional republic (founded 301, statutes of 1600) enclaved in Italy: uses the euro, exchanges automatic financial-account reporting [5] tax data, and joined the October 2026 EU association framework."
-            },
-            {
-              "code": "micro_LI",
-              "name": "Liechtenstein",
-              "currency": "Swiss franc and Swiss customs union",
-              "eu_relation": "EEA & Schengen Member (since 1995/2011) with permanent residence quota safeguard",
-              "story": "Alpine principality between Switzerland and Austria: uses the Swiss franc, belongs to the EEA and Schengen with a permanent residence quota safeguard, and exchanges automatic financial-account reporting [5] tax data automatically."
-            },
-            {
-              "code": "micro_VA",
-              "name": "Vatican City",
-              "currency": "Euro (monetary convention with Italy/EU)",
-              "eu_relation": "Non-EU enclave in Rome · Open border & monetary convention",
-              "story": "44-hectare enclave inside Rome established by the 1929 Lateran Treaty: uses the euro by monetary convention while thousands of lay employees commute daily across the open Rome city boundary."
-            }
-          ]
-        },
         "footnotes": [
           {
             "ref": "1",
@@ -1831,8 +1746,8 @@ window.BABEL_DATA = {
       {
         "id": 7,
         "zoom_distance": "2,500 km — Europe's Outer Ring",
-        "scale_label": "Level 7 of 8: The Outer Ring: Friends of the EU (2,500 km)",
-        "title": "The Outer Ring — Friends of the EU: One Foot In, One Foot Out",
+        "scale_label": "Level 7 of 8: Outer Ring & Internal Blind Spots (2,500 km)",
+        "title": "Outer Ring & Internal Blind Spots: One Foot In, One Foot Out",
         "subtitle": "One foot inside shared markets, one foot guarding national identity.",
         "visual_type": "eu_outer_ring",
         "visual_caption": "Concentric EU, EEA, bilateral, and opt-out rings.",
@@ -1911,7 +1826,7 @@ window.BABEL_DATA = {
           "serial_rule": "EITHER a state sits 100% inside every uniform box, OR mobile workers hit treaty seams between EEA, bilateral, euro, and opt-out rings.",
           "build_up_line": "At 2,500 kilometres, Europe is not one uniform super-state, but concentric rings of neighbours who want friendship and trade while guarding their own identity."
         },
-        "summary": "Move outward to a distance of 2,500 kilometres until Europe's outer ring comes into view. Around the twenty-seven Member States sit close European neighbours outside the European Union — Norway, Iceland, Liechtenstein, Switzerland, the United Kingdom, Montenegro, Kosovo, and five European microstates. Each links to the European single market, Schengen, or the euro through separate treaties while guarding its own institutions and currency [1]. For citizens working across those external seams, separate treaty frameworks create sudden gaps in healthcare, pensions, and residency rights. The fact that the same seam appears along every outer corridor is not an excuse to shrug: practical bilateral fixes at one border quickly become a working blueprint for the next.",
+        "summary": "Move outward to a distance of 2,500 kilometres until Europe's outer ring and internal blind spots come into view. Around the EU-27 sit closely linked neighbours such as Norway, Iceland, Switzerland, and the United Kingdom, while five European microstates (Andorra, Monaco, San Marino, Liechtenstein, and Vatican City) sit directly inside or alongside EU territory. Every bilateral fix tested along one of these corridors gives neighbouring regions a working example they can adopt next.",
         "everyday_examples": [
           {
             "tag": "Switzerland · 120+ Bilateral Accords",

@@ -199,7 +199,7 @@ window.FLAG_MANIFEST = {
     {
       "code": "be_prov_hainaut",
       "name_nl": "Hainaut",
-      "name_en": "Hainaut",
+      "name_en": "Province of Hainaut",
       "file": "../assets/vlaggen/be_prov_hainaut.svg",
       "group": "be_provinces",
       "fact_nl": "Western Walloon province of historic coal basins, engineering hubs, and daily cross-border life along France.",
@@ -208,7 +208,7 @@ window.FLAG_MANIFEST = {
     {
       "code": "be_prov_liege",
       "name_nl": "Liège",
-      "name_en": "Liège",
+      "name_en": "Province of Liège",
       "file": "../assets/vlaggen/be_prov_liege.svg",
       "group": "be_provinces",
       "fact_nl": "Meuse industrial and university centre whose eastern cantons also host Belgium's nine German-speaking municipalities.",
@@ -226,7 +226,7 @@ window.FLAG_MANIFEST = {
     {
       "code": "be_prov_namur",
       "name_nl": "Namur",
-      "name_en": "Namur",
+      "name_en": "Province of Namur",
       "file": "../assets/vlaggen/be_prov_namur.svg",
       "group": "be_provinces",
       "fact_nl": "Confluence of the Meuse and Sambre rivers serving as the administrative capital of the Walloon Region.",

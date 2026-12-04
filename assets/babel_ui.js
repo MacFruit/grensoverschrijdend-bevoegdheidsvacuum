@@ -136,7 +136,7 @@
     t4UnderdogBrabant: "unrecognised",
     t4BeSubRegions: "3 Regions & German-speaking Community (4 flags)",
     t4BeSubProvs: "All 10 Belgian provinces (+ Brussels: 19 municipalities, no province)",
-    t4BeSubEnclaves: "Language border 8 Nov 1962 (27 facil.) & Enclaves (Voeren · Baarle 30 enclaves)",
+    t4BeSubEnclaves: "Language border (1962, 27 facility municipalities) & exclaves/enclaves (Voeren & Baarle)",
     t5Rooms: [
       { key: "care", label: "Health & Care", short: "Health & Care", detail: "Medical clinics, specialists, and insurers work inside separate software screens; clinical documentation stays inside room 1." },
       { key: "tax", label: "Tax & Revenue", short: "Tax & Revenue", detail: "Financial and revenue reporting runs automatically under DAC1/DAC2 while cross-desk income adjustments demand repeated proof." },
@@ -446,6 +446,7 @@
   }
 
   function openFlagPopupModal(code, badgeOverride, triggerEl) {
+    if (typeof window.sitePauseGlobalAudio === "function") window.sitePauseGlobalAudio();
     var item = FLAG_BY_CODE[code];
     if (!item) return;
     lastPopupTrigger = triggerEl || document.activeElement;
@@ -514,6 +515,7 @@
   }
 
   function openSvgPopupModal(svgEl, titleText, captionText, triggerEl) {
+    if (typeof window.sitePauseGlobalAudio === "function") window.sitePauseGlobalAudio();
     if (!svgEl) return;
     lastPopupTrigger = triggerEl || document.activeElement;
     var modal = ensurePopupModal();
@@ -570,6 +572,7 @@
   }
 
   function openExampleLensModal(tierId, exIdx, triggerEl) {
+    if (typeof window.sitePauseGlobalAudio === "function") window.sitePauseGlobalAudio();
     var tier = null;
     for (var i = 0; i < DATA.tiers.length; i++) {
       if (String(DATA.tiers[i].id) === String(tierId)) {
@@ -888,16 +891,8 @@
     var beCountry = beData.country_name || "Belgium";
     var beSub = beData.subtitle || "3 Regions · 3 Communities · 10 Provinces";
 
-    var panEuStrip =
-      '<div class="babel-t4-paneu-strip" aria-label="Pan-European cross-border basins">' +
-        '<div class="babel-t4-paneu-card"><span>FR · DE · CH</span><strong>Upper Rhine: Alsace, Baden &amp; Basel</strong><p>One Alemannic Rhine basin split across three national social and tax regimes.</p></div>' +
-        '<div class="babel-t4-paneu-card"><span>IT · AT</span><strong>Brenner Corridor: South Tyrol &amp; Tyrol</strong><p>One Alpine valley and shared heritage divided across Austrian and Italian funds.</p></div>' +
-        '<div class="babel-t4-paneu-card"><span>ES · FR</span><strong>Pyrenees: Basque Country &amp; Catalonia</strong><p>Two living linguistic nations spanning both sides of the Spanish–French border.</p></div>' +
-      '</div>';
-
     return (
       renderTier4GridCard() +
-      panEuStrip +
       '<p class="babel-stage-hint-line">' + esc(UI.t4ClickHint) + '</p>' +
       '<div class="babel-nest-grid">' +
         '<section class="babel-nest-col babel-nest-nl" aria-label="' + esc(nlCountry) + '">' +
@@ -913,8 +908,6 @@
           '<div class="babel-flag-wall is-compact">' + nlTiles + '</div>' +
           renderTopOfFlagsLink("flags-top-nl") +
           '<div class="babel-nest-notes">' +
-            '<p><strong>1:</strong> ' + esc(nlData.official_languages) + '</p>' +
-            '<p><strong>2:</strong> ' + esc(nlData.cultural_regional_languages) + '</p>' +
             (Array.isArray(nlData.language_groups) && nlData.language_groups.length
               ? '<ul class="babel-nest-groups-list">' +
                   nlData.language_groups.map(function (g) {
@@ -952,7 +945,7 @@
           '</div>' +
         '</section>' +
       '</div>' +
-      (na.stats_footnote ? '<p class="babel-nest-footnote">' + esc(na.stats_footnote) + '</p>' : "") +
+      (na.stats_footnote ? '<details class="tech-refs-accordion" data-tts-skip="true"><summary class="tech-refs-summary">Statistical note (CBS &amp; Statbel)</summary><p class="babel-nest-footnote">' + esc(na.stats_footnote) + '</p></details>' : "") +
 
       (na.shared_conclusion
         ? '<div class="babel-nest-conclusion"><p><strong>Shared lesson (Netherlands 1579 &amp; Belgium):</strong> ' + esc(na.shared_conclusion) + '</p></div>'
@@ -1465,7 +1458,7 @@ function renderTier6Stage(tier) {
     var hingeSvg =
       '<div class="babel-t8-hinge-svg-wrap">' +
         '<h4 class="babel-t8-hinge-title">The Single Hinge: From Closed Gates to a Parallel Bridge</h4>' +
-        '<div class="diag-t8-hinge-grid" role="img" aria-label="Diagram comparing 27 national homes behind a closed gate, one voluntary parallel bridge in the center, and all 27 national homes intact with continuous cross-border flow">' +
+        '<div class="diag-t8-hinge-grid" data-tts-skip="true" role="img" aria-label="Diagram comparing 27 national homes behind a closed gate, one voluntary parallel bridge in the center, and all 27 national homes intact with continuous cross-border flow">' +
           '<div class="diag-t8-col">' +
             '<strong>27 National Homes</strong>' +
             '<span class="diag-t8-muted">Closed one-sided gate</span>' +
@@ -1487,6 +1480,7 @@ function renderTier6Stage(tier) {
             '<div class="diag-t8-pill">Settlers &amp; Movers both covered</div>' +
           '</div>' +
         '</div>' +
+        '<p class="tts-only tts-story-summary">The hinge diagram shows twenty-seven national welfare homes on the left behind closed one-sided gates, linked in the middle by one voluntary parallel bridge. On the right, all twenty-seven national homes stay completely intact while health, work, pensions, and tax coordination flow across borders for mobile citizens.</p>' +
       '</div>';
 
     return '<section class="babel-t8-hero-visual">' + flagStrip + hingeSvg + '</section>';
@@ -1711,11 +1705,11 @@ function renderTier6Stage(tier) {
           '<div class="babel-paradox-grid">' +
             '<div class="babel-paradox-col is-either">' +
               '<h4>The common thread across Levels 1 to 7</h4>' +
-              '<p>From one local desk at zero metres to neighbouring municipalities, provinces, ministries, and 193 nations, the same design habit repeats: each system works cleanly inside its own box yet stalls the moment real human life crosses a boundary. People do not fall through the cracks because of bad intentions, but because closed screens never look across the seam. Seeing the whole chain turns isolated frustration into a clear structural picture.</p>' +
+              '<p>From one local desk at zero metres to neighbouring towns, provinces, ministries, and 193 nations, the same design habit repeats: every system works cleanly inside its own box yet stalls when real life crosses a line. Families rarely stall from bad intent, but because closed screens never look across the seam.</p>' +
             '</div>' +
             '<div class="babel-paradox-col is-both">' +
-              '<h4>Why this is not a reason to shrug</h4>' +
-              '<p>Seeing that the same bottleneck repeats everywhere is not an excuse for fatalism; it is the exact opposite. Because the same small hinge is missing at every level, every concrete action multiplies: one caseworker who pauses to look across the desk, one municipality that softens a local threshold, one border adviser who shares a two-page practice map, or one policymaker who opens a voluntary parallel bridge creates visible, lasting change.</p>' +
+              '<h4>Why small steps change the whole chain</h4>' +
+              '<p>Seeing the same seam everywhere gives you leverage rather than a reason to give up. When one caseworker looks across the desk, one municipality eases a local rule, one adviser shares a two-page practice map, or one parliament opens a voluntary bridge, each step reinforces the next.</p>' +
             '</div>' +
           '</div>' +
         '</section>'
@@ -1734,11 +1728,11 @@ function renderTier6Stage(tier) {
         '</div>' +
         '<div class="babel-paradox-grid">' +
           '<div class="babel-paradox-col is-either">' +
-            '<h4>' + esc(UI.ofOfTitle) + '</h4>' +
+            '<h4 data-tts-skip="true">' + esc(UI.ofOfTitle) + '</h4>' +
             '<p>' + escProse(ofRule) + '</p>' +
           '</div>' +
           '<div class="babel-paradox-col is-both">' +
-            '<h4>' + esc(UI.enEnTitle) + '</h4>' +
+            '<h4 data-tts-skip="true">' + esc(UI.enEnTitle) + '</h4>' +
             '<p>' + escProse(enRule) + '</p>' +
           '</div>' +
         '</div>' +
@@ -1938,27 +1932,6 @@ function renderTier6Stage(tier) {
           "When the Two Blocs Meet in Everyday Life (EU ↔ US Friction)",
           "Customs & VAT, Erasmus+ vs. US visas, FATCA banking reach, and cross-Atlantic healthcare.",
           renderTier6TransatlanticCards(deep.transatlantic_friction)
-        ));
-      }
-      if (mb && Array.isArray(mb.flag_codes)) {
-        var microTiles = mb.flag_codes.map(function (code) {
-          return renderFlagTile(code, "", "is-mini");
-        }).join("");
-        var microHtml =
-          '<section class="babel-microstates-box" style="margin-top:0;" aria-label="' + esc(UI.t6MicroHeading) + '">' +
-            '<div class="babel-asym-head">' +
-              '<span class="eyebrow">' + esc(mb.eyebrow || UI.t6MicroHeading) + '</span>' +
-              '<h4>' + esc(mb.title || UI.t6MicroHeading) + '</h4>' +
-            '</div>' +
-            '<p class="babel-microstates-note"><strong>EU-27 clarity:</strong> ' + esc(mb.eu_small_members_note || "") + '</p>' +
-            '<p class="babel-arch-copy" style="margin-bottom:0.6rem;">' + esc(mb.summary || "") + '</p>' +
-            '<p class="babel-subwall-label">' + esc(UI.t6MicroGridLabel) + '</p>' +
-            '<div class="babel-flag-wall is-dense">' + microTiles + '</div>' +
-          '</section>';
-        parts.push(renderCollapsible(
-          "European Microstates: Open vs. Closed Models (incl. Vatican City & Swiss Guard)",
-          "Andorra, San Marino, Monaco, Liechtenstein, and Vatican City — click any flag for its full profile.",
-          microHtml
         ));
       }
     }

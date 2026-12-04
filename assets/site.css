@@ -8518,3 +8518,51 @@ main ul li::marker {
   margin-top: 0.65rem;
 }
 /* === END V23 LEVEL 8 TURNING POINT === */
+
+/* === V23 ACCORDION BOUNDARIES, AUDIO BAR & BOTTOM CLOSE BUTTON === */
+main details[open] {
+  border-left: 4px solid var(--au-accent, #2563eb) !important;
+  background: var(--au-surface-alt, rgba(37, 99, 235, 0.04));
+  margin: 0.9rem 0 1.25rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+html[data-theme="dark"] main details[open] {
+  border-left-color: #60a5fa !important;
+  background: rgba(30, 41, 59, 0.65);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.32);
+}
+html[data-theme="hc"] main details[open] {
+  border-left: 4px solid #ffe600 !important;
+  background: #0a0a0a;
+}
+.details-audio-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0.45rem 0 0.55rem;
+}
+.details-close-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.85rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--au-border, rgba(148, 163, 184, 0.4));
+}
+.details-close-bottom-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.3rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--au-border, rgba(148, 163, 184, 0.45));
+  background: var(--au-surface, #ffffff);
+  color: var(--au-muted, #475569);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.details-close-bottom-btn:hover {
+  border-color: var(--au-accent, #2563eb);
+  color: var(--au-text);
+}
+/* === END V23 ACCORDION BOUNDARIES === */

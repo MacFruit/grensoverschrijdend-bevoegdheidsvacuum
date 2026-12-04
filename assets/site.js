@@ -1651,6 +1651,20 @@ if (resetBtn) {
 
         if (!isNodeVisible(node)) return;
 
+        if (node.classList && node.classList.contains("babel-t8-action-item")) {
+          var tEl = node.querySelector(".babel-t8-action-title");
+          var sEl = node.querySelector(".babel-t8-action-short");
+          var dEl = node.open ? node.querySelector(".babel-t8-action-detail p") : null;
+          var tTxt = tEl ? extractCleanElementText(tEl) : "";
+          var sTxt = sEl ? extractCleanElementText(sEl) : "";
+          var dTxt = dEl ? extractCleanElementText(dEl) : "";
+          var comb = (tTxt && sTxt) ? (tTxt.replace(/[:.\s]+$/, "") + ": " + sTxt) : (tTxt || sTxt);
+          if (dTxt) comb = comb.replace(/[.\s]+$/, "") + ". " + dTxt;
+          pushText(comb, 240, node, "text", node);
+          markVisited(node);
+          return;
+        }
+
         if (matchesSel(node, EXAMPLE_CARD_SELECTOR)) {
           handleExampleCard(node);
           return;
@@ -1686,7 +1700,7 @@ if (resetBtn) {
           markVisited(node);
           return;
         }
-        if (tag === "h4") {
+        if (tag === "h4" || tag === "h5") {
           pushText(extractCleanElementText(node), 220, node, "text", node);
           markVisited(node);
           return;
@@ -1716,7 +1730,13 @@ if (resetBtn) {
         }
       }
 
-      walk(mainEl);
+      var startRoot = mainEl;
+      var babelPanel = document.getElementById("babel-tabpanel");
+      var tab0 = document.getElementById("babel-tab-0");
+      if (babelPanel && tab0 && tab0.getAttribute("aria-selected") !== "true") {
+        startRoot = babelPanel;
+      }
+      walk(startRoot);
       return segments;
     }
 
@@ -2068,6 +2088,12 @@ if (resetBtn) {
       }
     });
 
+    window.sitePauseGlobalAudio = function () {
+      if (isActive && !isPaused) {
+        togglePause();
+      }
+    };
+
     window.siteStopPopupAudio = function () {
       popupSpeakToken += 1;
       if (activePopupBtn) {
@@ -2248,6 +2274,7 @@ if (resetBtn) {
     }
 
     function openPopover(trigger, ref) {
+      if (typeof window.sitePauseGlobalAudio === "function") window.sitePauseGlobalAudio();
       indexFootnotes();
       var entry = footnoteMap[String(ref)];
       if (!entry) return;
@@ -2310,6 +2337,113 @@ if (resetBtn) {
     indexFootnotes();
   }
   /* === END V23 SITEWIDE FOOTNOTE POPOVER ENGINE === */
+
+  /* === V23 ACCORDION AUDIO, CLICK-TO-READ & BOTTOM CLOSE === */
+  function setupDetailsAccordionAudio() {
+    function enhanceOpenedDetails(det) {
+      if (!det || det.tagName !== "DETAILS" || !det.open) return;
+      var mainEl = document.querySelector("main");
+      if (!mainEl || !mainEl.contains(det)) return;
+      var summary = det.querySelector(":scope > summary");
+      if (!summary) return;
+      var isNl = (document.documentElement.lang || "").toLowerCase().indexOf("nl") === 0;
+
+      if (!det.querySelector(":scope > .details-audio-bar")) {
+        var barWrap = document.createElement("div");
+        barWrap.className = "details-audio-bar";
+        barWrap.setAttribute("data-tts-skip", "true");
+        var lBtn = document.createElement("button");
+        lBtn.type = "button";
+        lBtn.className = "popup-listen-btn details-listen-btn";
+        lBtn.setAttribute("aria-pressed", "false");
+        lBtn.innerHTML = '<span aria-hidden="true">\uD83D\uDD0A</span> <span class="audio-btn-label">' + (isNl ? "Luister" : "Listen") + '</span>';
+        lBtn.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          var clone = det.cloneNode(true);
+          var rm = clone.querySelectorAll("summary, .details-audio-bar, .details-close-wrap, button, svg, script, style");
+          for (var i = 0; i < rm.length; i++) { if (rm[i].parentNode) rm[i].parentNode.removeChild(rm[i]); }
+          var txt = (clone.textContent || "").replace(/\s+/g, " ").trim();
+          if (txt && typeof window.siteSpeakPopup === "function") {
+            window.siteSpeakPopup(txt, lBtn);
+          }
+        });
+        barWrap.appendChild(lBtn);
+        summary.insertAdjacentElement("afterend", barWrap);
+      }
+
+      // Enable Click-to-Read on paragraphs and list items inside opened <details>
+      var items = det.querySelectorAll("p, li");
+      for (var j = 0; j < items.length; j++) {
+        var it = items[j];
+        if (it.closest("summary, .details-audio-bar, .details-close-wrap")) continue;
+        if (!it.hasAttribute("data-details-ctr")) {
+          it.setAttribute("data-details-ctr", "1");
+          it.classList.add("tts-clickable");
+        }
+      }
+
+      // Add calm 'Close section −' button at the bottom of longer opened <details>
+      var bodyLen = (det.innerText || "").length;
+      if (bodyLen > 240 && !det.querySelector(":scope > .details-close-wrap")) {
+        var cWrap = document.createElement("div");
+        cWrap.className = "details-close-wrap";
+        cWrap.setAttribute("data-tts-skip", "true");
+        var cBtn = document.createElement("button");
+        cBtn.type = "button";
+        cBtn.className = "details-close-bottom-btn";
+        cBtn.textContent = isNl ? "Sluit sectie \u2212" : "Close section \u2212";
+        cBtn.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          if (typeof window.siteStopPopupAudio === "function") window.siteStopPopupAudio();
+          det.open = false;
+          if (summary && typeof summary.scrollIntoView === "function") {
+            summary.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        });
+        cWrap.appendChild(cBtn);
+        det.appendChild(cWrap);
+      }
+    }
+
+    document.addEventListener("toggle", function (ev) {
+      var det = ev.target;
+      if (!det || det.tagName !== "DETAILS") return;
+      if (det.open) {
+        enhanceOpenedDetails(det);
+      } else {
+        var playing = det.querySelector(".details-listen-btn.is-playing");
+        if (playing && typeof window.siteStopPopupAudio === "function") {
+          window.siteStopPopupAudio();
+        }
+      }
+    }, true);
+
+    document.addEventListener("click", function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      if (t.closest("a, button, input, select, textarea, summary")) return;
+      var ctrItem = t.closest("details[open] [data-details-ctr='1']");
+      if (!ctrItem) return;
+      var det = ctrItem.closest("details[open]");
+      if (!det) return;
+      // Speak from clicked item through the remaining items of this opened <details>
+      var allItems = Array.prototype.slice.call(det.querySelectorAll("[data-details-ctr='1']"));
+      var startPos = allItems.indexOf(ctrItem);
+      if (startPos < 0) startPos = 0;
+      var tailText = allItems.slice(startPos).map(function (el) {
+        return (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim();
+      }).filter(Boolean).join(" ");
+      if (tailText && typeof window.siteSpeakPopup === "function") {
+        ev.preventDefault();
+        ev.stopPropagation();
+        var lBtn = det.querySelector(":scope > .details-audio-bar .details-listen-btn");
+        window.siteSpeakPopup(tailText, lBtn);
+      }
+    });
+  }
+  /* === END V23 ACCORDION AUDIO === */
+
 
 
 
@@ -2446,6 +2580,7 @@ if (resetBtn) {
     setupSiteImgLightbox();
     setupSiteAudioReader();
     setupSiteFootnotePopups();
+    setupDetailsAccordionAudio();
     setupGoogleTranslate();
     applyThemeAndPrefs();
     setupSettingsAndAudio();
