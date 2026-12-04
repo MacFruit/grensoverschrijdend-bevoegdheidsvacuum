@@ -7984,3 +7984,14 @@ html.audio-bar-open .back-to-top-btn {
   }
 }
 /* === END V23 P1 BLOCK 2 === */
+
+/* === V23 P2 POLISH (04-12-2026): HIDE CTRL+K ON TOUCHSCREENS & PAGINATION HIDDEN === */
+.pagination-bar[hidden] {
+  display: none !important;
+}
+@media (hover: none), (pointer: coarse) {
+  .kbd-hint {
+    display: none !important;
+  }
+}
+/* === END V23 P2 POLISH === */

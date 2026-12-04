@@ -1209,7 +1209,7 @@ if (resetBtn) {
       BKR: 1, ING: 1, AVG: 1, WIA: 1, WMO: 1, GGD: 1, ACM: 1, AP: 1,
       VAT: 1, GDP: 1, ISO: 1, PDF: 1, CC: 1, BY: 1, PETI: 1, EC: 1,
       EESSI: 1, DAC: 1, CRS: 1, RIZIV: 1, RSZ: 1, ICD: 1, ICF: 1,
-      GIP: 1, EURES: 1, KIFID: 1, AFM: 1
+      GIP: 1, EURES: 1, KIFID: 1, AFM: 1, CPLT: 1
     };
 
     var SKIP_SELECTOR = [
@@ -2283,6 +2283,10 @@ if (resetBtn) {
       if (countEl) {
         countEl.textContent = filtered.length + " van " + window.NL_AUDIT_DATA.records.length + " stukken";
       }
+      const pagBarEl = document.querySelector(".pagination-bar");
+      if (pagBarEl) {
+        pagBarEl.hidden = totalPages <= 1;
+      }
       if (pageInfoEl) {
         pageInfoEl.textContent = "Pagina " + page + " / " + totalPages;
       }
@@ -2290,7 +2294,7 @@ if (resetBtn) {
       if (nextBtn) nextBtn.disabled = page >= totalPages;
 
       if (slice.length === 0) {
-        root.innerHTML = '<p class="muted">Geen stukken gevonden met de huidige selectie. Probeer "Alle 1,000+ stukken" of schakel profielbeperking tijdelijk uit.</p>';
+        root.innerHTML = '<p class="muted">Geen stukken gevonden met de huidige selectie. Probeer "Alle 1.032 stukken" of schakel profielbeperking tijdelijk uit.</p>';
         return;
       }
 

@@ -1931,9 +1931,7 @@ function renderTier6Stage(tier) {
       '<section class="babel-tower-shell" id="babel-tower-app" aria-label="' + esc(DATA.title) + '">' +
         '<div class="babel-controller">' +
           '<div class="babel-zoom-actions">' +
-            '<button type="button" class="babel-zoom-btn" id="babelZoomInBtn"' + (state.tierIdx === 0 ? " disabled" : "") + '>' + esc(UI.zoomIn) + '</button>' +
             '<span class="babel-zoom-readout">' + esc(tier.scale_label) + '</span>' +
-            '<button type="button" class="babel-zoom-btn" id="babelZoomOutBtn"' + (state.tierIdx === (TOTAL_SCALES - 1) ? " disabled" : "") + '>' + esc(UI.zoomOut) + '</button>' +
           '</div>' +
           '<div class="babel-stepbar babel-stepbar-8" role="tablist" aria-label="' + esc(UI.zoomAria) + '">' +
             DATA.tiers.map(function (t, idx) {
