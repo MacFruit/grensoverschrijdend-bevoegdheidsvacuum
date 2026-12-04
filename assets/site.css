@@ -8750,3 +8750,26 @@ html[data-theme="dark"] .docc-svg-wrap {
 html[data-theme="dark"] .docc-svg-wrap svg {
   filter: invert(0.86) hue-rotate(180deg) contrast(0.95);
 }
+/* === V23 MOBILE FOOTNOTE & TECH-REFS TAP-TARGETS === */
+@media (max-width: 768px), (pointer: coarse) {
+  .fn-trigger {
+    position: relative;
+    display: inline-block;
+    padding: 0 3px;
+  }
+  .fn-trigger::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 38px;
+    height: 38px;
+    transform: translate(-50%, -50%);
+  }
+  .tech-refs-summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.35rem 0;
+  }
+}

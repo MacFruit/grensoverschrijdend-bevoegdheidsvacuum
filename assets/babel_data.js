@@ -1,5 +1,5 @@
 /* ============================================================================
- * babel_data.js — SANDBOX V14 (EN, 8 Levels, CBS NL, Statbel BE & Double Paradox)
+ * babel_data.js: SANDBOX V14 (EN, 8 Levels, CBS NL, Statbel BE & Double Paradox)
  * ============================================================================ */
 window.BABEL_DATA = {
   "en": {
@@ -7,7 +7,7 @@ window.BABEL_DATA = {
     "version": "v13",
     "title": "Eight Levels, One Mechanism",
     "subtitle": "Move outward step by step across eight distances to see why the same human pattern keeps returning under different names.",
-    "intro": "Standing right up against a wall only shows a single brick. Only as you move outward pace by pace — from zero metres on the daily workfloor to above the rooftops, national tax and care silos, Europe's outer ring, and the human conclusion — do you see why the exact same friction keeps returning under different names.",
+    "intro": "Standing right up against a wall only shows a single brick. Only as you move outward pace by pace: from zero metres on the daily workfloor to above the rooftops, national tax and care silos, Europe's outer ring, and the human conclusion: do you see why the exact same friction keeps returning under different names.",
     "zoom_instruction": "Move outward distance by distance (Scale 1 to 8) and uncover on the final scale how all eight collapse into one mechanism.",
     "scale_badges": {
       "months": "18+ months",
@@ -21,7 +21,7 @@ window.BABEL_DATA = {
     "tiers": [
       {
         "id": 1,
-        "zoom_distance": "0 m — Nose against the brick",
+        "zoom_distance": "0 m: Nose against the brick",
         "scale_label": "Level 1 of 8: Workfloor & Role (0 m)",
         "title": "Nose Against the Brick: Why the Wall Disappears at Zero Metres",
         "subtitle": "When you stand too close, daily checklists feel like reality.",
@@ -45,7 +45,7 @@ window.BABEL_DATA = {
         },
         "escalation_step": {
           "conflict_label": "Role Clash",
-          "serial_rule": "EITHER you fit my fixed task code, OR your request does not belong at this desk — never both.",
+          "serial_rule": "EITHER you fit my fixed task code, OR your request does not belong at this desk: never both.",
           "build_up_line": "At zero metres, friction starts as an everyday workfloor clash between living craftsmanship and an imposed checklist."
         },
         "summary": "Here you stand at zero metres, right inside one organisation. An administrative border does not begin at a national frontier: it starts right here between internal departments and fixed task checklists. Two teams looking at the same real-world situation each view it through their own flat lens, so a single human need can look like two completely unrelated tickets.",
@@ -146,7 +146,7 @@ window.BABEL_DATA = {
       },
       {
         "id": 2,
-        "zoom_distance": "5 m — Cracks around the house",
+        "zoom_distance": "5 m: Cracks around the house",
         "scale_label": "Level 2 of 8: Household & Split Service Desks (5 m)",
         "title": "Five Metres Outward: The Seam Between Two Separate Wall Sections",
         "subtitle": "Two tidy desks meet and leave a household stuck between.",
@@ -155,12 +155,12 @@ window.BABEL_DATA = {
         "visual_scene": {
           "left_pole": {
             "label": "Service Desk A (Infrastructure)",
-            "metric": "Ticket #A: 'Our segment compliant — closed'",
+            "metric": "Ticket #A: 'Our segment compliant: closed'",
             "icon": "cable"
           },
           "right_pole": {
             "label": "Service Desk B (Delivery & Billing)",
-            "metric": "Ticket #B: 'Lies with Desk A — closed'",
+            "metric": "Ticket #B: 'Lies with Desk A: closed'",
             "icon": "router"
           },
           "center_node": {
@@ -172,7 +172,7 @@ window.BABEL_DATA = {
         },
         "escalation_step": {
           "conflict_label": "Neighbour & Desk Clash",
-          "serial_rule": "EITHER it falls inside our partial contract, OR you must call the other desk — never together on one ticket.",
+          "serial_rule": "EITHER it falls inside our partial contract, OR you must call the other desk: never together on one ticket.",
           "build_up_line": "At a distance of five metres, the same drive for strict demarcation turns into a clash between two organisations blocking each other serially around one household."
         },
         "summary": "Move outward to a distance of five metres along the same street inside a single country. Even for households that never cross a national border, internal task lines between neighbouring desks, utility providers, and service chains split one daily issue into closed tickets where each office points politely to the desk next door.",
@@ -202,7 +202,7 @@ window.BABEL_DATA = {
             "tag": "Care & Reimbursement",
             "title": "Hospital specialist, pharmacy, and health fund over prior authorisation",
             "short": "Prescribed medication stalls at the counter because two reimbursement codes clash.",
-            "detail": "The specialist prescribes a treatment, the pharmacy screen blocks dispensing without a special authorisation code, and the health fund or insurer requires a separate form — turning the patient into a courier between three desks.",
+            "detail": "The specialist prescribes a treatment, the pharmacy screen blocks dispensing without a special authorisation code, and the health fund or insurer requires a separate form: turning the patient into a courier between three desks.",
             "local_pattern_idx": 3
           },
           {
@@ -273,7 +273,7 @@ window.BABEL_DATA = {
       },
       {
         "id": 3,
-        "zoom_distance": "50 m — Across the village square",
+        "zoom_distance": "50 m: Across the village square",
         "scale_label": "Level 3 of 8: Neighbouring Municipalities (5 km)",
         "title": "Across the Village Square: Fences Around Yard and Municipality",
         "subtitle": "Where local belonging turns into a quiet boundary line.",
@@ -291,7 +291,7 @@ window.BABEL_DATA = {
           },
           "municipal_counter": {
             "label": "Municipal & Local Tax Desk",
-            "response": "Standard form or local form-assistance volunteers — no tailored ruling"
+            "response": "Standard form or local form-assistance volunteers: no tailored ruling"
           },
           "flags": [
             "arms_graauw.svg",
@@ -301,7 +301,7 @@ window.BABEL_DATA = {
         },
         "escalation_step": {
           "conflict_label": "Department & Yard Clash",
-          "serial_rule": "EITHER you fit inside our yard and our municipal border, OR the gate stays shut — never in between.",
+          "serial_rule": "EITHER you fit inside our yard and our municipal border, OR the gate stays shut: never in between.",
           "build_up_line": "At fifty metres, the same territorial instinct fences off entire parcels, village families, and municipal departments against one another."
         },
         "summary": "Move outward across two neighbouring municipalities within the same country, just five kilometres apart. Under a national framework law, central government sets the general duty of care or support, while Municipality A and Municipality B each set their own local rules, thresholds, eligibility checks, and contracted providers for local social support, medical aids, special transport, or fee waivers. A resident who moves five kilometres to the neighbouring town can lose active support or face a fresh assessment under different local standards.",
@@ -338,7 +338,7 @@ window.BABEL_DATA = {
             "tag": "Local Tax & Relief Desk",
             "title": "Non-standard household referred to local form-assistance volunteers",
             "short": "Asking for a tailored ruling only yields help filling in the same standard form.",
-            "detail": "When a household with a non-standard income drop requests a tailored local tax decision, the front desk does not issue an individual ruling — it sends a leaflet for a local form-assistance volunteers to complete the default webform anyway.",
+            "detail": "When a household with a non-standard income drop requests a tailored local tax decision, the front desk does not issue an individual ruling: it sends a leaflet for a local form-assistance volunteers to complete the default webform anyway.",
             "local_pattern_idx": 4
           }
         ],
@@ -402,14 +402,14 @@ window.BABEL_DATA = {
       },
       {
         "id": 4,
-        "zoom_distance": "5 km — Above the landscape of nests",
+        "zoom_distance": "5 km: Above the landscape of nests",
         "scale_label": "Level 4 of 8: Provinces, Regions & Internal Borders (30 to 50 km)",
         "title": "Above the Rooftops: Distinct Regional Nests Under One National Flag",
         "subtitle": "Distinct provinces and regions cooperating under one national roof.",
         "visual_type": "language_bridge",
         "visual_caption": "",
         "visual_scene": {
-          "shared_language": "Shared regional basin — distinct provincial and community traditions under national roofs",
+          "shared_language": "Shared regional basin: distinct provincial and community traditions under national roofs",
           "center_vs_border": "Provinces, regions, communities, and enclaves side by side",
           "flags": [
             "flag_zeeland.svg",
@@ -423,7 +423,7 @@ window.BABEL_DATA = {
         "nest_atlas": {
           "shared_conclusion": "",
           "nl": {
-            "title": "The Netherlands — 12 Provinces · 1 Language",
+            "title": "The Netherlands: 12 Provinces · 1 Language",
             "provinces_count": 12,
             "provinces": [
               "Groningen",
@@ -489,7 +489,7 @@ window.BABEL_DATA = {
             ]
           },
           "be": {
-            "title": "Belgium — 3 Regions · 3 Communities · 10 Provinces",
+            "title": "Belgium: 3 Regions · 3 Communities · 10 Provinces",
             "regions": [
               "Flemish Region (5 provinces)",
               "Walloon Region (5 provinces)",
@@ -523,7 +523,7 @@ window.BABEL_DATA = {
               "be_enclave_baarle_hertog",
               "be_enclave_baarle_nassau"
             ],
-            "language_areas": "4 constitutional language areas fixed since the Language Border Act of 8 November 1962 (Article 4 of the Constitution) — keeping diverse communities together under one Belgian flag",
+            "language_areas": "4 constitutional language areas fixed since the Language Border Act of 8 November 1962 (Article 4 of the Constitution): keeping diverse communities together under one Belgian flag",
             "facility_municipalities_count": 27,
             "facility_breakdown": [
               "12 in Flanders (6 in the periphery around Brussels + 6 along the language border)",
@@ -581,7 +581,7 @@ window.BABEL_DATA = {
                 "detail": "Across Schleswig-Holstein in Germany and Sønderjylland in Denmark, German and Danish minorities share bilingual town signs, cultural centres, and daily commuting corridors. Yet stepping across the border shifts a household between Germany's contribution-based funds and Denmark's residence-funded welfare system."
               }
             ],
-            "conclusion": "Within each state, deeply distinct peoples are united under one flag — while identical border communities sharing the same language and customs are split across two or three.",
+            "conclusion": "Within each state, deeply distinct peoples are united under one flag: while identical border communities sharing the same language and customs are split across two or three.",
             "why_matters": {
               "eyebrow": "Institutional Impact",
               "title": "Why This Matters: Same People, Different Rules Across Invisible Lines",
@@ -594,7 +594,7 @@ window.BABEL_DATA = {
                 {
                   "badge": "Across a State Border",
                   "title": "One Cultural Community, Two Legal Worlds",
-                  "body": "A mother living in Country A and her son living a few kilometres away in Country B share one language, family, and daily community, yet live under completely separated regimes for healthcare, education, employment, and taxation — a reality visible every day in Baarle-Hertog and Baarle-Nassau (30 interwoven enclaves) and border villages across Europe."
+                  "body": "A mother living in Country A and her son living a few kilometres away in Country B share one language, family, and daily community, yet live under completely separated regimes for healthcare, education, employment, and taxation: a reality visible every day in Baarle-Hertog and Baarle-Nassau (30 interwoven enclaves) and border villages across Europe."
                 }
               ],
               "closing": "Schengen promises an open Europe, yet invisible institutional walls slice through everyday life at municipal, provincial, regional, and national levels."
@@ -604,8 +604,8 @@ window.BABEL_DATA = {
         },
         "escalation_step": {
           "conflict_label": "Regional & Language Clash",
-          "serial_rule": "EITHER you belong to one administrative nest, OR to the other — never across the regional, language, or enclave boundary.",
-          "build_up_line": "At five kilometres up, local pride appears as a dense mosaic of provinces, regions, language laws, and enclaves — each united under its national flag, yet clashing along internal seams."
+          "serial_rule": "EITHER you belong to one administrative nest, OR to the other: never across the regional, language, or enclave boundary.",
+          "build_up_line": "At five kilometres up, local pride appears as a dense mosaic of provinces, regions, language laws, and enclaves: each united under its national flag, yet clashing along internal seams."
         },
         "summary": "Now rise above the rooftops across a thirty to fifty kilometre region. Even inside one passport and one national tax system, internal provincial, regional, and federal-state borders create different care budgets, schooling rules, and waiting times. Across the Netherlands (12 provinces) and Belgium (3 Regions, 3 Communities, and 10 provinces), daily life moves in a natural circle while internal administrative lines divide that circle into separate squares. Whenever one regional desk simplifies a local handoff, families on both sides feel the relief immediately.",
         "everyday_examples": [
@@ -613,7 +613,7 @@ window.BABEL_DATA = {
             "tag": "The Netherlands · 1579 Union",
             "title": "12 distinct provinces cooperating as an early confederation of seven provinces",
             "short": "Twelve historic regions kept their own character while uniting under one national roof.",
-            "detail": "Since the 1579 Union of Utrecht, twelve very different Dutch provinces — from Frisian speakers (Part III) and Low Saxon/Limburgish speakers (Part II) alongside unrecognised regional languages such as Zeelandic and Brabant — proved that distinct regional nests can share one national flag and one social security number.",
+            "detail": "Since the 1579 Union of Utrecht, twelve very different Dutch provinces: from Frisian speakers (Part III) and Low Saxon/Limburgish speakers (Part II) alongside unrecognised regional languages such as Zeelandic and Brabant: proved that distinct regional nests can share one national flag and one social security number.",
             "local_pattern_idx": 0,
             "read_more_id": "nl_origin"
           },
@@ -637,7 +637,7 @@ window.BABEL_DATA = {
             "tag": "Autonomy · South Tyrol (IT/AT)",
             "title": "South Tyrol (Alto Adige): German, Italian, and Ladin under one roof",
             "short": "Three language communities sharing one alpine province with strong regional autonomy.",
-            "detail": "In northern Italy's South Tyrol (Alto Adige), German-, Italian-, and Ladin-speaking residents preserve distinct schools, councils, and cultural traditions inside one Italian province — yet commuters crossing the Brenner Pass into Austria immediately meet a different national registry.",
+            "detail": "In northern Italy's South Tyrol (Alto Adige), German-, Italian-, and Ladin-speaking residents preserve distinct schools, councils, and cultural traditions inside one Italian province: yet commuters crossing the Brenner Pass into Austria immediately meet a different national registry.",
             "local_pattern_idx": 3
           },
           {
@@ -734,14 +734,14 @@ window.BABEL_DATA = {
       },
       {
         "id": 5,
-        "zoom_distance": "100 km — The national facade & tax pipe",
+        "zoom_distance": "100 km: The national facade & tax pipe",
         "scale_label": "Level 5 of 8: National Silos, Schengen & The Tax Gap (100 km)",
         "title": "The National Facade: Open Borders for the Wallet, Sealed Rooms for Care",
         "subtitle": "Automatic tax reporting crosses internal borders in days, while healthcare and social security files stop at the frontier.",
         "visual_type": "sector_silos",
         "visual_caption": "Four national rooms indexing one citizen ID.",
         "visual_scene": {
-          "citizen_key": "1 National Personal ID Number — automatic DAC tax pipes, yet 4 sealed social rooms",
+          "citizen_key": "1 National Personal ID Number: automatic DAC tax pipes, yet 4 sealed social rooms",
           "verified_metrics": [
             "29 Schengen countries (25 EU + NO, IS, CH, LI)",
             "Automatic European payroll and bank-account tax-reporting rules [3] (2011/16/EU & 2014/107/EU)",
@@ -756,10 +756,10 @@ window.BABEL_DATA = {
         },
         "escalation_step": {
           "conflict_label": "Silo & Ministry Clash",
-          "serial_rule": "EITHER your file fits the rules of our national compartment, OR the room next door locks — never one shared reality.",
+          "serial_rule": "EITHER your file fits the rules of our national compartment, OR the room next door locks: never one shared reality.",
           "build_up_line": "At one hundred kilometres, the same compartmentalised logic collides across major national ministries and sectors that all index the same personal ID."
         },
-        "summary": "Move outward to a distance of one hundred kilometres until the full national system comes into view. Inside the twenty-seven Member States of the European Union, internal border posts disappeared across twenty-five Schengen countries so goods and workers can cross freely to earn [5]. Meanwhile, automatic European tax-reporting rules send payroll, banking, property, and pension data straight to national tax offices — the tax authority always knows what was earned [3]. Yet behind that same national border, healthcare, sickness, disability, and social protection remain locked inside twenty-seven separate administrative rooms [1].",
+        "summary": "Move outward to a distance of one hundred kilometres until the full national system comes into view. Inside the twenty-seven Member States of the European Union, internal border posts disappeared across twenty-five Schengen countries so goods and workers can cross freely to earn [5]. Meanwhile, automatic European tax-reporting rules send payroll, banking, property, and pension data straight to national tax offices: the tax authority always knows what was earned [3]. Yet behind that same national border, healthcare, sickness, disability, and social protection remain locked inside twenty-seven separate administrative rooms [1].",
         "everyday_examples": [
           {
             "tag": "Automatic Tax vs. Manual Benefit (automatic European tax-reporting rules [3])",
@@ -844,7 +844,7 @@ window.BABEL_DATA = {
         "hunter_gatherer_core": {
           "plukker_zijde": "Builds a dedicated discipline and protected database inside each national sector to keep external errors out of its domain.",
           "jager_zijde": "Connects medical, fiscal, and social facts into one coherent picture around the living human being.",
-          "mens_achter_machine": "The machine is not a computer, but a chain of human beings executing what another human being prescribed — and only humans can open a door again."
+          "mens_achter_machine": "The machine is not a computer, but a chain of human beings executing what another human being prescribed: and only humans can open a door again."
         },
         "read_more_ids": [],
         "audit_jump": {
@@ -857,13 +857,13 @@ window.BABEL_DATA = {
         },
         "schengen_dac_bridge": {
           "eyebrow": "The Cross-Border Wallet Asymmetry · Schengen & DAC vs. Social Rooms",
-          "title": "Why the Tax Authority Always Knows What Was Earned — While Social Counters Stay Locked",
+          "title": "Why the Tax Authority Always Knows What Was Earned: While Social Counters Stay Locked",
           "schengen": {
             "title": "Schengen Open Borders (29 Countries · 1944/1958 Benelux Lab → 1985 Schengen Accord)",
             "countries_count": 29,
             "composition": "25 EU Member States + Norway, Iceland, Switzerland & Liechtenstein",
             "origins": "Born from the 1944/1958 Benelux passport union and expanded by the 1985 Schengen Agreement",
-            "summary": "Schengen unites 29 European countries (25 EU states plus Norway, Iceland, Switzerland, and Liechtenstein — pioneered in the 1944/1958 Benelux laboratory and scaled in the 1985 Schengen accord), removing physical border posts so mobile citizens can cross freely every morning to earn."
+            "summary": "Schengen unites 29 European countries (25 EU states plus Norway, Iceland, Switzerland, and Liechtenstein: pioneered in the 1944/1958 Benelux laboratory and scaled in the 1985 Schengen accord), removing physical border posts so mobile citizens can cross freely every morning to earn."
           },
           "dac_tax": {
             "title": "Automatic Tax Reporting (automatic European payroll tax-reporting rules [3] & automatic European bank-account reporting rules [3] through expanded European crypto and corporate tax-reporting rules [3] + 5 Neighbours)",
@@ -873,7 +873,7 @@ window.BABEL_DATA = {
               "European crypto tax-reporting rules [3] & European minimum-tax reporting rules [3]: expanded automatic reporting across digital assets and cross-border corporate filings",
               "Equivalent accords: Switzerland, Andorra, Liechtenstein, Monaco & San Marino exchange bank data automatically"
             ],
-            "summary": "Under automatic European payroll tax-reporting rules [3] (2011/16/EU on wages, pensions, and property) and automatic European bank-account reporting rules [3] (2014/107/EU on bank accounts, expanded up through European crypto tax-reporting rules [3] and European minimum-tax reporting rules [3] — plus equivalent automatic accords with Switzerland, Andorra, Liechtenstein, Monaco, and San Marino), financial records flow straight back to the national tax authority: the tax authority always knows what was earned."
+            "summary": "Under automatic European payroll tax-reporting rules [3] (2011/16/EU on wages, pensions, and property) and automatic European bank-account reporting rules [3] (2014/107/EU on bank accounts, expanded up through European crypto tax-reporting rules [3] and European minimum-tax reporting rules [3]: plus equivalent automatic accords with Switzerland, Andorra, Liechtenstein, Monaco, and San Marino), financial records flow straight back to the national tax authority: the tax authority always knows what was earned."
           },
           "asymmetry_conclusion": "Open borders work effortlessly for the wallet and tax collection, while care, sickness, disability, and social protection remain locked inside separate national rooms."
         },
@@ -949,7 +949,7 @@ window.BABEL_DATA = {
               "fiscal": "Real estate ownership, rental income, and digital platform earnings are transmitted automatically under automatic European property and platform tax-reporting rules [3]."
             }
           ],
-          "closing": "What ought to be open for everyday human life remains closed, while what people naturally regard as private stands open across borders. Whether that feels logical or inverted depends on whether one looks from the perspective of the Member State or the citizen — and states sometimes forget that the people behind those institutional desks are citizens too."
+          "closing": "What ought to be open for everyday human life remains closed, while what people naturally regard as private stands open across borders. Whether that feels logical or inverted depends on whether one looks from the perspective of the Member State or the citizen: and states sometimes forget that the people behind those institutional desks are citizens too."
         },
         "internal_zones": {
           "eyebrow": "Inside the EU-27 · Fixed Interactive Map",
@@ -1087,7 +1087,7 @@ window.BABEL_DATA = {
               ],
               "history": "Signed in 1985 and operational since 1995 to abolish systematic passport checks at internal borders across 25 EU Member States (excluding Ireland and Cyprus).",
               "accords": "Schengen Borders Code, Schengen Information System (shared European border information network [5]), and shared external border rules meant to keep commuters and freight moving.",
-              "reality": "Romania and Bulgaria faced over a decade of kilometre-long lorry queues at internal EU land borders until full land-Schengen entry on 1 January 2025 — and several EU states still reintroduce temporary internal border checks today.",
+              "reality": "Romania and Bulgaria faced over a decade of kilometre-long lorry queues at internal EU land borders until full land-Schengen entry on 1 January 2025: and several EU states still reintroduce temporary internal border checks today.",
               "pillars": {
                 "health": "Open physical road crossings do not connect hospital records or health funds.",
                 "work": "Commuters drive past open border posts directly into separate national labour rules.",
@@ -1140,7 +1140,7 @@ window.BABEL_DATA = {
                   "label": "EU-27 keeping national currencies (6 states)"
                 }
               ],
-              "history": "Launched in 1999 for electronic payments and in 2002 for banknotes and coins — reaching 21 EU Member States with Bulgaria's entry on 1 January 2026 — to remove currency-exchange friction.",
+              "history": "Launched in 1999 for electronic payments and in 2002 for banknotes and coins: reaching 21 EU Member States with Bulgaria's entry on 1 January 2026: to remove currency-exchange friction.",
               "accords": "Single currency governed by the European Central Bank, the single euro payments area [6], and instant cross-border euro transfers.",
               "reality": "Carrying the exact same euro in your wallet still does not connect national tax codes, health funds, social contributions, or retirement accounts across borders.",
               "pillars": {
@@ -1178,7 +1178,7 @@ window.BABEL_DATA = {
               ],
               "history": "Inside the EU-27 itself, six states retain national currencies (Denmark, Sweden, Poland, Czechia, Hungary, Romania) and two stay outside Schengen (Ireland, Cyprus) under treaty opt-outs or pending entry.",
               "accords": "Treaty protocols (including Denmark's euro opt-out and Ireland's Common Travel Area protocol) allowing differentiated participation within the Single Market.",
-              "reality": "Even inside the 27 EU Member States there is no single uniform zone — citizens cross overlapping internal boundaries for currency, border checks, and social entitlements.",
+              "reality": "Even inside the 27 EU Member States there is no single uniform zone: citizens cross overlapping internal boundaries for currency, border checks, and social entitlements.",
               "pillars": {
                 "health": "The European health insurance card [2] applies across all 27, yet national care and funding structures vary widely.",
                 "work": "Free movement operates alongside currency exchange or passport checks on arrival.",
@@ -1360,10 +1360,10 @@ window.BABEL_DATA = {
       },
       {
         "id": 6,
-        "zoom_distance": "1,000 km — Continent & ocean",
+        "zoom_distance": "1,000 km: Continent & ocean",
         "scale_label": "Level 6 of 8: United States vs. European Union (1,000 km)",
         "title": "Continent & Ocean: 50 States Under One Flag Versus 27 Homes Beside One Flag",
-        "subtitle": "Two inverted systems — each built for one human profile and blind to the other.",
+        "subtitle": "Two inverted systems: each built for one human profile and blind to the other.",
         "visual_type": "flags_us_vs_eu",
         "visual_caption": "1 US federal social security number [2] vs. 27 EU systems.",
         "visual_scene": {
@@ -1387,7 +1387,7 @@ window.BABEL_DATA = {
         },
         "us_vs_eu": {
           "us_path": {
-            "title": "The US Model — Giant states cooperating under 1 federal flag",
+            "title": "The US Model: Giant states cooperating under 1 federal flag",
             "flag_label": "50 States · 1 Passport · 1 Portable federal social security number [2]",
             "departures": [
               "English",
@@ -1398,17 +1398,17 @@ window.BABEL_DATA = {
               "Irish"
             ],
             "motto": "States larger than European countries united under one federal citizenship (14th Amendment, 1868)",
-            "narrative": "In the United States, individual states are physically larger than major European countries — Texas (696,000 km²) exceeds France, California (424,000 km²) and Montana exceed Germany, and New Mexico (315,000 km²) exceeds Poland and Italy. Each state guards its own culture, governor, and laws, yet all 50 cooperate under 1 federal flag, 1 passport, and 1 portable Social Security Number."
+            "narrative": "In the United States, individual states are physically larger than major European countries: Texas (696,000 km²) exceeds France, California (424,000 km²) and Montana exceed Germany, and New Mexico (315,000 km²) exceeds Poland and Italy. Each state guards its own culture, governor, and laws, yet all 50 cooperate under 1 federal flag, 1 passport, and 1 portable Social Security Number."
           },
           "eu_path": {
-            "title": "The European Choice — Remaining Belgian, French, Dutch, or Italian as equals",
+            "title": "The European Choice: Remaining Belgian, French, Dutch, or Italian as equals",
             "flag_label": "27 Member States · 27 Passports · 24 Official Languages",
             "member_states": 27,
             "motto": "14M+ mobile EU citizens (7M+ active workers) moving with their own national luggage",
             "narrative": "Europeans consciously chose not to melt into a single federal nationality: they remained Belgian, French, Dutch, German, Polish, or Italian, preserving 27 social homes and own languages and traditions under core European treaty protections for national identity and citizenship [1], while granting 14M+ mobile EU citizens (including 7M+ workers) the right to live and work across borders as equals."
           },
           "crown_piece": {
-            "title": "Empirical Proof — The NL–BE Field Audit (18+ mo · 1,000+ interactions · 65+ agencies)",
+            "title": "Empirical Proof: The NL–BE Field Audit (18+ mo · 1,000+ interactions · 65+ agencies)",
             "stats_badges": [
               "18+ months",
               "1,000+ interactions",
@@ -1472,12 +1472,12 @@ window.BABEL_DATA = {
             "eu_ES",
             "eu_SE"
           ],
-          "us_summary": "50 states — many larger than France, Germany, Italy, or Poland — sit vertically UNDER 1 federal flag, 1 president, 1 passport (14th Amendment, 1868), and 1 portable Social Security Number, just as Dutch provinces or Belgian regions sit under their national flag.",
+          "us_summary": "50 states: many larger than France, Germany, Italy, or Poland: sit vertically UNDER 1 federal flag, 1 president, 1 passport (14th Amendment, 1868), and 1 portable Social Security Number, just as Dutch provinces or Belgian regions sit under their national flag.",
           "eu_summary": "27 countries stand horizontally BESIDE the EU flag: Europeans consciously remain Belgian, French, Dutch, or Italian under core European treaty protections for national identity and citizenship [1], while 14M+ mobile EU citizens (7M+ workers) move across internal borders keeping their own national luggage.",
           "asymmetry": {
             "eyebrow": "Mutual Blind Spot · Settlers vs. Movers",
             "title": "Where Each System Strands the Opposite Profile",
-            "us_nests_in_hunter_land": "Millions of Americans live in deeply rooted local communities — from rural farming counties and industrial towns to multi-generational family neighbourhoods. Because mobility was paired with employer-linked coverage and lean state safety nets, illness or job loss can rapidly destabilise rooted households.",
+            "us_nests_in_hunter_land": "Millions of Americans live in deeply rooted local communities: from rural farming counties and industrial towns to multi-generational family neighbourhoods. Because mobility was paired with employer-linked coverage and lean state safety nets, illness or job loss can rapidly destabilise rooted households.",
             "eu_hunters_in_nest_land": "Over 14M+ mobile EU citizens (including 7M+ active cross-border and mobile workers) keep Europe's single market moving. Yet because social protection remains anchored in 27 separate national frameworks, falling ill or switching work across a border triggers administrative gaps between two prosperous welfare states.",
             "synthesis": "Europe does not need to import American insecurity or replace its national welfare systems. A narrow, voluntary parallel track gives mobile citizens the same continuity that settled citizens already rely on."
           },
@@ -1487,7 +1487,7 @@ window.BABEL_DATA = {
               "tag": "Scale & History",
               "title": "States larger than EU countries under 1 flag vs. 27 historic nations",
               "short": "Texas exceeds France and California exceeds Germany under 1 US flag; Europe kept 27 national flags.",
-              "us_detail": "Just as the 12 Dutch provinces united in 1579 and Belgium's regions united in 1830, 50 US states — many larger than France, Germany, or Italy — united under one federal citizenship (14th Amendment, 1868) and one passport.",
+              "us_detail": "Just as the 12 Dutch provinces united in 1579 and Belgium's regions united in 1830, 50 US states: many larger than France, Germany, or Italy: united under one federal citizenship (14th Amendment, 1868) and one passport.",
               "eu_detail": "Europeans chose a different path: 27 long-established nation-states kept their own constitutions, languages and traditions, placing the European flag beside their 27 national flags rather than above them.",
               "contrast_point": "In the US, giant states sit under one federal roof; in the EU, 27 national roofs stand side by side."
             },
@@ -1513,9 +1513,9 @@ window.BABEL_DATA = {
               "id": "work_and_life",
               "tag": "Daily Life & Work: Green Card vs. EU Luggage",
               "title": "Assimilating into 1 US passport versus moving as equals with your own luggage",
-              "short": "In the US you become American; in Europe you stay Belgian, Dutch, or French — until 27 systems stall.",
+              "short": "In the US you become American; in Europe you stay Belgian, Dutch, or French: until 27 systems stall.",
               "us_detail": "Newcomers enter the US via a work visa or Green Card and, through the Oath of Allegiance, adopt one American nationality and one federal Social Security record.",
-              "eu_detail": "In Europe, you do not have to stop being Belgian, French, Dutch, or Italian to work across a border — you travel with your own cultural and legal luggage. Yet during medical incapacity, 27 serial EITHER/OR systems fracture on that promise (proven across 18+ months, 1,000+ interactions, and 65+ agencies).",
+              "eu_detail": "In Europe, you do not have to stop being Belgian, French, Dutch, or Italian to work across a border: you travel with your own cultural and legal luggage. Yet during medical incapacity, 27 serial EITHER/OR systems fracture on that promise (proven across 18+ months, 1,000+ interactions, and 65+ agencies).",
               "contrast_point": "A voluntary parallel track (EU-Nomad) fulfils Europe's promise: keep your own nationality and luggage without falling to zero income at the border."
             }
           ],
@@ -1562,7 +1562,7 @@ window.BABEL_DATA = {
               {
                 "tag": "Trade & Parcels",
                 "title": "Customs, Import Duties & VAT",
-                "body": "Ordering an everyday parcel or spare part from the United States triggers EU import duties, VAT assessment, and carrier customs-clearance fees at the border — and the reverse applies under US tariff schedules."
+                "body": "Ordering an everyday parcel or spare part from the United States triggers EU import duties, VAT assessment, and carrier customs-clearance fees at the border: and the reverse applies under US tariff schedules."
               },
               {
                 "tag": "Education",
@@ -1607,7 +1607,7 @@ window.BABEL_DATA = {
         },
         "escalation_step": {
           "conflict_label": "National Border Clash & The Flag Divide",
-          "serial_rule": "EITHER you fit completely inside one national state, OR you fall between 27 flags — never both rooted and cross-border.",
+          "serial_rule": "EITHER you fit completely inside one national state, OR you fall between 27 flags: never both rooted and cross-border.",
           "build_up_line": "At one thousand kilometres, the divide between 50 US states under one flag and 27 European states side by side turns into a continental deadlock for 14M+ mobile citizens."
         },
         "summary": "Move outward to one thousand kilometres and compare two continental unions. In the United States, fifty states share one federal citizenship and one portable social security number across state lines. In Europe, twenty-seven sovereign nations deliberately kept their own languages, flags, and welfare laws beside one shared Union. That choice is not a dead end: a single voluntary bridge lets mobile families stay protected while every national home remains untouched.",
@@ -1616,14 +1616,14 @@ window.BABEL_DATA = {
             "tag": "Scale & Mobility (14M+ / 7M+)",
             "title": "14M+ mobile EU citizens and 7M+ cross-border workers between 27 flags",
             "short": "Millions live or work across an EU border while keeping their own nationality.",
-            "detail": "Across the European Union, more than 14 million EU citizens live or work in another member state — including over 7 million active cross-border and mobile workers — under the treaty promise that they can move as equals without giving up their national identity.",
+            "detail": "Across the European Union, more than 14 million EU citizens live or work in another member state: including over 7 million active cross-border and mobile workers: under the treaty promise that they can move as equals without giving up their national identity.",
             "local_pattern_idx": 0
           },
           {
             "tag": "Cross-Border Pensions · EU",
             "title": "Accruing pension rights across two or three member states",
             "short": "Retirees wait months or years while national pension funds query each other manually.",
-            "detail": "Whereas an American working in Texas, New York, and Arizona accrues credits under one federal social security number [2], a European who worked in Spain, Germany, and Poland — or between France and Italy — faces disconnected national pension calculations at retirement.",
+            "detail": "Whereas an American working in Texas, New York, and Arizona accrues credits under one federal social security number [2], a European who worked in Spain, Germany, and Poland: or between France and Italy: faces disconnected national pension calculations at retirement.",
             "local_pattern_idx": 1
           },
           {
@@ -1745,7 +1745,7 @@ window.BABEL_DATA = {
       },
       {
         "id": 7,
-        "zoom_distance": "2,500 km — Europe's Outer Ring",
+        "zoom_distance": "2,500 km: Europe's Outer Ring",
         "scale_label": "Level 7 of 8: Outer Ring & Internal Blind Spots (2,500 km)",
         "title": "Outer Ring & Internal Blind Spots: One Foot In, One Foot Out",
         "subtitle": "One foot inside shared markets, one foot guarding national identity.",
@@ -1753,7 +1753,7 @@ window.BABEL_DATA = {
         "visual_caption": "Concentric EU, EEA, bilateral, and opt-out rings.",
         "visual_scene": {
           "core_label": "EU-27 Core & Euro / Schengen Rings",
-          "outer_ring_summary": "1 foot inside shared trade, mobility, or currency — 1 foot outside to guard national self-rule",
+          "outer_ring_summary": "1 foot inside shared trade, mobility, or currency: 1 foot outside to guard national self-rule",
           "flags": [
             "flag_eu.svg",
             "flag_norway.svg",
@@ -1790,7 +1790,7 @@ window.BABEL_DATA = {
             ],
             "in_foot": "Schengen open borders, automatic Swiss and European financial-account tax reporting [1] & 120+ bilateral sector accords",
             "out_foot": "Outside both EU and EEA: direct democracy, cantonal self-rule & the Swiss franc",
-            "summary": "Surrounded by EU countries, Switzerland rejected both EU and EEA membership by popular vote, cooperating instead through Schengen and 120+ bilateral accords while preserving cantonal direct democracy and the Swiss franc — with over 400,000 daily EU frontier commuters."
+            "summary": "Surrounded by EU countries, Switzerland rejected both EU and EEA membership by popular vote, cooperating instead through Schengen and 120+ bilateral accords while preserving cantonal direct democracy and the Swiss franc: with over 400,000 daily EU frontier commuters."
           },
           {
             "id": "trade_and_euro_neighbours",
@@ -1946,7 +1946,7 @@ window.BABEL_DATA = {
             }
           ],
           "seam_title": "Across the Swiss–EU Seam",
-          "seam_body": "More than 400,000 daily commuters cross into Swiss cantons from France, Italy, Germany, and Austria under Bilaterals I & II, navigating the health-insurance right of option (droit d'option) alongside automatic Swiss and European tax-data exchange [1] — and facing immediate legal uncertainty whenever a bilateral agreement stalls politically."
+          "seam_body": "More than 400,000 daily commuters cross into Swiss cantons from France, Italy, Germany, and Austria under Bilaterals I & II, navigating the health-insurance right of option (droit d'option) alongside automatic Swiss and European tax-data exchange [1]: and facing immediate legal uncertainty whenever a bilateral agreement stalls politically."
         },
         "outer_ring_map": {
           "eyebrow": "Outside the EU-27 · Fixed Outer-Ring Map",
@@ -2087,9 +2087,9 @@ window.BABEL_DATA = {
       },
       {
         "id": 8,
-        "zoom_distance": "10,000 km — Global Scale & Seven Practical Bridges",
+        "zoom_distance": "10,000 km: Global Scale & Seven Practical Bridges",
         "scale_label": "Level 8 of 8: The Conclusion",
-        "title": "10,000 km — Global Scale & Seven Practical Bridges",
+        "title": "10,000 km: Global Scale & Seven Practical Bridges",
         "subtitle": "From 193 United Nations countries back down to seven realistic steps.",
         "visual_type": "parallel_bridge",
         "visual_caption": "All 8 levels stacked into one cross-section.",
@@ -2147,27 +2147,27 @@ window.BABEL_DATA = {
                   "label": "Care & family in country D"
                 }
               ],
-              "why_nomads_stay": "In every era of human history, a vital share of people move between cities and regions — through border-basin employment, specialist craft, study, love, or medical care.",
+              "why_nomads_stay": "In every era of human history, a vital share of people move between cities and regions: through border-basin employment, specialist craft, study, love, or medical care.",
               "serial_failure": "A one-track lock system cannot process A → B → C → D: it forces mobile citizens to give up their identity or traps them between 27 disconnected counters.",
               "parallel_exit": "The voluntary parallel track (EU-Nomad) connects A → B → C → D cleanly while leaving every one of the 27 national homes, flags, languages and traditions 100% whole."
             }
           },
           "simple_conclusion": {
             "eyebrow": "The Human Conclusion · Plain & Simple",
-            "headline": "Two Natural Ways to Live — Neither One Is Wrong",
+            "headline": "Two Natural Ways to Live: Neither One Is Wrong",
             "plain_paragraphs": [
               "Human beings are naturally built to make a nest. Most people build that nest in one familiar place, cherishing the same local roots, neighbours, languages and traditions across generations. Others are naturally built to move regularly across borders for work, study, love, or craft, choosing for themselves where and how they live.",
-              "Neither way of living is wrong: every village and nation needs rooted builders who care for home, and every community needs mobile bridge-builders who connect across frontiers. Friction only begins when a serial EITHER/OR system forces one way of life to erase the other — whereas a narrow, voluntary parallel track lets both live side by side in peace."
+              "Neither way of living is wrong: every village and nation needs rooted builders who care for home, and every community needs mobile bridge-builders who connect across frontiers. Friction only begins when a serial EITHER/OR system forces one way of life to erase the other: whereas a narrow, voluntary parallel track lets both live side by side in peace."
             ],
             "detail_toggle_label": "+ Read the architectural & legal detail (Parallel EU-Nomad Track)"
           }
         },
         "escalation_step": {
-          "conflict_label": "The Conclusion — Two Ways to Live & One Parallel Track",
+          "conflict_label": "The Conclusion: Two Ways to Live & One Parallel Track",
           "serial_rule": "A one-track lock forces rooted nests and mobile citizens to fight over one mould; parallel BOTH/AND lets both ways of life flourish side by side.",
           "build_up_line": "With all eight levels in view, the penny drops: from the smallest work order to Europe's outer ring, the exact same mechanism repeats under different names."
         },
-        "summary": "From zero metres at a local counter to ten thousand kilometres across 193 United Nations countries, the exact same design habit repeats at every distance. Capital, supervision, and tax data move automatically across borders, while everyday healthcare, work history, and disability protection stall at invisible institutional walls. Unlocking that gap does not require erasing any national home — only a small, voluntary BOTH/AND hinge at each scale.",
+        "summary": "From zero metres at a local counter to ten thousand kilometres across 193 United Nations countries, the exact same design habit repeats at every distance. Capital, supervision, and tax data move automatically across borders, while everyday healthcare, work history, and disability protection stall at invisible institutional walls. Unlocking that gap does not require erasing any national home: only a small, voluntary BOTH/AND hinge at each scale.",
         "everyday_examples": [
           {
             "tag": "Historical Guilds & Passes",
@@ -2180,7 +2180,7 @@ window.BABEL_DATA = {
             "tag": "Codified Law (1748–1848)",
             "title": "18th- and 19th-century law codes built for one fixed territory",
             "short": "Modern digital counters still run on territorial statutes drafted between 1748 and 1848.",
-            "detail": "Separation of powers (1748), the Code Civil (1804), and 19th-century national codifications across Germany, Italy, Belgium (1831), and the Netherlands (1848) created clear legal certainty within fixed national borders — an invisible foundation that modern software still enforces line by line.",
+            "detail": "Separation of powers (1748), the Code Civil (1804), and 19th-century national codifications across Germany, Italy, Belgium (1831), and the Netherlands (1848) created clear legal certainty within fixed national borders: an invisible foundation that modern software still enforces line by line.",
             "local_pattern_idx": 1,
             "read_more_id": "invisible_law_roots"
           },
@@ -2264,17 +2264,17 @@ window.BABEL_DATA = {
         },
         "simple_conclusion": {
           "eyebrow": "The Human Conclusion · Plain & Simple",
-          "headline": "Two Natural Ways to Live — Neither One Is Wrong",
+          "headline": "Two Natural Ways to Live: Neither One Is Wrong",
           "plain_paragraphs": [
             "Human beings are naturally built to make a nest. Most people build that nest in one familiar place, cherishing the same local roots, neighbours, languages and traditions across generations. Others are naturally built to move regularly across borders for work, study, love, or craft, choosing for themselves where and how they live.",
-            "Neither way of living is wrong: every village and nation needs rooted builders who care for home, and every community needs mobile bridge-builders who connect across frontiers. Friction only begins when a serial EITHER/OR system forces one way of life to erase the other — whereas a narrow, voluntary parallel track lets both live side by side in peace."
+            "Neither way of living is wrong: every village and nation needs rooted builders who care for home, and every community needs mobile bridge-builders who connect across frontiers. Friction only begins when a serial EITHER/OR system forces one way of life to erase the other: whereas a narrow, voluntary parallel track lets both live side by side in peace."
           ],
           "detail_toggle_label": "+ Read the architectural & legal detail (Parallel EU-Nomad Track)"
         },
         "global_stage": {
           "eyebrow": "Step A · 10,000 km Planetary View",
           "title": "193 United Nations Countries, Global Groups & The Same Four Pillars",
-          "intro": "From ten thousand kilometres above Earth, a connected world of 193 United Nations Member States looks like one shared human home. Yet even at planetary distance, nested institutional walls repeat themselves — shaped by the five permanent Security Council veto states [1], major global economic forums [1], and competing regional trade blocs across Europe, the Americas, Africa, and Asia.",
+          "intro": "From ten thousand kilometres above Earth, a connected world of 193 United Nations Member States looks like one shared human home. Yet even at planetary distance, nested institutional walls repeat themselves: shaped by the five permanent Security Council veto states [1], major global economic forums [1], and competing regional trade blocs across Europe, the Americas, Africa, and Asia.",
           "blocs": [
             "193 United Nations Member States",
             "Five Permanent Security Council Members [1]",
@@ -2288,7 +2288,7 @@ window.BABEL_DATA = {
             },
             {
               "title": "Work & Pensions",
-              "body": "Global labour treaties drafted decades ago to preserve social security rights across borders were ratified by almost no countries — bilateral agreements still cover only a small fraction of the world's workers [3]."
+              "body": "Global labour treaties drafted decades ago to preserve social security rights across borders were ratified by almost no countries: bilateral agreements still cover only a small fraction of the world's workers [3]."
             },
             {
               "title": "Health & Care",
@@ -2296,15 +2296,15 @@ window.BABEL_DATA = {
             },
             {
               "title": "Money & Tax",
-              "body": "Automatic tax-data exchange across more than 120 jurisdictions and international bank settlements travel around the world in milliseconds — the exact inverse of human social protection [5]."
+              "body": "Automatic tax-data exchange across more than 120 jurisdictions and international bank settlements travel around the world in milliseconds: the exact inverse of human social protection [5]."
             }
           ]
         },
         "grand_synthesis": {
           "eyebrow": "Eight-Scale Synthesis",
           "title": "From Zero Metres to Ten Thousand Kilometres: The Exact Same Mechanism",
-          "body": "Whether standing at 0 metres in front of one local desk, 50 metres at a village border, 5 kilometres between provinces, 100 kilometres across overlapping EU zones, 1,000 kilometres between the EU and the United States, or 10,000 kilometres across all 193 UN Member States — capital, supervision, and tax data move freely and automatically, while everyday human life stalls at invisible institutional borders.",
-          "action_note": "No single global parliament can rebuild 193 national systems overnight — which is precisely why Europe is the one continent where a voluntary parallel track (EU-Nomad) can already be built concretely alongside 27 intact national homes."
+          "body": "Whether standing at 0 metres in front of one local desk, 50 metres at a village border, 5 kilometres between provinces, 100 kilometres across overlapping EU zones, 1,000 kilometres between the EU and the United States, or 10,000 kilometres across all 193 UN Member States: capital, supervision, and tax data move freely and automatically, while everyday human life stalls at invisible institutional borders.",
+          "action_note": "No single global parliament can rebuild 193 national systems overnight: which is precisely why Europe is the one continent where a voluntary parallel track (EU-Nomad) can already be built concretely alongside 27 intact national homes."
         },
         "footnotes": [
           {
@@ -2340,7 +2340,7 @@ window.BABEL_DATA = {
           {
             "ref": "7",
             "code": "European Cross-Border Information Points (e.g. GIP, INFOBEST, Eurodistricts)",
-            "text": "Regional cross-border advisory networks — such as GrensInfoPunten (NL–BE–DE), INFOBEST (Upper Rhine), and Eurodistricts — plus bilateral inter-regional cooperation accords."
+            "text": "Regional cross-border advisory networks: such as GrensInfoPunten (NL–BE–DE), INFOBEST (Upper Rhine), and Eurodistricts: plus bilateral inter-regional cooperation accords."
           },
           {
             "ref": "8",
@@ -2369,7 +2369,7 @@ window.BABEL_DATA = {
           "already_works": {
             "badge": "What Already Works Across Every Scale",
             "title": "Strong Homes, Living Languages & Reliable Solidarity",
-            "body": "Across every scale — from village neighbourhoods and regional languages to dependable national welfare states — deep solidarity already works well for everyone who remains inside one settled circle."
+            "body": "Across every scale: from village neighbourhoods and regional languages to dependable national welfare states: deep solidarity already works well for everyone who remains inside one settled circle."
           },
           "missing_hinge": {
             "badge": "The Single Missing Hinge",
@@ -2409,19 +2409,19 @@ window.BABEL_DATA = {
             {
               "scale": "Level 5 · 100 km · National Silos",
               "title": "Citizen-Controlled Cross-Border Data at Fiscal Speed",
-              "body": "Build automatic, citizen-controlled sharing of medical recognitions, insured work history, and disability status with binding legal deadlines — running at the exact same speed tax data already travels automatically today [8].",
+              "body": "Build automatic, citizen-controlled sharing of medical recognitions, insured work history, and disability status with binding legal deadlines: running at the exact same speed tax data already travels automatically today [8].",
               "short_action": "Share citizen-approved health and work records at the same speed as tax data."
             },
             {
               "scale": "Level 6 · 1,000 km · EU & Federal Level",
               "title": "Voluntary Parallel EU-Nomad Track & Reasoned-Reply Escalation",
-              "body": "Create an optional twenty-eighth European coordination status (EU-Nomad) for mobile citizens alongside existing national systems, paired with a statutory duty to issue a reasoned reply within fixed deadlines and automatic administrative escalation alongside the European mediation network — preserving full national administrative law and judicial review [9].",
+              "body": "Create an optional twenty-eighth European coordination status (EU-Nomad) for mobile citizens alongside existing national systems, paired with a statutory duty to issue a reasoned reply within fixed deadlines and automatic administrative escalation alongside the European mediation network: preserving full national administrative law and judicial review [9].",
               "short_action": "Launch a voluntary EU-Nomad track backed by statutory reasoned-reply escalation."
             },
             {
               "scale": "Level 7 · 2,500 km · Outer Ring",
               "title": "Standing Bilateral Social & Care Corridors",
-              "body": "Anchor permanent bilateral social-security and healthcare corridors with European neighbours — including Switzerland, European Economic Area partners, the United Kingdom, and microstates — that keep running administratively even during broader political treaty pauses [10].",
+              "body": "Anchor permanent bilateral social-security and healthcare corridors with European neighbours: including Switzerland, European Economic Area partners, the United Kingdom, and microstates: that keep running administratively even during broader political treaty pauses [10].",
               "short_action": "Anchor permanent social and care corridors with European neighbours beyond treaty pauses."
             }
           ]
@@ -2450,23 +2450,23 @@ window.BABEL_DATA = {
         "milestones": [
           {
             "year": "1579",
-            "label": "Union of Utrecht — distinct provinces unite under one common defence and cooperation pact while retaining regional privileges."
+            "label": "Union of Utrecht: distinct provinces unite under one common defence and cooperation pact while retaining regional privileges."
           },
           {
             "year": "26 July 1581",
-            "label": "Act of Abjuration (Plakkaat van Verlatinghe) — formal declaration of self-rule by the united provinces."
+            "label": "Act of Abjuration (Plakkaat van Verlatinghe): formal declaration of self-rule by the united provinces."
           },
           {
             "year": "1648",
-            "label": "Peace of Münster — international recognition of the Republic of the Seven United Netherlands."
+            "label": "Peace of Münster: international recognition of the Republic of the Seven United Netherlands."
           },
           {
             "year": "1848",
-            "label": "Constitutional reform under Thorbecke — parliamentary rule of law and ministerial responsibility."
+            "label": "Constitutional reform under Thorbecke: parliamentary rule of law and ministerial responsibility."
           }
         ],
-        "summary": "The Netherlands did not begin as a uniform state, but as an alliance of distinct provinces and cities (Union of Utrecht, 1579; Act of Abjuration, 26 July 1581; Peace of Münster, 1648) — an early miniature model of how different regions can cooperate under one shared flag before receiving their modern parliamentary constitution in 1848.",
-        "detail": "That dual heritage — strong provincial distinctiveness beneath one national roof — explains both why regional identities remain vivid today and why domestic registries strictly guard their statutory borders."
+        "summary": "The Netherlands did not begin as a uniform state, but as an alliance of distinct provinces and cities (Union of Utrecht, 1579; Act of Abjuration, 26 July 1581; Peace of Münster, 1648): an early miniature model of how different regions can cooperate under one shared flag before receiving their modern parliamentary constitution in 1848.",
+        "detail": "That dual heritage: strong provincial distinctiveness beneath one national roof: explains both why regional identities remain vivid today and why domestic registries strictly guard their statutory borders."
       },
       {
         "id": "be_origin",
@@ -2481,7 +2481,7 @@ window.BABEL_DATA = {
         "milestones": [
           {
             "year": "1815",
-            "label": "Congress of Vienna — temporary union of the Northern and Southern Netherlands."
+            "label": "Congress of Vienna: temporary union of the Northern and Southern Netherlands."
           },
           {
             "year": "4 October 1830",
@@ -2489,11 +2489,11 @@ window.BABEL_DATA = {
           },
           {
             "year": "7 February 1831",
-            "label": "Adoption of the Belgian Constitution — a landmark liberal parliamentary constitution."
+            "label": "Adoption of the Belgian Constitution: a landmark liberal parliamentary constitution."
           },
           {
             "year": "1839",
-            "label": "Treaty of London — international recognition of Belgium's borders and independence."
+            "label": "Treaty of London: international recognition of Belgium's borders and independence."
           }
         ],
         "summary": "Following the Congress of Vienna (1815), Belgium proclaimed independence on 4 October 1830, enacted its Constitution on 7 February 1831, and secured international recognition in the 1839 Treaty of London.",
@@ -2550,7 +2550,7 @@ window.BABEL_DATA = {
           },
           {
             "year": "21 March 1804",
-            "label": "Enactment of the Code Civil — unifying local customs into one territorial statute book."
+            "label": "Enactment of the Code Civil: unifying local customs into one territorial statute book."
           },
           {
             "year": "1831 & 1848",

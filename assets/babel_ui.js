@@ -1,5 +1,5 @@
 /*
- * babel_ui.js — V13 Visual 8-Scale Explorer ('Eight Levels, One Mechanism')
+ * babel_ui.js: V13 Visual 8-Scale Explorer ('Eight Levels, One Mechanism')
  * 100% EN single-source architecture, tiers.length === 8 (#scale-1..#scale-8),
  * centred Flag & SVG Zoom Lightbox (#babelPopupModal) on EVERY image & diagram,
  * Level 4 split titles, Level 5 Schengen+DAC, Level 6 Microstates, Level 7 Outer Ring,
@@ -121,8 +121,8 @@
     t2DeskBLines: ["Service Desk B", "Delivery & Billing"],
     t2Center: "One Household",
     t2CenterStatus: "Service offline between two closed partial tickets",
-    t2MsgA: "Ticket #A closed: 'Our infrastructure segment passes tests — contact Service Desk B.'",
-    t2MsgB: "Ticket #B closed: 'Our records show active contract — fault lies with Service Desk A.'",
+    t2MsgA: "Ticket #A closed: 'Our infrastructure segment passes tests: contact Service Desk B.'",
+    t2MsgB: "Ticket #B closed: 'Our records show active contract: fault lies with Service Desk A.'",
     t3ViewVillage: "Shared local middle",
     t3ViewDesk: "Municipal desk & template",
     t3FamA: "Group A",
@@ -150,16 +150,16 @@
     t5ColClosedHead: "Closed social protection rooms",
     t5ClosedBody: "While Schengen (29 countries) opens physical roads and DAC1–DAC9 exchange foreign pay and bank balances automatically, healthcare, sickness, disability, and social protection counters remain locked inside separate domestic rooms.",
     t6ClickHint: "Tap any US, EU-27 or microstate flag to read its scale, traditions & agreements",
-    t6UsTopTitle: "United States — Vertically UNDER 1 federal flag",
+    t6UsTopTitle: "United States: Vertically UNDER 1 federal flag",
     t6UsTopMeta: "50 States · 1 Passport (14th Amendment, 1868) · 1 Portable SSN",
-    t6UsAnalogy: "States larger than France, Germany & Italy under 1 flag — just like regions under 1 national flag",
+    t6UsAnalogy: "States larger than France, Germany & Italy under 1 flag: just like regions under 1 national flag",
     t6UsGridLabel: "US Federal Union & 20 States (tap any flag)",
-    t6EuTopTitle: "European Union — Horizontally: 27 homes BESIDE 1 EU flag",
+    t6EuTopTitle: "European Union: Horizontally: 27 homes BESIDE 1 EU flag",
     t6EuTopMeta: "27 Member States · Art. 4(2) TEU · Art. 20 TFEU · 14M+ mobile EU citizens · 7M+ workers",
     t6EuGridLabel: "All 27 EU Member States (tap any flag)",
     t6MicroHeading: "The 5 European Microstates",
     t6MicroGridLabel: "Andorra, Monaco, San Marino, Liechtenstein & Vatican City (tap any flag)",
-    t6LensesTitle: "Deep comparison US vs. EU — click + for 4 angles",
+    t6LensesTitle: "Deep comparison US vs. EU: click + for 4 angles",
     t6LensUs: "United States",
     t6LensEu: "European Union",
     t6LensContrast: "Core contrast",
@@ -172,7 +172,7 @@
     t6MapBtn: "Open EU-27 & Regions Map →",
     t6AuditBtn: "Open NL–BE Field Audit (NL) →",
     t7ClickHint: "Tap any outer-ring or EU partner flag to inspect its treaties, currency & role",
-    t7OuterTitle: "Europe's Outer Ring — One Foot Inside, One Foot Outside",
+    t7OuterTitle: "Europe's Outer Ring: One Foot Inside, One Foot Outside",
     t7InLabel: "One foot in",
     t7OutLabel: "One foot out",
     t8DiptychEyebrow: "Architectural & Legal Detail · Serial vs. Parallel",
@@ -384,7 +384,7 @@
   }
 
   /* ========================================================================
-   * CENTERED POPUP MODAL (#babelPopupModal) — ALL FLAGS & ALL SVG DIAGRAMS
+   * CENTERED POPUP MODAL (#babelPopupModal): ALL FLAGS & ALL SVG DIAGRAMS
    * ======================================================================== */
   function ensurePopupModal() {
     var modal = document.getElementById("babelPopupModal");
@@ -684,7 +684,7 @@
     var nm = flagName(item);
     return (
       '<button type="button" class="babel-flag-tile' + (extraCls ? " " + extraCls : "") + '" ' +
-        'data-flag-popup="' + esc(item.code) + '" data-flag-badge="' + esc(badgeText || "") + '" aria-label="' + esc(nm) + ' — open story popup">' +
+        'data-flag-popup="' + esc(item.code) + '" data-flag-badge="' + esc(badgeText || "") + '" aria-label="' + esc(nm) + ': open story popup">' +
         '<span class="babel-flag-frame">' +
           '<img class="babel-flag-img" src="' + esc(item.file) + '" alt="' + esc(nm) + '" loading="lazy" width="60" height="40"/>' +
         '</span>' +
@@ -956,7 +956,7 @@
   function renderDoubleParadoxSection(dp) {
     var cards = (dp.cards || []).map(function (c, idx) {
       return (
-        '<button type="button" class="babel-paradox-region-card" data-open-paradox-card="' + idx + '" aria-label="' + esc(c.title) + ' — open border story">' +
+        '<button type="button" class="babel-paradox-region-card" data-open-paradox-card="' + idx + '" aria-label="' + esc(c.title) + ': open border story">' +
           '<span class="babel-paradox-region-flags">' + esc(c.flags_label || "") + '</span>' +
           '<strong class="babel-paradox-region-title">' + esc(c.title) + '</strong>' +
           '<span class="babel-paradox-region-short">' + esc(c.short) + '</span>' +
@@ -1753,7 +1753,7 @@ function renderTier6Stage(tier) {
     if (state.revealOpen && activeP) {
       var rows = DATA.tiers.map(function (t, tIdx) {
         var match = (t.local_patterns || []).filter(function (lp) { return lp.pattern_id === activeP.id; })[0];
-        var shortTier = (t.scale_label.split("—")[1] || t.title).trim();
+        var shortTier = (t.scale_label.split(": ")[1] || t.title).trim();
         var isCurrent = tIdx === state.tierIdx;
         return '<div class="babel-reveal-row' + (isCurrent ? " is-current" : "") + '">' +
           '<div class="babel-reveal-scale">' +
@@ -1790,7 +1790,7 @@ function renderTier6Stage(tier) {
             '<dt>' + esc(UI.patternAudit) + '</dt><dd>' + esc(activeP.audit_trace) + '</dd>' +
           '</dl>' +
         '</div>' +
-        '<h4 class="babel-reveal-subhead">' + esc(UI.revealCascadeTitle + ": " + activeP.number + " — " + activeP.title) + '</h4>' +
+        '<h4 class="babel-reveal-subhead">' + esc(UI.revealCascadeTitle + ": " + activeP.number + ": " + activeP.title) + '</h4>' +
         '<div class="babel-reveal-cascade">' + rows + '</div>';
     }
 
@@ -1914,7 +1914,7 @@ function renderTier6Stage(tier) {
       if (deep.historical_bridge || asymHtml) {
         parts.push(renderCollapsible(
           "Old Continent vs. New World & Mutual Blind Spot",
-          "Why two opposite templates emerged — and why neither model is ideal on its own.",
+          "Why two opposite templates emerged: and why neither model is ideal on its own.",
           renderTier6HistoricalBridge(deep.historical_bridge) + asymHtml + clashHtml
         ));
       }
@@ -1972,7 +1972,7 @@ function renderTier6Stage(tier) {
         '</section>';
       parts.push(renderCollapsible(
         "Switzerland as a Mini-EU Laboratory (26 Cantons, 4 Languages, 400,000+ Frontier Workers)",
-        "How 26 Swiss cantons reflect the EU-27 across all 4 pillars — plus the Swiss–EU commuter seam.",
+        "How 26 Swiss cantons reflect the EU-27 across all 4 pillars: plus the Swiss–EU commuter seam.",
         slHtml
       ));
     }
@@ -2005,7 +2005,7 @@ function renderTier6Stage(tier) {
             DATA.tiers.map(function (t, idx) {
               var shortLbl = (t.escalation_step && t.escalation_step.conflict_label)
                 ? t.escalation_step.conflict_label
-                : (t.scale_label.split("—")[1] || t.title).trim();
+                : (t.scale_label.split(": ")[1] || t.title).trim();
               return '<button type="button" id="babel-tab-' + idx + '" role="tab" aria-controls="babel-tabpanel" aria-selected="' + (idx === state.tierIdx ? "true" : "false") + '" class="babel-step-btn' + (idx === state.tierIdx ? " is-active" : "") + '" data-set-tier="' + idx + '">' +
                 '<span class="babel-step-num">' + (idx + 1) + '</span>' +
                 '<span class="babel-step-name">' + esc(shortLbl) + '</span>' +
