@@ -1593,7 +1593,7 @@ window.BABEL_DATA = {
               {
                 "badge": "European Union · Union of Sovereign Peoples",
                 "title": "24 Official Languages, Protected Homes, Administrative Walls",
-                "body": "The EU protects 24 official languages and deeply rooted national and regional identities under European treaty protections for national identity [1]. Every people keeps its own flag, language, and welfare home intact, yet the direct side effect is that each protected national welfare state raises administrative walls against neighbouring peoples."
+                "body": "The EU protects 24 official languages and deeply rooted national and regional identities under European treaty protections for national identity [1]. Every people keeps its own flag, language, and social safety net intact, yet the direct side effect is that each protected national welfare state raises administrative walls against neighbouring peoples."
               }
             ],
             "closing": "Neither model is ideal on its own: the EU protects rooted Settlers strongly while blocking mobile Movers, whereas the US gives Movers full continental freedom while letting Settlers fall far harder during illness, disability, or job loss."
@@ -1603,7 +1603,7 @@ window.BABEL_DATA = {
           "title": "Reciprocal Loss of Identity: Mover in a Settler System & Settler in a Mover System",
           "hunter_in_picker_nest": "When a mobile citizen ('Mover') moving across borders gets trapped inside a closed national box ('Settler nest'), livelihood and identity are crushed by the pressure to fold back into a single domestic template.",
           "picker_in_hunter_system": "The exact same loss occurs in reverse: forcing a rooted citizen ('Settler') who cherishes the national flag, social home, languages and traditions into a borderless uniform super-state strips away home and democratic trust.",
-          "mechanism": "Both profiles thrive when national welfare homes remain intact for settled citizens while a voluntary parallel track runs alongside for citizens moving across borders."
+          "mechanism": "Both profiles thrive when national social protection systems remain intact for settled citizens while a voluntary parallel track runs alongside for citizens moving across borders."
         },
         "escalation_step": {
           "conflict_label": "National Border Clash & The Flag Divide",
@@ -2198,14 +2198,6 @@ window.BABEL_DATA = {
             "short": "Closed national databases rebuild old city walls in twenty-first-century software.",
             "detail": "Where a stone gate once stood, an automated eligibility script or domestic registry key now decides in milliseconds whether a citizen fits the single national template.",
             "local_pattern_idx": 3
-          },
-          {
-            "tag": "The Parallel Track",
-            "title": "EU-Nomad alongside 27 intact national welfare homes",
-            "short": "Zero flags surrendered; one voluntary 5-field bridge prevents cross-border deadlock.",
-            "detail": "By placing a narrow, voluntary parallel track alongside the 27 national systems, the 95% of citizens living inside one national home experience zero change while cross-border workers gain continuous protection.",
-            "local_pattern_idx": 4,
-            "read_more_id": "benelux_origin"
           }
         ],
         "en_en_paradox": {

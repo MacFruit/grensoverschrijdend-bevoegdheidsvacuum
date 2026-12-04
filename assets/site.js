@@ -1309,18 +1309,119 @@ if (resetBtn) {
       return (bestLang && bestScore >= 3 && bestScore > secondScore) ? bestLang : "";
     }
 
+    function isPageTranslated(lockedLang) {
+      var htmlEl = document.documentElement;
+      if (htmlEl.classList.contains("translated-ltr") || htmlEl.classList.contains("translated-rtl")) {
+        return true;
+      }
+      var m = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
+      if (m) {
+        var parts = decodeURIComponent(m[1] || "").split("/");
+        if (parts.length >= 3 && parts[2] && parts[2] !== parts[1]) {
+          return true;
+        }
+      }
+      var srcLang = (htmlEl.getAttribute("lang") || "en").toLowerCase().split("-")[0] || "en";
+      if (lockedLang && lockedLang.base && lockedLang.base !== srcLang) {
+        return true;
+      }
+      return false;
+    }
+
     function detectPageSpokenLang(forceRefresh) {
       var sig = getLangSignal();
       if (!forceRefresh && lockedPageLang && sig === lockedLangSig) {
         return lockedPageLang;
       }
+      var prevLocked = lockedPageLang;
       var mainEl = document.querySelector("main") || document.body;
       var sample = (mainEl.innerText || mainEl.textContent || "").replace(/\s+/g, " ").trim().slice(0, 1800);
       var fallback = detectSpeechLang();
-      var byText = sample.length >= 400 ? scoreLangFromText(sample) : scoreLangFromText(sample);
-      lockedPageLang = byText ? makeLangInfo(byText, "") : fallback;
+      var byText = scoreLangFromText(sample);
+      var candidate = byText ? makeLangInfo(byText, "") : fallback;
+      // Val nooit terug op Engels zolang een niet-Engelse taal via vertaling vaststaat
+      if (prevLocked && prevLocked.base && prevLocked.base !== "en" && isPageTranslated(prevLocked) && candidate.base === "en") {
+        lockedPageLang = prevLocked;
+      } else {
+        lockedPageLang = candidate;
+      }
       lockedLangSig = sig;
       return lockedPageLang;
+    }
+
+    var settleTimer = null;
+    var settleMaxTimer = null;
+    var settleObserver = null;
+    var settleToken = 0;
+
+    function cancelTranslationSettle() {
+      settleToken += 1;
+      if (settleTimer !== null) { window.clearTimeout(settleTimer); settleTimer = null; }
+      if (settleMaxTimer !== null) { window.clearTimeout(settleMaxTimer); settleMaxTimer = null; }
+      if (settleObserver) {
+        try { settleObserver.disconnect(); } catch (e) {}
+        settleObserver = null;
+      }
+    }
+
+    function waitForTranslationSettle(containerEl, lockedLang, doneCb) {
+      cancelTranslationSettle();
+      var mySettle = settleToken;
+      if (!isPageTranslated(lockedLang)) {
+        settleTimer = window.setTimeout(function () {
+          if (mySettle !== settleToken) return;
+          settleTimer = null;
+          if (typeof doneCb === "function") doneCb();
+        }, 150);
+        return;
+      }
+
+      var finished = false;
+      var minDone = false;
+      var debounceTimer = null;
+      var target = containerEl || document.querySelector("main") || document.body;
+
+      function finish() {
+        if (finished || mySettle !== settleToken) return;
+        finished = true;
+        if (debounceTimer !== null) { window.clearTimeout(debounceTimer); debounceTimer = null; }
+        if (settleTimer !== null) { window.clearTimeout(settleTimer); settleTimer = null; }
+        if (settleMaxTimer !== null) { window.clearTimeout(settleMaxTimer); settleMaxTimer = null; }
+        if (settleObserver) {
+          try { settleObserver.disconnect(); } catch (e) {}
+          settleObserver = null;
+        }
+        if (lockedLang && lockedLang.base && lockedLang.base !== "en") {
+          lockedPageLang = lockedLang;
+        }
+        if (typeof doneCb === "function") doneCb();
+      }
+
+      function bumpDebounce() {
+        if (debounceTimer !== null) window.clearTimeout(debounceTimer);
+        debounceTimer = window.setTimeout(function () {
+          debounceTimer = null;
+          if (minDone) finish();
+        }, 450);
+      }
+
+      if (typeof window.MutationObserver === "function" && target) {
+        settleObserver = new window.MutationObserver(function () {
+          bumpDebounce();
+        });
+        try {
+          settleObserver.observe(target, { childList: true, subtree: true, characterData: true });
+        } catch (e) {}
+      }
+
+      settleTimer = window.setTimeout(function () {
+        minDone = true;
+        if (debounceTimer === null) finish();
+      }, 1400);
+
+      settleMaxTimer = window.setTimeout(function () {
+        finish();
+      }, 2800);
     }
 
     function detectSpokenLang() {
@@ -1622,7 +1723,7 @@ if (resetBtn) {
       function isVisited(el) { return visited.indexOf(el) !== -1; }
 
       function handleExampleCard(card) {
-        pushText(extractExampleCardText(card), 220, card, "example-card", card);
+        pushText(extractExampleCardText(card), 360, card, "example-card", card);
         markVisited(card);
       }
 
@@ -1630,7 +1731,7 @@ if (resetBtn) {
         if (card.querySelector("table, form, details, section, article")) return false;
         var combined = extractGenericCardText(card);
         if (!combined) return false;
-        pushText(combined, 220, card, "generic-card", card);
+        pushText(combined, 360, card, "generic-card", card);
         markVisited(card);
         return true;
       }
@@ -1643,13 +1744,19 @@ if (resetBtn) {
         if (isTtsOnly) {
           if (!isNodeVisible(node)) return;
           var ttsText = (node.textContent || "").replace(/\s+/g, " ").trim();
-          var pause = (node.classList.contains("tts-story-summary") || ttsText.length > 70) ? 220 : 120;
+          var pause = (node.classList.contains("tts-story-summary") || ttsText.length > 70) ? 360 : 140;
           pushText(ttsText, pause, null, "tts-only", node);
           markVisited(node);
           return;
         }
 
         if (!isNodeVisible(node)) return;
+
+        if (node.tagName && node.tagName.toLowerCase() === "aside" && node.classList && node.classList.contains("method-note")) {
+          pushText(extractCleanElementText(node), 360, node, "text", node);
+          markVisited(node);
+          return;
+        }
 
         if (node.classList && node.classList.contains("babel-t8-action-item")) {
           var tEl = node.querySelector(".babel-t8-action-title");
@@ -1658,9 +1765,16 @@ if (resetBtn) {
           var tTxt = tEl ? extractCleanElementText(tEl) : "";
           var sTxt = sEl ? extractCleanElementText(sEl) : "";
           var dTxt = dEl ? extractCleanElementText(dEl) : "";
-          var comb = (tTxt && sTxt) ? (tTxt.replace(/[:.\s]+$/, "") + ": " + sTxt) : (tTxt || sTxt);
-          if (dTxt) comb = comb.replace(/[.\s]+$/, "") + ". " + dTxt;
-          pushText(comb, 240, node, "text", node);
+          if (tTxt) {
+            pushText(tTxt, 260, node, "text", tEl || node);
+          }
+          var expTxt = sTxt;
+          if (dTxt) expTxt = expTxt ? (expTxt.replace(/[.\s]+$/, "") + ". " + dTxt) : dTxt;
+          if (expTxt) {
+            pushText(expTxt, 700, node, "text", sEl || dEl || node);
+          } else if (tTxt && segments.length) {
+            segments[segments.length - 1].pauseMs = 700;
+          }
           markVisited(node);
           return;
         }
@@ -1689,26 +1803,20 @@ if (resetBtn) {
         }
 
         if (node.classList && node.classList.contains("babel-paradox-toll")) {
-          pushText(extractCleanElementText(node), 220, node, "text", node);
+          pushText(extractCleanElementText(node), 360, node, "text", node);
           markVisited(node);
           return;
         }
 
         var tag = (node.tagName || "").toLowerCase();
-        if (tag === "h1" || tag === "h2" || tag === "h3") {
-          pushText(extractCleanElementText(node), 420, node, "text", node);
-          markVisited(node);
-          return;
-        }
-        if (tag === "h4" || tag === "h5") {
-          pushText(extractCleanElementText(node), 220, node, "text", node);
+        if (tag === "h1" || tag === "h2" || tag === "h3" || tag === "h4" || tag === "h5") {
+          pushText(extractCleanElementText(node), 520, node, "text", node);
           markVisited(node);
           return;
         }
         if (tag === "p" || tag === "blockquote" || tag === "figcaption") {
           var txt = extractCleanElementText(node);
-          var pPause = txt.length <= 55 ? 120 : 220;
-          pushText(txt, pPause, node, "text", node);
+          pushText(txt, 360, node, "text", node);
           markVisited(node);
           return;
         }
@@ -1718,7 +1826,7 @@ if (resetBtn) {
             for (var k = 0; k < liKids.length; k++) walk(liKids[k]);
           } else {
             var liTxt = extractCleanElementText(node);
-            pushText(liTxt, liTxt.length <= 55 ? 120 : 220, node, "text", node);
+            pushText(liTxt, 360, node, "text", node);
             markVisited(node);
           }
           return;
@@ -2033,59 +2141,143 @@ if (resetBtn) {
       else togglePause();
     });
 
-    // Click-to-Read delegated handler inside <main>
+    var UNIFORM_CTR_SELECTOR = "p, li, h1, h2, h3, h4, h5, blockquote, aside.method-note, .babel-pillar-col, .babel-t5-pillar-card, .babel-ex-card, .babel-t8-action-item, .prop-card, .prop-road-card, .choice-card, .babel-t8-exit-card";
+
+    function buildContainerQueue(containerEl) {
+      var segs = [];
+      if (!containerEl) return segs;
+      var langBase = detectPageSpokenLang(false).base;
+      var blocks = containerEl.querySelectorAll("h1, h2, h3, h4, h5, p, li, blockquote, aside.method-note");
+      for (var i = 0; i < blocks.length; i++) {
+        var b = blocks[i];
+        if (!isNodeVisible(b)) continue;
+        if (b.closest("summary, .details-close-wrap, .babel-modal-head, .site-fn-pop-head, button, [data-tts-skip='true']")) continue;
+        var bTag = (b.tagName || "").toLowerCase();
+        if (bTag === "li" && b.querySelector("p, h3, h4, h5")) continue;
+        var raw = extractCleanElementText(b);
+        var norm = normalizeForSpeech(raw, langBase);
+        if (!norm) continue;
+        var pMs = (bTag === "h1" || bTag === "h2" || bTag === "h3" || bTag === "h4" || bTag === "h5") ? 520 : 360;
+        var chunks = splitIntoChunks(norm, pMs, b, "text");
+        for (var c = 0; c < chunks.length; c++) {
+          chunks[c].sourceEl = b;
+          segs.push(chunks[c]);
+        }
+      }
+      return segs;
+    }
+
+    function playContainerFromElement(containerEl, clickedEl) {
+      var cQueue = buildContainerQueue(containerEl);
+      if (!cQueue.length) return false;
+      var startPos = 0;
+      for (var i = 0; i < cQueue.length; i++) {
+        var segEl = cQueue[i].el;
+        if (segEl === clickedEl || (clickedEl && clickedEl.contains && clickedEl.contains(segEl)) || (segEl && segEl.contains && segEl.contains(clickedEl))) {
+          startPos = i;
+          break;
+        }
+      }
+      cancelTranslationSettle();
+      window.siteStopPopupAudio();
+      speakToken += 1;
+      clearPauseTimer();
+      synth.cancel();
+      queue = cQueue;
+      idx = startPos;
+      isActive = true;
+      isPaused = false;
+      applyClickableMarkers();
+      ensureBar();
+      updateUi();
+      speakCurrent();
+      return true;
+    }
+
+    // Centrale uniforme Click-to-Read handler (main, kolommen, kaarten, open <details> & popups)
     document.addEventListener("click", function (ev) {
       if (!isActive || !clickToRead) return;
       var t = ev.target;
       if (!t || !t.closest) return;
-      if (t.closest("#siteAudioBar, header.site-topbar")) return;
-      var mainEl = document.querySelector("main") || document.body;
-      if (!mainEl.contains(t)) return;
-      if (t.closest(INTERACTIVE_IGNORE_SELECTOR)) return;
+      if (t.closest("#siteAudioBar, header.site-topbar, .details-close-wrap, .babel-modal-head, .site-fn-pop-head")) return;
+      if (t.closest("button, summary, input, select, textarea")) return;
+      // Negeer echte hyperlinks tenzij een niet-link leesblok wordt gekozen
+      var linkAncestor = t.closest("a[href]");
+      if (linkAncestor) return;
 
-      var openRefItem = t.closest("details.tech-refs-accordion[open] li, details.tech-refs-accordion[open] p");
-      if (openRefItem) {
-        ev.preventDefault();
-        var refTxt = extractCleanElementText(openRefItem);
-        if (refTxt) {
-          speakToken += 1;
-          clearPauseTimer();
-          synth.cancel();
-          applyHighlight(openRefItem);
-          var rLang = detectPageSpokenLang(false);
-          var rNorm = normalizeForSpeech(refTxt, rLang.base);
-          if (rNorm) {
-            var rUtt = new window.SpeechSynthesisUtterance(rNorm);
-            rUtt.lang = rLang.bcp47;
-            rUtt.rate = currentRate;
-            var rv = pickVoice(rLang);
-            if (rv) rUtt.voice = rv;
-            synth.speak(rUtt);
-          }
+      var openPopup = t.closest("#babelPopupModal:not([hidden]), #siteFootnotePopover:not([hidden]), #siteMediaModal:not([hidden])");
+      if (openPopup) {
+        var popBlock = t.closest("p, li, h1, h2, h3, h4, h5, blockquote");
+        if (popBlock && playContainerFromElement(openPopup, popBlock)) {
+          ev.preventDefault();
+          ev.stopPropagation();
         }
         return;
       }
+
+      var mainEl = document.querySelector("main") || document.body;
+      if (!mainEl.contains(t)) return;
+
+      var openDetails = t.closest("details[open]");
+      if (openDetails) {
+        var detBlock = t.closest(UNIFORM_CTR_SELECTOR);
+        if (detBlock && !detBlock.closest("summary") && playContainerFromElement(openDetails, detBlock)) {
+          ev.preventDefault();
+          ev.stopPropagation();
+        }
+        return;
+      }
+
       var clickable = t.closest(".tts-clickable[data-tts-idx]");
-      if (!clickable) return;
-      var targetIdx = parseInt(clickable.getAttribute("data-tts-idx"), 10);
-      if (isNaN(targetIdx)) return;
-      ev.preventDefault();
-      jumpToSegment(targetIdx);
+      if (clickable) {
+        var targetIdx = parseInt(clickable.getAttribute("data-tts-idx"), 10);
+        if (!isNaN(targetIdx)) {
+          ev.preventDefault();
+          jumpToSegment(targetIdx);
+          return;
+        }
+      }
+
+      var anyBlock = t.closest(UNIFORM_CTR_SELECTOR);
+      if (anyBlock && mainEl.contains(anyBlock)) {
+        queue = buildStoryQueue();
+        applyClickableMarkers();
+        for (var q = 0; q < queue.length; q++) {
+          var qEl = queue[q].el;
+          if (qEl === anyBlock || (qEl && anyBlock.contains(qEl)) || (qEl && qEl.contains(anyBlock))) {
+            ev.preventDefault();
+            jumpToSegment(q);
+            return;
+          }
+        }
+      }
     });
 
     window.addEventListener("site:stopGlobalAudio", function () {
+      cancelTranslationSettle();
       if (isActive) stopReading();
     });
 
     window.addEventListener("site:storyChanged", function () {
       if (!isActive) return;
       var wasPlaying = !isPaused;
-      stopReading();
-      if (wasPlaying) {
-        window.setTimeout(function () {
-          startReading(0);
-        }, 90);
+      var prevLocked = lockedPageLang;
+      cancelTranslationSettle();
+      speakToken += 1;
+      clearPauseTimer();
+      clearHighlight();
+      synth.cancel();
+      if (!wasPlaying) {
+        stopReading();
+        return;
       }
+      var container = document.getElementById("babel-tabpanel") || document.querySelector("main") || document.body;
+      waitForTranslationSettle(container, prevLocked, function () {
+        if (prevLocked && prevLocked.base && prevLocked.base !== "en" && isPageTranslated(prevLocked)) {
+          lockedPageLang = prevLocked;
+        }
+        startReading(0);
+      });
     });
 
     window.sitePauseGlobalAudio = function () {
@@ -2338,7 +2530,7 @@ if (resetBtn) {
   }
   /* === END V23 SITEWIDE FOOTNOTE POPOVER ENGINE === */
 
-  /* === V23 ACCORDION AUDIO, CLICK-TO-READ & BOTTOM CLOSE === */
+  /* === V23 ACCORDION BOTTOM CLOSE (UNIFORM CLICK-TO-READ HANDLED CENTRALLY) === */
   function setupDetailsAccordionAudio() {
     function enhanceOpenedDetails(det) {
       if (!det || det.tagName !== "DETAILS" || !det.open) return;
@@ -2347,41 +2539,6 @@ if (resetBtn) {
       var summary = det.querySelector(":scope > summary");
       if (!summary) return;
       var isNl = (document.documentElement.lang || "").toLowerCase().indexOf("nl") === 0;
-
-      if (!det.querySelector(":scope > .details-audio-bar")) {
-        var barWrap = document.createElement("div");
-        barWrap.className = "details-audio-bar";
-        barWrap.setAttribute("data-tts-skip", "true");
-        var lBtn = document.createElement("button");
-        lBtn.type = "button";
-        lBtn.className = "popup-listen-btn details-listen-btn";
-        lBtn.setAttribute("aria-pressed", "false");
-        lBtn.innerHTML = '<span aria-hidden="true">\uD83D\uDD0A</span> <span class="audio-btn-label">' + (isNl ? "Luister" : "Listen") + '</span>';
-        lBtn.addEventListener("click", function (ev) {
-          ev.preventDefault();
-          ev.stopPropagation();
-          var clone = det.cloneNode(true);
-          var rm = clone.querySelectorAll("summary, .details-audio-bar, .details-close-wrap, button, svg, script, style");
-          for (var i = 0; i < rm.length; i++) { if (rm[i].parentNode) rm[i].parentNode.removeChild(rm[i]); }
-          var txt = (clone.textContent || "").replace(/\s+/g, " ").trim();
-          if (txt && typeof window.siteSpeakPopup === "function") {
-            window.siteSpeakPopup(txt, lBtn);
-          }
-        });
-        barWrap.appendChild(lBtn);
-        summary.insertAdjacentElement("afterend", barWrap);
-      }
-
-      // Enable Click-to-Read on paragraphs and list items inside opened <details>
-      var items = det.querySelectorAll("p, li");
-      for (var j = 0; j < items.length; j++) {
-        var it = items[j];
-        if (it.closest("summary, .details-audio-bar, .details-close-wrap")) continue;
-        if (!it.hasAttribute("data-details-ctr")) {
-          it.setAttribute("data-details-ctr", "1");
-          it.classList.add("tts-clickable");
-        }
-      }
 
       // Add calm 'Close section −' button at the bottom of longer opened <details>
       var bodyLen = (det.innerText || "").length;
@@ -2411,38 +2568,10 @@ if (resetBtn) {
       if (!det || det.tagName !== "DETAILS") return;
       if (det.open) {
         enhanceOpenedDetails(det);
-      } else {
-        var playing = det.querySelector(".details-listen-btn.is-playing");
-        if (playing && typeof window.siteStopPopupAudio === "function") {
-          window.siteStopPopupAudio();
-        }
       }
     }, true);
-
-    document.addEventListener("click", function (ev) {
-      var t = ev.target;
-      if (!t || !t.closest) return;
-      if (t.closest("a, button, input, select, textarea, summary")) return;
-      var ctrItem = t.closest("details[open] [data-details-ctr='1']");
-      if (!ctrItem) return;
-      var det = ctrItem.closest("details[open]");
-      if (!det) return;
-      // Speak from clicked item through the remaining items of this opened <details>
-      var allItems = Array.prototype.slice.call(det.querySelectorAll("[data-details-ctr='1']"));
-      var startPos = allItems.indexOf(ctrItem);
-      if (startPos < 0) startPos = 0;
-      var tailText = allItems.slice(startPos).map(function (el) {
-        return (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim();
-      }).filter(Boolean).join(" ");
-      if (tailText && typeof window.siteSpeakPopup === "function") {
-        ev.preventDefault();
-        ev.stopPropagation();
-        var lBtn = det.querySelector(":scope > .details-audio-bar .details-listen-btn");
-        window.siteSpeakPopup(tailText, lBtn);
-      }
-    });
   }
-  /* === END V23 ACCORDION AUDIO === */
+  /* === END V23 ACCORDION BOTTOM CLOSE === */
 
 
 

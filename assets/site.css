@@ -8610,3 +8610,30 @@ html[data-theme="hc"] main details[open] {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
+/* === V23 UNIFORM CLICK-TO-READ HOVER === */
+html.tts-click-mode main p:hover,
+html.tts-click-mode main li:hover,
+html.tts-click-mode main h1:hover,
+html.tts-click-mode main h2:hover,
+html.tts-click-mode main h3:hover,
+html.tts-click-mode main h4:hover,
+html.tts-click-mode main h5:hover,
+html.tts-click-mode main blockquote:hover,
+html.tts-click-mode main aside.method-note:hover,
+html.tts-click-mode main .babel-pillar-col:hover,
+html.tts-click-mode main .babel-ex-card:hover,
+html.tts-click-mode main .babel-t8-action-item:hover,
+html.tts-click-mode main .prop-card:hover,
+html.tts-click-mode main .prop-road-card:hover,
+html.tts-click-mode main .choice-card:hover,
+html.tts-click-mode main details[open] p:hover,
+html.tts-click-mode main details[open] li:hover,
+html.tts-click-mode #babelPopupModal p:hover,
+html.tts-click-mode #babelPopupModal li:hover,
+html.tts-click-mode #siteFootnotePopover p:hover,
+html.tts-click-mode #siteFootnotePopover li:hover {
+  cursor: pointer;
+  outline: 1.5px dashed var(--au-accent, #2563eb);
+  outline-offset: 3px;
+  border-radius: 6px;
+}

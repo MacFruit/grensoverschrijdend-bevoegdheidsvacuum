@@ -1470,7 +1470,7 @@ function renderTier6Stage(tier) {
             '<strong>1 Parallel Bridge</strong>' +
             '<span class="diag-t8-muted">Voluntary hinge</span>' +
             '<div class="diag-t8-pill">No flags erased</div>' +
-            '<div class="diag-t8-pill">No welfare home dismantled</div>' +
+            '<div class="diag-t8-pill">No social safety net dismantled</div>' +
           '</div>' +
           '<div class="diag-t8-col">' +
             '<strong>All 27 Homes Intact</strong>' +
@@ -1480,7 +1480,7 @@ function renderTier6Stage(tier) {
             '<div class="diag-t8-pill">Settlers &amp; Movers both covered</div>' +
           '</div>' +
         '</div>' +
-        '<p class="tts-only tts-story-summary">The hinge diagram shows twenty-seven national welfare homes on the left behind closed one-sided gates, linked in the middle by one voluntary parallel bridge. On the right, all twenty-seven national homes stay completely intact while health, work, pensions, and tax coordination flow across borders for mobile citizens.</p>' +
+        '<p class="tts-only tts-story-summary">The hinge diagram shows twenty-seven national social protection systems on the left behind closed one-sided gates, linked in the middle by one voluntary parallel bridge. On the right, all twenty-seven national homes stay completely intact while health, work, pensions, and tax coordination flow across borders for mobile citizens.</p>' +
       '</div>';
 
     return '<section class="babel-t8-hero-visual">' + flagStrip + hingeSvg + '</section>';
@@ -1555,7 +1555,7 @@ function renderTier6Stage(tier) {
           '<a class="babel-t8-exit-card" href="proposal.html">' +
             '<span class="babel-t8-exit-tag">1. The Solution</span>' +
             '<strong>EU-Nomad 2030 (Proposal) &#8594;</strong>' +
-            '<p>The voluntary parallel track and its three legally feasible 2030 building blocks that protect mobile citizens without dismantling national welfare homes.</p>' +
+            '<p>The voluntary parallel track and its three legally feasible 2030 building blocks that protect mobile citizens without dismantling national social protection systems.</p>' +
           '</a>' +
           '<a class="babel-t8-exit-card" href="countries.html">' +
             '<span class="babel-t8-exit-tag">2. Europe\'s Systems</span>' +
@@ -1564,11 +1564,11 @@ function renderTier6Stage(tier) {
           '</a>' +
           '<div class="babel-t8-exit-card babel-t8-exit-dual">' +
             '<span class="babel-t8-exit-tag">3. Field Audit &amp; Levers</span>' +
-            '<strong>Empirical Dossier &amp; 2-Page Practice Map</strong>' +
-            '<p>Inspect the full 18+ months fieldwork dossier (65+ authorities, 1,000+ records) or download the direct 2-page Practice Map for advisers.</p>' +
+            '<strong>Empirical Dossier &amp; 2-Page Practical Guide</strong>' +
+            '<p>Inspect the full 18+ months fieldwork dossier (65+ authorities, 1,000+ records) or download the direct 2-page Practical Guide for advisers.</p>' +
             '<div class="babel-t8-dual-links">' +
               '<a class="secondary-cta" href="../nl/overzicht.html" hreflang="nl">Open NL Field Audit &#8594;</a>' +
-              '<a class="primary-cta" style="margin-top:0;" href="downloads.html#sec-practice-maps">2-Page Practice Map (NL/EN/DE) &#8594;</a>' +
+              '<a class="primary-cta" style="margin-top:0;" href="downloads.html#sec-practice-maps">2-Page Practical Guide (NL/EN/DE) &#8594;</a>' +
             '</div>' +
           '</div>' +
           '<a class="babel-t8-exit-card" href="method.html">' +
@@ -1714,7 +1714,7 @@ function renderTier6Stage(tier) {
             '</div>' +
             '<div class="babel-paradox-col is-both">' +
               '<h4>Why small steps change the whole chain</h4>' +
-              '<p>Seeing the same seam everywhere gives you leverage rather than a reason to give up. When one caseworker looks across the desk, one municipality eases a local rule, one adviser shares a two-page practice map, or one parliament opens a voluntary bridge, each step reinforces the next.</p>' +
+              '<p>Seeing the same seam everywhere gives you leverage rather than a reason to give up. When one caseworker looks across the desk, one municipality eases a local rule, one adviser shares a two-page practical guide, or one parliament opens a voluntary bridge, each step reinforces the next.</p>' +
             '</div>' +
           '</div>' +
         '</section>'
