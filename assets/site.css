@@ -7865,3 +7865,37 @@ html[data-quiet="true"] .tts-active-segment {
   }
 }
 /* === END V23 TTS STORY MODE === */
+
+/* === V23 P0 AUDIT FIXES (04-12-2026): mobiele filter-overflow & audiobalk vs terugknop === */
+.map-toolbar,
+.map-select-group {
+  max-width: 100%;
+  min-width: 0;
+}
+.map-select-group > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.audit-select,
+.audit-input {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  text-overflow: ellipsis;
+}
+@media (max-width: 640px) {
+  .map-select-group {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .map-select-group .audit-select,
+  .map-select-group .audit-input {
+    width: 100%;
+  }
+}
+html.audio-bar-open .btt-dock,
+html.audio-bar-open .back-to-top-btn {
+  bottom: 5.5rem;
+}
+/* === END V23 P0 AUDIT FIXES === */

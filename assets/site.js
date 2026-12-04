@@ -340,7 +340,7 @@ function syncSettingsButtons() {
         }).join("");
         return (
           '<article class="corr-card" data-noneu-code="' + escapeHtml(reg.code) + '">' +
-          '<h3>' + escapeHtml(title) + ' <span class="muted">(' + escapeHtml(reg.code) + ')</span></h3>' +
+          '<h3>' + escapeHtml(title) + (/^[A-Z]{2}$/.test(String(reg.code || "")) ? ' <span class="muted">(' + escapeHtml(reg.code) + ')</span>' : '') + '</h3>' +
           '<p><strong>' + (isEn ? "Domestic structure:" : "Nationale structuur:") + '</strong> ' + escapeHtml(domStr) + '</p>' +
           '<p><strong>' + (isEn ? "Cross-border bottleneck:" : "Grensoverschrijdend knelpunt:") + '</strong> ' + escapeHtml(painStr) + '</p>' +
           '<p><strong>' + (isEn ? "Open protocol fit:" : "Koppeling:") + '</strong> ' + escapeHtml(fitStr) + '</p>' +
@@ -1706,6 +1706,7 @@ if (resetBtn) {
       if (isActive) btn.classList.add("is-active");
       else btn.classList.remove("is-active");
       if (bar) bar.hidden = !isActive;
+      document.documentElement.classList.toggle("audio-bar-open", !!isActive);
       if (progEl && queue.length) {
         progEl.textContent = Math.min(idx + 1, queue.length) + " / " + queue.length;
       }
