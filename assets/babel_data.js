@@ -1,11 +1,11 @@
 /* ============================================================================
- * babel_data.js — SANDBOX V14 (EN, 8 Zoom Levels, CBS NL, Statbel BE & Double Paradox)
+ * babel_data.js — SANDBOX V14 (EN, 8 Levels, CBS NL, Statbel BE & Double Paradox)
  * ============================================================================ */
 window.BABEL_DATA = {
   "en": {
     "lang": "en",
     "version": "v13",
-    "title": "Eight Zoom Levels, One Mechanism",
+    "title": "Eight Levels, One Mechanism",
     "subtitle": "Zoom out step by step across eight distances to see why the same human pattern keeps returning under different names.",
     "intro": "Standing right up against a wall only shows a single brick. Only as you step back pace by pace — from zero metres on the daily workfloor to above the rooftops, national tax and care silos, Europe's outer ring, and the human conclusion — do you see why the exact same friction keeps returning under different names.",
     "zoom_instruction": "Step back distance by distance (Scale 1 to 8) and uncover on the final scale how all eight collapse into one mechanism.",
@@ -22,7 +22,7 @@ window.BABEL_DATA = {
       {
         "id": 1,
         "zoom_distance": "0 m — Nose against the brick",
-        "scale_label": "Scale 1 of 8 — Workfloor & Role (0 m)",
+        "scale_label": "Level 1 of 8: Workfloor & Role (0 m)",
         "title": "Nose Against the Brick: Why the Wall Disappears at Zero Metres",
         "subtitle": "When you stand too close, daily checklists feel like reality.",
         "visual_type": "workfloor_split",
@@ -87,11 +87,9 @@ window.BABEL_DATA = {
           }
         ],
         "en_en_paradox": {
-          "of_of_rule": "The role system runs smoothly as long as you EITHER execute the fixed task code strictly OR pass the question to another desk.",
-          "en_en_reality": "Real work almost always demands BOTH human presence AND technical discretion at the exact same moment.",
-          "either_or_rule": "The role system runs smoothly as long as you EITHER execute the fixed task code strictly OR pass the question to another desk.",
-          "both_and_reality": "Real work almost always demands BOTH human presence AND technical discretion at the exact same moment.",
-          "body_toll": "Exhaustion, frustration, and staff turnover when professionals are judged daily on checkboxes that contradict their craft."
+          "either_or_rule": "Looking closely at only one task list or screen rule makes every case look simple, because the person on the other side of the desk is reduced to a single code.",
+          "both_and_reality": "Stepping back reveals that real work always combines clear rules with human judgment, because the person across the desk brings a living situation that never fits into one checkbox.",
+          "body_toll": "When professionals are measured solely on rigid screen codes, the collision causes daily exhaustion, quiet frustration, and growing staff turnover on both sides of the counter."
         },
         "local_patterns": [
           {
@@ -144,17 +142,12 @@ window.BABEL_DATA = {
         "nomad_jump": {
           "label": "Read how the parallel track prevents role rigidity",
           "url": "../eu/proposal.html"
-        },
-        "signpost": {
-          "text": "Looking specifically for cross-border social security? Jump straight to Zoom Level 5 or the 2030 Proposal — Zoom Levels 1–4 explain why the exact same mechanism repeats from a single desk up to whole regions.",
-          "scale5_label": "Jump to Zoom Level 5 →",
-          "proposal_label": "Open 2030 Proposal →"
         }
       },
       {
         "id": 2,
         "zoom_distance": "5 m — Cracks around the house",
-        "scale_label": "Scale 2 of 8 — Household & Split Service Desks (5 m)",
+        "scale_label": "Level 2 of 8: Household & Split Service Desks (5 m)",
         "title": "A Few Steps Back: The Seam Between Two Separate Wall Sections",
         "subtitle": "Two tidy desks meet and leave a household stuck between.",
         "visual_type": "pingpong_tickets",
@@ -221,11 +214,9 @@ window.BABEL_DATA = {
           }
         ],
         "en_en_paradox": {
-          "of_of_rule": "Household service chains run smoothly as long as an issue EITHER falls entirely inside one supplier OR fits the standard webform.",
-          "en_en_reality": "In a real household, infrastructure, delivery, and billing run BOTH intertwined AND across multiple separate providers at once.",
-          "either_or_rule": "Household service chains run smoothly as long as an issue EITHER falls entirely inside one supplier OR fits the standard webform.",
-          "both_and_reality": "In a real household, infrastructure, delivery, and billing run BOTH intertwined AND across multiple separate providers at once.",
-          "body_toll": "Hours lost in telephone queues, repeated proof uploads, and growing helplessness at the kitchen table."
+          "either_or_rule": "Looking only inside one office or customer ticket makes it easy to close a file and point to the neighbouring desk, without seeing how the chain breaks for the household waiting outside.",
+          "both_and_reality": "Stepping back shows that daily life depends on delivery, billing, care, and administration moving together, so one closed ticket never solves a shared handoff.",
+          "body_toll": "Households lose hours in telephone queues and repeated proof uploads, watching solvable everyday matters turn into growing stress at the kitchen table."
         },
         "local_patterns": [
           {
@@ -283,11 +274,11 @@ window.BABEL_DATA = {
       {
         "id": 3,
         "zoom_distance": "50 m — Across the village square",
-        "scale_label": "Scale 3 of 8 — Village, Yard & Municipality (50 m)",
+        "scale_label": "Level 3 of 8: Village, Yard & Municipality (50 m)",
         "title": "Across the Village Square: Fences Around Yard and Municipality",
         "subtitle": "Where local belonging turns into a quiet boundary line.",
         "visual_type": "village_fences",
-        "visual_caption": "Hamlet plots vs. municipal standard form.",
+        "visual_caption": "Two overlapping local groups share one daily middle, while a hard boundary line cuts straight through it.",
         "visual_scene": {
           "hamlet_population": "a small European border village",
           "family_a": {
@@ -316,10 +307,10 @@ window.BABEL_DATA = {
         "summary": "You walk further back to fifty metres until you can look across the entire village square. Now you no longer see just the seam around a single house, but how walls enclose whole yards, streets, and municipalities between inside and outside. Whatever fits the local circle receives support; anyone who steps across the municipal line or deviates from the local template finds the gate closed.",
         "everyday_examples": [
           {
-            "tag": "Hamlet & Land (circa 70)",
-            "title": "Two families buying up plots in a hamlet of a small European border village",
+            "tag": "Local Community & Boundaries",
+            "title": "Shared village land split by competing local boundary lines",
             "short": "Buying parcel after parcel to control the yard and immediate street.",
-            "detail": "In a tiny hamlet of a small European border village, influence and security are staked out visibly with cadastral boundary stones, hedges, and family property. Every strip of land that comes up for sale soon carries an invisible family flag.",
+            "detail": "In a small European border community, influence and security are staked out visibly with cadastral boundary stones, hedges, and family property. Every strip of land that comes up for sale soon carries an invisible family flag.",
             "local_pattern_idx": 0
           },
           {
@@ -352,11 +343,9 @@ window.BABEL_DATA = {
           }
         ],
         "en_en_paradox": {
-          "of_of_rule": "Municipal desks work smoothly as long as a resident EITHER fits the local standard mould OR stays inside a single municipal boundary.",
-          "en_en_reality": "Residents are often BOTH rooted in their village AND dependent on work, schooling, or care just outside the municipal border.",
-          "either_or_rule": "Municipal desks work smoothly as long as a resident EITHER fits the local standard mould OR stays inside a single municipal boundary.",
-          "both_and_reality": "Residents are often BOTH rooted in their village AND dependent on work, schooling, or care just outside the municipal border.",
-          "body_toll": "Isolated vulnerable residents, delayed family caregiving, and local volunteers giving up in village and neighbourhood."
+          "either_or_rule": "Looking only at a standard municipal form or one local boundary line cuts straight through the middle of a community, treating neighbours who live across a line as outsiders.",
+          "both_and_reality": "Stepping back makes the shared centre visible, where local residents, families, care networks, and commuters depend on both sides of the boundary every single day.",
+          "body_toll": "Vulnerable residents become isolated, family care is delayed, and local volunteers burn out when rigid boundaries split one living community in two."
         },
         "local_patterns": [
           {
@@ -414,7 +403,7 @@ window.BABEL_DATA = {
       {
         "id": 4,
         "zoom_distance": "5 km — Above the landscape of nests",
-        "scale_label": "Scale 4 of 8 — Provinces, Regions, Languages & Enclaves (5 km)",
+        "scale_label": "Level 4 of 8: Provinces, Regions, Languages & Enclaves (5 km)",
         "title": "Above the Rooftops: Distinct Regional Nests Under One National Flag",
         "subtitle": "Distinct provinces and regions cooperating under one national roof.",
         "visual_type": "language_bridge",
@@ -530,11 +519,10 @@ window.BABEL_DATA = {
               "9 in the German-speaking area (all 9 with French language facilities)"
             ],
             "country_name": "Belgium",
-            "subtitle": "3 Regions · 3 Communities · 10 Provinces",
-            "statbel_contrast": "Statistical contrast with the Netherlands: Statbel is legally barred from measuring home languages. Belgium's 10-yearly language census (1846–1947) was abolished by law on 24 July 1961 because counts shifted municipal borders, after which the Language Border Act of 8 November 1962 fixed the 4 constitutional language areas permanently. Independent research fills the gap: the Dutch Language Union's State of the Dutch Language survey (~32% home dialect in Flanders, led by West Flemish and Limburgish), the BRIO Language Barometer (Brussels and the Flemish Periphery), and the 1990 French Community Decree recognising endogenous regional languages (Walloon, Picard, Gaumais/Lorraine, and Champenois)."
+            "subtitle": "3 Regions · 3 Communities · 10 Provinces"
           },
           "double_paradox": {
-            "eyebrow": "Cross-Border Reality · Scale 4",
+            "eyebrow": "Cross-Border Reality · Level 4",
             "title": "The Double Paradox: United Under One Flag, Divided Across Two or Three",
             "intro": "Zoom in on the actual borders around the Benelux and neighbouring frontier zones: the same map that joins deeply different provinces under one national flag cuts straight through communities that share one language, one dialect, and centuries of common history.",
             "cards": [
@@ -597,7 +585,7 @@ window.BABEL_DATA = {
               "closing": "Schengen promises an open Europe, yet invisible institutional walls slice through everyday life at municipal, provincial, regional, and national levels."
             }
           },
-          "stats_footnote": "Statistical note: Dutch home-language figures (residents aged 15+) are drawn from CBS (Statistics Netherlands, Languages and Dialects survey 2021 and Netherlands in Figures 2025). Belgian figures rely on independent linguistic research because Statbel (Statistics Belgium) has been legally barred from counting home languages since the Act of 24 July 1961."
+          "stats_footnote": "Statistical note: Dutch home-language figures (residents aged 15+) are drawn from CBS, Statistics Netherlands (Languages and Dialects survey 2021 and Netherlands in Figures 2025). In Belgium, Statbel, the Belgian statistical office, has been legally barred from conducting language censuses since the Act of 24 July 1961, after which the Language Border Act of 8 November 1962 fixed the four constitutional language areas. Belgian dialect figures therefore rely on independent research (Dutch Language Union, BRIO Language Barometer, and the 1990 French Community Decree)."
         },
         "escalation_step": {
           "conflict_label": "Regional & Language Clash",
@@ -647,11 +635,9 @@ window.BABEL_DATA = {
           }
         ],
         "en_en_paradox": {
-          "of_of_rule": "Provincial, regional, and language borders run quietly as long as someone EITHER stays inside one recognised nest OR arranges an entire life on one side of the line.",
-          "en_en_reality": "In a border and enclave basin, people live daily BOTH inside one regional nest AND inside the neighbouring region for work, hospital care, or family.",
-          "either_or_rule": "Provincial, regional, and language borders run quietly as long as someone EITHER stays inside one recognised nest OR arranges an entire life on one side of the line.",
-          "both_and_reality": "In a border and enclave basin, people live daily BOTH inside one regional nest AND inside the neighbouring region for work, hospital care, or family.",
-          "body_toll": "Administrative friction, locked digital portals [4], and the constant feeling of standing just on the wrong side of the front door."
+          "either_or_rule": "Looking at only one provincial border or language line turns regional identity into a closed box, leaving anyone who works, studies, or receives care across that line outside the standard procedure.",
+          "both_and_reality": "Stepping back reveals living border basins where people naturally belong to their regional home while crossing provincial and language seams every day for work, hospital care, and family.",
+          "body_toll": "Families face recurring administrative friction, locked digital portals, and the constant burden of proving their existence just a few kilometres from home."
         },
         "local_patterns": [
           {
@@ -716,8 +702,8 @@ window.BABEL_DATA = {
           },
           {
             "ref": "2",
-            "code": "Statbel & Act of 24 July 1961",
-            "text": "Statistics Belgium has been legally barred from conducting language censuses since the Act of 24 July 1961; fixed language borders followed on 8 November 1962."
+            "code": "Statbel, the Belgian statistical office, and Act of 24 July 1961",
+            "text": "Statbel, the Belgian statistical office has been legally barred from conducting language censuses since the Act of 24 July 1961; fixed language borders followed on 8 November 1962."
           },
           {
             "ref": "3",
@@ -734,7 +720,7 @@ window.BABEL_DATA = {
       {
         "id": 5,
         "zoom_distance": "100 km — The national facade & tax pipe",
-        "scale_label": "Zoom Level 5 of 8 — National Silos, Schengen & The Tax Gap (100 km)",
+        "scale_label": "Level 5 of 8: National Silos, Schengen & The Tax Gap (100 km)",
         "title": "The National Facade: Open Borders for the Wallet, Sealed Rooms for Care",
         "subtitle": "Open borders for earnings, sealed rooms for care and protection.",
         "visual_type": "sector_silos",
@@ -798,11 +784,9 @@ window.BABEL_DATA = {
           }
         ],
         "en_en_paradox": {
-          "of_of_rule": "National sectors run smoothly as long as a citizen remains EITHER exclusively a salaried employee OR exclusively self-employed OR inside a single ministry room.",
-          "en_en_reality": "In real life, citizens are BOTH patient AND taxpayer, or BOTH employee AND family caregiver across multiple national rooms at once.",
-          "either_or_rule": "National sectors run smoothly as long as a citizen remains EITHER exclusively a salaried employee OR exclusively self-employed OR inside a single ministry room.",
-          "both_and_reality": "In real life, citizens are BOTH patient AND taxpayer, or BOTH employee AND family caregiver across multiple national rooms at once.",
-          "body_toll": "Prolonged administrative stress, delayed care, and financial exhaustion during months-long appeal procedures."
+          "either_or_rule": "Looking from inside one national ministry lets tax offices share data automatically across borders while social security and health funds seal their screens behind national silos.",
+          "both_and_reality": "Stepping back shows that the same person is simultaneously a taxpayer, a patient, an employee, and a parent, so income collection and social protection must move at the same speed.",
+          "body_toll": "When national silos disconnect during illness or incapacity, families endure prolonged administrative stress, delayed care, and mounting financial pressure during months of silence."
         },
         "local_patterns": [
           {
@@ -998,7 +982,7 @@ window.BABEL_DATA = {
                 },
                 {
                   "cls": "is-context",
-                  "label": "Non-EU European neighbours (covered on Scale 7)"
+                  "label": "Non-EU European neighbours (covered on Level 7)"
                 }
               ],
               "history": "Established by the 1957 Treaty of Rome (Customs Union) and completed by the 1993 Single Market programme to remove tariffs and unify commercial trade across all 27 Member States.",
@@ -1247,122 +1231,122 @@ window.BABEL_DATA = {
           "time_label": "Unequal Processing Time and Broken Reciprocity:",
           "time_body": "In ordinary market services, reciprocity applies: a customer can inspect a product, return it, or exit when the provider fails to deliver. Mandatory social insurance removes that exit while inverting processing time: a citizen who misses a short deadline loses rights immediately, whereas public agencies can take months or years without legal consequence. The entire operational risk is thus shifted unilaterally onto the person who compulsorily funds the system.",
           "deadline_table": {
-                    "title": "Statutory and Standard Deadlines: Paying Citizen vs. Institution",
-                    "col_sector": "Sector",
-                    "col_citizen": "Deadline & Consequence for Citizen",
-                    "col_institution": "Deadline & Consequence for Institution",
-                    "rows": [
-                              {
-                                        "sector": "Healthcare (NL, e.g. neurology)",
-                                        "citizen": "Cancelling an appointment less than 24 to 48 hours in advance triggers a no-show invoice at the patient's own expense.",
-                                        "institution": "The Treeknorm for a first outpatient visit is max 4 weeks (non-binding guideline); actual neurology waiting times average around 60 days per NZa figures and reach up to 380 days without compensation."
-                              },
-                              {
-                                        "sector": "Privacy / GDPR and DPO (EU / NL)",
-                                        "citizen": "After a refusal by a public authority, max 6 weeks to object; the citizen must gather evidence, send reminders, and issue a formal notice of default (2 weeks).",
-                                        "institution": "The organisation or DPO gets 1 month, extendable to 3 months. A complaint to the Dutch DPA (AP) takes an average of 6 months with no individual compensation."
-                              },
-                              {
-                                        "sector": "Social security (NL, UWV / Awb)",
-                                        "citizen": "Strict statutory objection deadline of 6 weeks (only 2 weeks for specific Sickness Benefits Act decisions).",
-                                        "institution": "Awb art. 7:10 grants 6 to 12 weeks plus 6 weeks adjournment; UWV applies 13 to 17 weeks after the objection period expires, plus 6 extra weeks backlog on medical decisions."
-                              },
-                              {
-                                        "sector": "Social security (BE, CM / RIZIV)",
-                                        "citizen": "Late declaration of incapacity for work triggers an immediate 10% benefit reduction per day of delay.",
-                                        "institution": "The Charter of the Socially Insured (art. 10) grants institutions 4 months to decide, extendable to 8 months."
-                              },
-                              {
-                                        "sector": "Tax Authority (NL)",
-                                        "citizen": "Once a short payment deadline expires, automated reminders, a writ of execution, and attachment of income or property follow immediately.",
-                                        "institution": "Additional assessment period of 5 years (12 years for foreign income or assets) and an extendable 5-year attachment period."
-                              },
-                              {
-                                        "sector": "Energy and water (NL)",
-                                        "citizen": "At least 14 days per payment reminder; after 3 reminders, debt collection or threat of disconnection follows.",
-                                        "institution": "In case of wrongful disconnection or dispute, the citizen must independently send a registered formal notice or file with a disputes board."
-                              },
-                              {
-                                        "sector": "Healthcare (BE) and medical aids",
-                                        "citizen": "Cancelling an appointment less than 24 to 48 hours ahead leads to a no-show invoice; when reimbursement is refused, the citizen must pay upfront or appeal to the labour court within 3 months.",
-                                        "institution": "Specialist waiting times and approval of medical aids via health funds take weeks to months with no automatic compensation or sanction."
-                              },
-                              {
-                                        "sector": "Banks and financial sector (NL, BE, EU)",
-                                        "citizen": "One missed instalment or payment arrear triggers immediate default interest, collection fees, account blocking, or BKR/CKP credit registration.",
-                                        "institution": "Internal complaints and PSD2/GDPR requests take 15 working days to 3 months; dispute proceedings at Kifid or Ombudsfin typically take 6 to 12 months with no automatic fine for the bank."
-                              },
-                              {
-                                        "sector": "Municipalities, WMO, special transport and civil registry",
-                                        "citizen": "Short payment deadlines for local levies with immediate reminders and writs of execution; for special transport, immediate fines or sanctions for late cancellation; 6-week objection deadline.",
-                                        "institution": "Under the Wmo 2015, 6 weeks of assessment plus 2 weeks for a decision (8 weeks) and 6 to 18 weeks on objection apply; for cancelled or delayed rides, the passenger receives no automatic compensation."
-                              },
-                              {
-                                        "sector": "Telecom, internet and infrastructure (NL, EU)",
-                                        "citizen": "After a 14-day payment reminder, collection fees, disconnection, or service blocking follow immediately.",
-                                        "institution": "In case of outage, failure, or delayed fibre connection, the customer must complain independently, wait through processing times, and potentially litigate for months before a disputes board."
-                              },
-                              {
-                                        "sector": "Education, labour market and trade union (NL, BE)",
-                                        "citizen": "Strict enrolment, notification, contribution, and compulsory-schooling deadlines with immediate consequences for parent or worker.",
-                                        "institution": "Administrative disputes, file transfers, and mediation carry no binding statutory sanction deadline upon delay."
-                              },
-                              {
-                                        "sector": "Ombudsman offices, courts, EU oversight and politics",
-                                        "citizen": "Strict statutory appeal deadlines for the citizen: 6 weeks at the Dutch administrative court, 3 months at the Belgian labour court, and 4 months at the ECtHR.",
-                                        "institution": "Turnaround times of 10 weeks (SOLVIT), 6 to 18 months (ombudsmen and courts) up to several years (European Commission and ECtHR), often yielding non-binding opinions; parliaments and political bodies have no statutory duty to give a substantive reply."
-                              }
-                    ]
+            "title": "Statutory and Standard Deadlines: Paying Citizen vs. Institution",
+            "col_sector": "Sector",
+            "col_citizen": "Deadline & Consequence for Citizen",
+            "col_institution": "Deadline & Consequence for Institution",
+            "rows": [
+              {
+                "sector": "Healthcare (NL, e.g. neurology)",
+                "citizen": "Cancelling an appointment less than 24 to 48 hours in advance triggers a no-show invoice at the patient's own expense.",
+                "institution": "The Treeknorm for a first outpatient visit is max 4 weeks (non-binding guideline); actual neurology waiting times average around 60 days per NZa figures and reach up to 380 days without compensation."
+              },
+              {
+                "sector": "Privacy / GDPR and DPO (EU / NL)",
+                "citizen": "After a refusal by a public authority, max 6 weeks to object; the citizen must gather evidence, send reminders, and issue a formal notice of default (2 weeks).",
+                "institution": "The organisation or DPO gets 1 month, extendable to 3 months. A complaint to the Dutch DPA (AP) takes an average of 6 months with no individual compensation."
+              },
+              {
+                "sector": "Social security (NL, UWV / Awb)",
+                "citizen": "Strict statutory objection deadline of 6 weeks (only 2 weeks for specific Sickness Benefits Act decisions).",
+                "institution": "Awb art. 7:10 grants 6 to 12 weeks plus 6 weeks adjournment; UWV applies 13 to 17 weeks after the objection period expires, plus 6 extra weeks backlog on medical decisions."
+              },
+              {
+                "sector": "Social security (BE, CM / RIZIV)",
+                "citizen": "Late declaration of incapacity for work triggers an immediate 10% benefit reduction per day of delay.",
+                "institution": "The Charter of the Socially Insured (art. 10) grants institutions 4 months to decide, extendable to 8 months."
+              },
+              {
+                "sector": "Tax Authority (NL)",
+                "citizen": "Once a short payment deadline expires, automated reminders, a writ of execution, and attachment of income or property follow immediately.",
+                "institution": "Additional assessment period of 5 years (12 years for foreign income or assets) and an extendable 5-year attachment period."
+              },
+              {
+                "sector": "Energy and water (NL)",
+                "citizen": "At least 14 days per payment reminder; after 3 reminders, debt collection or threat of disconnection follows.",
+                "institution": "In case of wrongful disconnection or dispute, the citizen must independently send a registered formal notice or file with a disputes board."
+              },
+              {
+                "sector": "Healthcare (BE) and medical aids",
+                "citizen": "Cancelling an appointment less than 24 to 48 hours ahead leads to a no-show invoice; when reimbursement is refused, the citizen must pay upfront or appeal to the labour court within 3 months.",
+                "institution": "Specialist waiting times and approval of medical aids via health funds take weeks to months with no automatic compensation or sanction."
+              },
+              {
+                "sector": "Banks and financial sector (NL, BE, EU)",
+                "citizen": "One missed instalment or payment arrear triggers immediate default interest, collection fees, account blocking, or BKR/CKP credit registration.",
+                "institution": "Internal complaints and PSD2/GDPR requests take 15 working days to 3 months; dispute proceedings at Kifid or Ombudsfin typically take 6 to 12 months with no automatic fine for the bank."
+              },
+              {
+                "sector": "Municipalities, WMO, special transport and civil registry",
+                "citizen": "Short payment deadlines for local levies with immediate reminders and writs of execution; for special transport, immediate fines or sanctions for late cancellation; 6-week objection deadline.",
+                "institution": "Under the Wmo 2015, 6 weeks of assessment plus 2 weeks for a decision (8 weeks) and 6 to 18 weeks on objection apply; for cancelled or delayed rides, the passenger receives no automatic compensation."
+              },
+              {
+                "sector": "Telecom, internet and infrastructure (NL, EU)",
+                "citizen": "After a 14-day payment reminder, collection fees, disconnection, or service blocking follow immediately.",
+                "institution": "In case of outage, failure, or delayed fibre connection, the customer must complain independently, wait through processing times, and potentially litigate for months before a disputes board."
+              },
+              {
+                "sector": "Education, labour market and trade union (NL, BE)",
+                "citizen": "Strict enrolment, notification, contribution, and compulsory-schooling deadlines with immediate consequences for parent or worker.",
+                "institution": "Administrative disputes, file transfers, and mediation carry no binding statutory sanction deadline upon delay."
+              },
+              {
+                "sector": "Ombudsman offices, courts, EU oversight and politics",
+                "citizen": "Strict statutory appeal deadlines for the citizen: 6 weeks at the Dutch administrative court, 3 months at the Belgian labour court, and 4 months at the ECtHR.",
+                "institution": "Turnaround times of 10 weeks (SOLVIT), 6 to 18 months (ombudsmen and courts) up to several years (European Commission and ECtHR), often yielding non-binding opinions; parliaments and political bodies have no statutory duty to give a substantive reply."
+              }
+            ]
           },
           "banking_contradiction": {
-          "title": "Documented 19-Hour Institutional Contradiction in Banking (2-3 December 2026)",
-          "body": "On 2 December 2026 (14:01), following a formal duty-of-care request (art. 4:25 Wft and art. 22 GDPR), the household bank granted a written provisional payment and interest pause until 1 February 2027. Less than 19 hours later (3 December 2026, 08:43), the exact same department issued a formal BKR credit-registry pre-notification with a 2-week deadline alleging an unauthorised payment arrear, even though every originally agreed monthly instalment of € 286.55 has been and continues to be paid punctually under protest. The formal BKR notice of 3 December 2026 (signed by the same management that confirmed the € 286.55 monthly repayment plan on 21 April 2026) inaccurately claims no replenishment took place and no plan exists. Bank statements document that € 2,855.75 has already been repaid (€ 563.35 ahead of schedule; balance reduced from € 6,709.33 to € 3,887.03)."
-},
+            "title": "Documented 19-Hour Institutional Contradiction in Banking (2-3 December 2026)",
+            "body": "On 2 December 2026 (14:01), following a formal duty-of-care request (art. 4:25 Wft and art. 22 GDPR), the household bank granted a written provisional payment and interest pause until 1 February 2027. Less than 19 hours later (3 December 2026, 08:43), the exact same department issued a formal BKR credit-registry pre-notification with a 2-week deadline alleging an unauthorised payment arrear, even though every originally agreed monthly instalment of € 286.55 has been and continues to be paid punctually under protest. The formal BKR notice of 3 December 2026 (signed by the same management that confirmed the € 286.55 monthly repayment plan on 21 April 2026) inaccurately claims no replenishment took place and no plan exists. Bank statements document that € 2,855.75 has already been repaid (€ 563.35 ahead of schedule; balance reduced from € 6,709.33 to € 3,887.03)."
+          },
           "eu_deadline_table": {
-                    "title": "European Cross-Sector Pattern: EU, EEA, EFTA, and UK",
-                    "col_country": "Country or Bloc",
-                    "col_citizen": "Deadline & Consequence for Citizen",
-                    "col_institution": "Deadline & Consequence for Institution",
-                    "rows": [
-                              {
-                                        "country": "Germany",
-                                        "citizen": "Fixed 1-month objection deadline (Widerspruchsfrist); paying 1 day late to the Finanzamt, Krankenkasse, bank, or utility triggers immediate surcharges (Säumniszuschläge), debt collection, or disconnection.",
-                                        "institution": "Public agencies and insurers receive up to 6 months for an application and 3 months for an objection before litigation is possible (Untätigkeitsklage); GDPR complaints take months and the 2013 Genehmigungsfiktion in healthcare was later largely curtailed."
-                              },
-                              {
-                                        "country": "France",
-                                        "citizen": "Late payment to URSSAF, the tax office, a bank, or an energy supplier triggers immediate surcharges (5% plus interest at URSSAF) or contractual penalties; the objection deadline is typically 2 months.",
-                                        "institution": "In administrative law, social security, and taxes, silence vaut rejet applies (2 months of silence automatically counts as refusal); disputes with banks, telecoms, and healthcare take months with no automatic fine for the institution."
-                              },
-                              {
-                                        "country": "Spain and Italy",
-                                        "citizen": "Short, strict payment and appeal deadlines with immediate automated surcharges (recargos), account freezes, or attachment by the tax authority, banks, and utilities.",
-                                        "institution": "Benefit and public-authority decisions are often governed by silencio administrativo negativo after 3 months (Spain); files at INPS, tax offices, healthcare, and regulators in Italy regularly take months or years without automatic compensation."
-                              },
-                              {
-                                        "country": "Switzerland (EFTA)",
-                                        "citizen": "Non-extendable 30-day objection deadline (Einsprachefrist); arrears on health premiums, taxes, or invoices trigger immediate reminders, debt enforcement (Betreibung), or suspension of non-emergency care.",
-                                        "institution": "Medical and administrative decisions at disability insurance (IV), public agencies, and regulators regularly take 6 months to over 1 year with no financial sanction for the institution."
-                              },
-                              {
-                                        "country": "Norway (EEA)",
-                                        "citizen": "3 to 6-week appeal deadline and immediate clawbacks, debt collection, or sanctions for late reporting or payment at NAV, the tax authority, banks, or utilities.",
-                                        "institution": "Actual appeal turnaround times at NAV and public bodies reach 4 to 8 months; during the NAV scandal, citizens were severely sanctioned for years while the authority itself misapplied EEA rules."
-                              },
-                              {
-                                        "country": "United Kingdom",
-                                        "citizen": "With HMRC, DWP, local councils, banks, or energy suppliers, filing 1 day late, missing 1 appointment, or payment arrears triggers automatic penalties, benefit sanctions, or credit reporting.",
-                                        "institution": "Mandatory Reconsiderations, tribunal appeals, ombudsman procedures (FOS and Energy Ombudsman), and NHS waiting times take months to over 1 year without automatic compensation."
-                              }
-                    ],
-                    "closing": "Because the exact same imbalance appears across all 12 sectors and across all European legal systems, this is not a local healthcare or benefit anomaly but a structural scale and power asymmetry between large institutions and individual citizens. Even statutory remedies, such as the German Genehmigungsfiktion and the Dutch Penalty Act (Wet dwangsom), are scaled back or suspended whenever the apparatus cannot keep pace. In cross-border work, this effect multiplies between two national systems."
+            "title": "European Cross-Sector Pattern: EU, EEA, EFTA, and UK",
+            "col_country": "Country or Bloc",
+            "col_citizen": "Deadline & Consequence for Citizen",
+            "col_institution": "Deadline & Consequence for Institution",
+            "rows": [
+              {
+                "country": "Germany",
+                "citizen": "Fixed 1-month objection deadline (Widerspruchsfrist); paying 1 day late to the Finanzamt, Krankenkasse, bank, or utility triggers immediate surcharges (Säumniszuschläge), debt collection, or disconnection.",
+                "institution": "Public agencies and insurers receive up to 6 months for an application and 3 months for an objection before litigation is possible (Untätigkeitsklage); GDPR complaints take months and the 2013 Genehmigungsfiktion in healthcare was later largely curtailed."
+              },
+              {
+                "country": "France",
+                "citizen": "Late payment to URSSAF, the tax office, a bank, or an energy supplier triggers immediate surcharges (5% plus interest at URSSAF) or contractual penalties; the objection deadline is typically 2 months.",
+                "institution": "In administrative law, social security, and taxes, silence vaut rejet applies (2 months of silence automatically counts as refusal); disputes with banks, telecoms, and healthcare take months with no automatic fine for the institution."
+              },
+              {
+                "country": "Spain and Italy",
+                "citizen": "Short, strict payment and appeal deadlines with immediate automated surcharges (recargos), account freezes, or attachment by the tax authority, banks, and utilities.",
+                "institution": "Benefit and public-authority decisions are often governed by silencio administrativo negativo after 3 months (Spain); files at INPS, tax offices, healthcare, and regulators in Italy regularly take months or years without automatic compensation."
+              },
+              {
+                "country": "Switzerland (EFTA)",
+                "citizen": "Non-extendable 30-day objection deadline (Einsprachefrist); arrears on health premiums, taxes, or invoices trigger immediate reminders, debt enforcement (Betreibung), or suspension of non-emergency care.",
+                "institution": "Medical and administrative decisions at disability insurance (IV), public agencies, and regulators regularly take 6 months to over 1 year with no financial sanction for the institution."
+              },
+              {
+                "country": "Norway (EEA)",
+                "citizen": "3 to 6-week appeal deadline and immediate clawbacks, debt collection, or sanctions for late reporting or payment at NAV, the tax authority, banks, or utilities.",
+                "institution": "Actual appeal turnaround times at NAV and public bodies reach 4 to 8 months; during the NAV scandal, citizens were severely sanctioned for years while the authority itself misapplied EEA rules."
+              },
+              {
+                "country": "United Kingdom",
+                "citizen": "With HMRC, DWP, local councils, banks, or energy suppliers, filing 1 day late, missing 1 appointment, or payment arrears triggers automatic penalties, benefit sanctions, or credit reporting.",
+                "institution": "Mandatory Reconsiderations, tribunal appeals, ombudsman procedures (FOS and Energy Ombudsman), and NHS waiting times take months to over 1 year without automatic compensation."
+              }
+            ],
+            "closing": "Because the exact same imbalance appears across all 12 sectors and across all European legal systems, this is not a local healthcare or benefit anomaly but a structural scale and power asymmetry between large institutions and individual citizens. Even statutory remedies, such as the German Genehmigungsfiktion and the Dutch Penalty Act (Wet dwangsom), are scaled back or suspended whenever the apparatus cannot keep pace. In cross-border work, this effect multiplies between two national systems."
           }
         }
       },
       {
         "id": 6,
         "zoom_distance": "1,000 km — Continent & ocean",
-        "scale_label": "Zoom Level 6 of 8 — US vs. EU-27, 5 Microstates & 14M+ Movers (1,000 km)",
+        "scale_label": "Level 6 of 8: US vs. EU-27, 5 Microstates & 14M+ Movers (1,000 km)",
         "title": "Continent & Ocean: 50 States Under One Flag Versus 27 Homes Beside One Flag",
         "subtitle": "Two inverted systems — each built for one human profile and blind to the other.",
         "visual_type": "flags_us_vs_eu",
@@ -1576,7 +1560,7 @@ window.BABEL_DATA = {
             "body": "European peoples helped build the United States. Those who remained in Europe spent centuries weaving dense local communities and strong national welfare states built around staying rooted; the emigrants who crossed the Atlantic built a federation around movement, self-reliance, and a single open continental market."
           },
           "four_pillar_compare": {
-            "eyebrow": "Same 4 Pillars as Zoom Level 5",
+            "eyebrow": "Same 4 Pillars as Level 5",
             "title": "Living in State A, Working in State B (US) vs. Member State A & Member State B (EU)",
             "intro": "How internal borders behave across the exact same four life pillars when a citizen lives in one jurisdiction and works in another.",
             "col_pillar": "Pillar",
@@ -1701,11 +1685,9 @@ window.BABEL_DATA = {
           }
         ],
         "en_en_paradox": {
-          "of_of_rule": "National social security works reliably as long as a citizen EITHER stays lifelong inside one member state OR crosses the border in uninterrupted good health.",
-          "en_en_reality": "As soon as someone is disabled AND cross-border worker at the same time, two national flags and waiting periods mutually exclude each other.",
-          "either_or_rule": "National social security works reliably as long as a citizen EITHER stays lifelong inside one member state OR crosses the border in uninterrupted good health.",
-          "both_and_reality": "As soon as someone is disabled AND cross-border worker at the same time, two national flags and waiting periods mutually exclude each other.",
-          "body_toll": "Families drop to zero euros in replacement income on the threshold between two prosperous welfare states."
+          "either_or_rule": "Looking at European social protection through a single national lens treats crossing an internal border as leaving the safety net behind, even after decades of full contributions.",
+          "both_and_reality": "Stepping back shows how twenty-seven autonomous nations can keep their own flags, languages, and welfare laws while adding one shared bridge for citizens who work and live across a border.",
+          "body_toll": "Without that bridge, families who paid full contributions for decades can suddenly fall to zero replacement income right on the threshold between two prosperous European welfare states."
         },
         "local_patterns": [
           {
@@ -1849,7 +1831,7 @@ window.BABEL_DATA = {
       {
         "id": 7,
         "zoom_distance": "2,500 km — Europe's Outer Ring",
-        "scale_label": "Scale 7 of 8 — The Outer Ring: Friends of the EU (2,500 km)",
+        "scale_label": "Level 7 of 8: The Outer Ring: Friends of the EU (2,500 km)",
         "title": "The Outer Ring — Friends of the EU: One Foot In, One Foot Out",
         "subtitle": "One foot inside shared markets, one foot guarding national identity.",
         "visual_type": "eu_outer_ring",
@@ -1968,11 +1950,9 @@ window.BABEL_DATA = {
           }
         ],
         "en_en_paradox": {
-          "of_of_rule": "Treaty frameworks assume a country is EITHER 100% inside every EU ring OR treated as an external third country.",
-          "en_en_reality": "Europe's outer ring and internal opt-outs are deliberately BOTH closely integrated in trade/mobility AND autonomous in currency, democracy, and domestic law.",
-          "either_or_rule": "Treaty frameworks assume a country is EITHER 100% inside every EU ring OR treated as an external third country.",
-          "both_and_reality": "Europe's outer ring and internal opt-outs are deliberately BOTH closely integrated in trade/mobility AND autonomous in currency, democracy, and domestic law.",
-          "body_toll": "Cross-border workers and families along EEA, Swiss, UK, and non-euro corridors get caught between overlapping bilateral treaties and currency shifts."
+          "either_or_rule": "Looking strictly at treaty membership draws a sharp wall at the outer border, ignoring that millions of commuters and families live and work daily across neighbouring agreements.",
+          "both_and_reality": "Stepping back shows that the European Economic Area, Switzerland, the United Kingdom, and European microstates are deeply intertwined with daily cross-border work, care, and family life.",
+          "body_toll": "Cross-border workers and families along these neighbouring corridors get caught between overlapping rules, facing sudden drops in healthcare, pensions, and legal certainty."
         },
         "local_patterns": [
           {
@@ -2193,11 +2173,11 @@ window.BABEL_DATA = {
       {
         "id": 8,
         "zoom_distance": "10,000 km — Global Scale & Seven Practical Bridges",
-        "scale_label": "Scale 8 of 8 — The Conclusion",
+        "scale_label": "Level 8 of 8: The Conclusion",
         "title": "10,000 km — Global Scale & Seven Practical Bridges",
         "subtitle": "From 193 United Nations countries back down to seven realistic steps.",
         "visual_type": "parallel_bridge",
-        "visual_caption": "All 8 zoom levels stacked into one cross-section.",
+        "visual_caption": "All 8 levels stacked into one cross-section.",
         "visual_scene": {
           "national_houses": "27 National Homes (100% preservation of own flag, laws, languages and traditions)",
           "parallel_track": "1 Narrow, Voluntary Parallel Track (EU-Nomad) exclusively for cross-border lives (A → B → C → D)",
@@ -2270,7 +2250,7 @@ window.BABEL_DATA = {
         "escalation_step": {
           "conflict_label": "The Conclusion — Two Ways to Live & One Parallel Track",
           "serial_rule": "Serial EITHER/OR forces rooted nests and mobile citizens to fight over one mould; parallel BOTH/AND lets both ways of life flourish side by side.",
-          "build_up_line": "With all eight zoom levels in view, the penny drops: from the smallest work order to Europe's outer ring, the exact same mechanism repeats under different names."
+          "build_up_line": "With all eight levels in view, the penny drops: from the smallest work order to Europe's outer ring, the exact same mechanism repeats under different names."
         },
         "summary": "From zero metres at a local counter to ten thousand kilometres across 193 United Nations countries, the exact same design habit repeats at every distance. Capital, supervision, and tax data move automatically across borders, while everyday healthcare, work history, and disability protection stall at invisible institutional walls. Unlocking that gap does not require erasing any national home — only a small, voluntary BOTH/AND hinge at each scale.",
         "everyday_examples": [
@@ -2314,11 +2294,9 @@ window.BABEL_DATA = {
           }
         ],
         "en_en_paradox": {
-          "of_of_rule": "Political debate stays trapped in EITHER retreating behind 27 sealed walls OR forcing 27 nations into one centralised super-state.",
-          "en_en_reality": "Europe needs BOTH 27 autonomous national homes with their own languages and traditions AND one narrow, voluntary bridge for mobile citizens.",
-          "either_or_rule": "Political debate stays trapped in EITHER retreating behind 27 sealed walls OR forcing 27 nations into one centralised super-state.",
-          "both_and_reality": "Europe needs BOTH 27 autonomous national homes with their own languages and traditions AND one narrow, voluntary bridge for mobile citizens.",
-          "body_toll": "Without that BOTH/AND track, rooted citizens distrust Brussels while cross-border families lose their livelihood at the frontier."
+          "either_or_rule": "Looking at the debate from only one extreme forces a false choice between closing every national border behind sealed walls or erasing local identity into one uniform system.",
+          "both_and_reality": "Stepping back shows a calmer practical path: twenty-seven sovereign homes keep their own laws and languages while one voluntary parallel bridge protects mobile citizens across borders.",
+          "body_toll": "Without that shared bridge, settled citizens grow distrustful of distant institutions while cross-border families pay the physical, mental, and financial price of an unfinished architecture."
         },
         "local_patterns": [
           {
@@ -2516,25 +2494,25 @@ window.BABEL_DATA = {
               "short_action": "Add a municipal border clause so care and transport never stop at town lines."
             },
             {
-              "scale": "Scale 4 · 5 km · Regions & Border Provinces",
+              "scale": "Level 4 · 5 km · Regions & Border Provinces",
               "title": "Mutual Regional Recognition & Binding Border Desks",
               "body": "Establish mutual recognition between neighbouring regions and border provinces so an adjacent region never counts as foreign territory, while upgrading European cross-border information points from informal helpdesks into formal forwarding and escalation desks with a duty to reply [7].",
               "short_action": "Recognise neighbouring regions mutually and give border info desks formal escalation power."
             },
             {
-              "scale": "Zoom Level 5 · 100 km · National Silos",
+              "scale": "Level 5 · 100 km · National Silos",
               "title": "Citizen-Controlled Cross-Border Data at Fiscal Speed",
               "body": "Build automatic, citizen-controlled sharing of medical recognitions, insured work history, and disability status with binding legal deadlines — running at the exact same speed tax data already travels automatically today [8].",
               "short_action": "Share citizen-approved health and work records at the same speed as tax data."
             },
             {
-              "scale": "Zoom Level 6 · 1,000 km · EU & Federal Level",
+              "scale": "Level 6 · 1,000 km · EU & Federal Level",
               "title": "Voluntary Parallel EU-Nomad Track & Reasoned-Reply Escalation",
               "body": "Create an optional twenty-eighth European coordination status (EU-Nomad) for mobile citizens alongside existing national systems, paired with a statutory duty to issue a reasoned reply within fixed deadlines and automatic administrative escalation alongside the European mediation network — preserving full national administrative law and judicial review [9].",
               "short_action": "Launch a voluntary EU-Nomad track backed by statutory reasoned-reply escalation."
             },
             {
-              "scale": "Scale 7 · 2,500 km · Outer Ring",
+              "scale": "Level 7 · 2,500 km · Outer Ring",
               "title": "Standing Bilateral Social & Care Corridors",
               "body": "Anchor permanent bilateral social-security and healthcare corridors with European neighbours — including Switzerland, European Economic Area partners, the United Kingdom, and microstates — that keep running administratively even during broader political treaty pauses [10].",
               "short_action": "Anchor permanent social and care corridors with European neighbours beyond treaty pauses."
@@ -2545,7 +2523,7 @@ window.BABEL_DATA = {
           "title": "Data & Source Basis",
           "items": [
             "European Mobility, Commuters & Care Administration: Eurostat labour-mobility statistics, European Commission annual reports on intra-EU labour mobility (14M+ mobile EU citizens; 7M+ workers; 400,000+ Swiss frontier workers), and EU healthcare administrative-cost benchmarks.",
-            "Regional Languages (Scale 4): Statistics Netherlands (CBS Languages and Dialects 2021 / Netherlands in Figures 2025), Statistics Belgium (Statbel legal census ban of 24 July 1961), Dutch Language Union survey, and BRIO Brussels Language Barometer.",
+            "Regional Languages (Level 4): Statistics Netherlands (CBS Languages and Dialects 2021 / Netherlands in Figures 2025), Statistics Belgium (Statbel, the Belgian statistical office legal census ban of 24 July 1961), Dutch Language Union survey, and BRIO Brussels Language Barometer.",
             "Empirical Field Record: Documented Netherlands–Belgium cross-border audit register spanning 18+ months, 1,000+ chronological records, and 65+ public and private authorities."
           ]
         }
@@ -2682,7 +2660,7 @@ window.BABEL_DATA = {
         "number": "01",
         "title": "The EITHER/OR Clamp Versus BOTH/AND Reality",
         "subtitle": "Same mechanism, different names: systems accept EITHER box A OR box B, but lock up when life is BOTH/AND.",
-        "mechanism": "Whether it is a job code on Scale 1, a work status on Zoom Level 5, or two countries on Zoom Level 6: forms demand one single box and reject any life that touches two at once.",
+        "mechanism": "Whether it is a job code on Scale 1, a work status on Level 5, or two countries on Level 6: forms demand one single box and reject any life that touches two at once.",
         "everyday_trace": "The teacher or nurse balancing screen rules and human care, or the worker combining two roles or two countries.",
         "audit_trace": "18+ months at zero income because a Dutch residence and a Belgian employment record mutually block each other."
       },
@@ -2719,7 +2697,7 @@ window.BABEL_DATA = {
         "title": "Nest Pressure & Reciprocal Loss of Identity",
         "subtitle": "Same mechanism, different names: both a Mover trapped in a Settler nest and a Settler forced into a Mover system lose who they are.",
         "mechanism": "A closed box crushes the mobile citizen; an imposed uniform super-state strips the rooted citizen of flag, languages and traditions.",
-        "everyday_trace": "From the hamlet of a small European border village and regional enclaves to the transatlantic asymmetry between the US and Europe.",
+        "everyday_trace": "From the small European border community and regional enclaves to the transatlantic asymmetry between the US and Europe.",
         "audit_trace": "50 US states under 1 flag (lacking a European safety net) versus 27 EU homes (lacking a parallel lane for 14M+ mobile citizens)."
       },
       {

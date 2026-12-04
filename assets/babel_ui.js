@@ -1,9 +1,9 @@
 /*
- * babel_ui.js — V13 Visual 8-Scale Explorer ('Eight Zoom Levels, One Mechanism')
+ * babel_ui.js — V13 Visual 8-Scale Explorer ('Eight Levels, One Mechanism')
  * 100% EN single-source architecture, tiers.length === 8 (#scale-1..#scale-8),
  * centred Flag & SVG Zoom Lightbox (#babelPopupModal) on EVERY image & diagram,
- * Scale 4 split titles, Zoom Level 5 Schengen+DAC, Zoom Level 6 Microstates, Scale 7 Outer Ring,
- * Scale 8 Simple Human Conclusion + 8-Scale Reveal, WCAG AAA.
+ * Level 4 split titles, Level 5 Schengen+DAC, Level 6 Microstates, Level 7 Outer Ring,
+ * Level 8 Simple Human Conclusion + 8-Scale Reveal, WCAG AAA.
  */
 (function () {
   "use strict";
@@ -72,19 +72,19 @@
   }
 
   var UI = {
-    zoomAria: "Zoom controller across 8 zoom levels",
+    zoomAria: "Navigation across 8 levels",
     zoomIn: "− Zoom in",
     zoomOut: "+ Zoom out",
-    prevTier: "← Previous zoom level",
-    nextTier: "Next zoom level →",
+    prevTier: "← Previous level",
+    nextTier: "Next level →",
     distanceLabel: "Distance",
-    escModeSerial: "Serial (EITHER / OR)",
-    escModeClimax: "Conclusion · Two Ways to Live",
-    paradoxEyebrow: "The BOTH/AND Paradox at this zoom level",
-    ofOfTitle: "EITHER / OR — The screen locks",
-    enEnTitle: "BOTH / AND — Real life gets stuck",
-    bodyTollLabel: "The toll on body, time, and family",
-    examplesTitle: "Top 5 everyday examples at this zoom level (click + for details)",
+    escModeSerial: "",
+    escModeClimax: "Conclusion: Two Ways to Live",
+    paradoxEyebrow: "From One Angle to Both Sides",
+    ofOfTitle: "1. Looking at only one side",
+    enEnTitle: "2. Stepping back to see both sides",
+    bodyTollLabel: "3. The direct toll on body, mind, and family",
+    examplesTitle: "Top 5 everyday examples at this level (click + for details)",
     readMorePrefix: "Historical context",
     readMoreHint: "Timeline and milestones",
     localPatternsTitle: "What this is called at this distance",
@@ -94,12 +94,12 @@
     pickerLabel: "The Settler Side (roots & home)",
     hunterLabel: "The Mover Side (movement & switching)",
     humanLabel: "The Human Behind the Machine",
-    revealEyebrow: "Eight Zoom Levels Synthesis · Scale 8",
-    revealTitle: "All 8 zoom levels stacked together: six recurring patterns",
-    revealLead: "For seven scales you saw a different world with its own working terms and units. Click below to overlay all eight zoom levels and uncover how the exact same six rules recur everywhere.",
+    revealEyebrow: "Eight Levels Synthesis · Level 8",
+    revealTitle: "All 8 levels stacked together: six recurring patterns",
+    revealLead: "For seven scales you saw a different world with its own working terms and units. Click below to overlay all eight levels and uncover how the exact same six rules recur everywhere.",
     dropMaskOpen: "Hide the 8-scale comparison",
-    dropMaskClosed: "Overlay all 8 zoom levels: uncover the 6 universal patterns",
-    revealCascadeTitle: "Same mechanism across all 8 zoom levels",
+    dropMaskClosed: "Overlay all 8 levels: uncover the 6 universal patterns",
+    revealCascadeTitle: "Same mechanism across all 8 levels",
     revealGoTier: "Open Scale",
     patternMech: "Mechanism",
     patternEveryday: "In everyday life",
@@ -123,11 +123,11 @@
     t2CenterStatus: "Service offline between two closed partial tickets",
     t2MsgA: "Ticket #A closed: 'Our infrastructure segment passes tests — contact Service Desk B.'",
     t2MsgB: "Ticket #B closed: 'Our records show active contract — fault lies with Service Desk A.'",
-    t3ViewVillage: "Hamlet (circa 70 res.)",
+    t3ViewVillage: "Shared local middle",
     t3ViewDesk: "Municipal desk & template",
-    t3FamA: "Family Block A",
-    t3FamB: "Family Block B",
-    t3Center: "Hamlet heart (small border village)",
+    t3FamA: "Group A",
+    t3FamB: "Group B",
+    t3Center: "Two overlapping groups share one daily middle, while a hard line cuts straight through it.",
     t3DeskBox: "Standard form → Local form-assistance desk",
     t4ClickHint: "Tap any flag (including national flags) to open its full story in a centred popup",
     t4Part3Badge: "Part III",
@@ -184,8 +184,8 @@
     t8SerialFail: "Where serial (EITHER/OR) breaks down",
     t8ParallelOut: "The parallel way forward (BOTH/AND)",
     t8TowerEyebrow: "Full 8-Scale Cross-Section",
-    t8TowerTitle: "All 8 zoom levels in one cross-section (click any floor to jump, or tap frame to enlarge ⤢)",
-    t8TowerAxis: "Zooming out from 0 m to Full 8-Scale View ↑",
+    t8TowerTitle: "All 8 levels in one cross-section (click any floor to jump, or tap frame to enlarge ⤢)",
+    t8TowerAxis: "Stepping back from 0 m to Full 8-Level View ↑",
     hashPrefix: "scale-"
   };
 
@@ -670,7 +670,7 @@
           '<img class="babel-flag-img" src="' + esc(item.file) + '" alt="' + esc(nm) + '" loading="lazy" width="60" height="40"/>' +
         '</span>' +
         '<span class="babel-flag-meta">' +
-          '<span class="babel-flag-name notranslate" translate="no">' + esc(nm) + '</span>' +
+          '<span class="babel-flag-name">' + esc(nm) + '</span>' +
           (badgeText ? '<span class="babel-flag-badge">' + esc(badgeText) + '</span>' : "") +
         '</span>' +
         '<span class="babel-flag-plus" aria-hidden="true">+</span>' +
@@ -846,7 +846,6 @@
                 return '<li>' + esc(line) + '</li>';
               }).join("") +
             '</ul>' +
-            (beData.statbel_contrast ? '<p class="babel-nest-stats">' + esc(beData.statbel_contrast) + '</p>' : "") +
           '</div>' +
         '</section>' +
       '</div>' +
@@ -1075,7 +1074,7 @@ function openDoubleParadoxModal(cardIdx, triggerEl) {
     return (
       '<section class="babel-t6-fp-wrap" aria-label="' + esc(fp.title || "Four-Pillar Comparison") + '">' +
         '<div class="babel-t6-fp-head">' +
-          '<span class="eyebrow">' + esc(fp.eyebrow || "Same 4 Pillars as Zoom Level 5") + '</span>' +
+          '<span class="eyebrow">' + esc(fp.eyebrow || "Same 4 Pillars as Level 5") + '</span>' +
           '<h4>' + esc(fp.title || "") + '</h4>' +
           (fp.intro ? '<p class="babel-t6-fp-intro">' + esc(fp.intro) + '</p>' : "") +
         '</div>' +
@@ -1484,7 +1483,7 @@ function renderTier6Stage(tier) {
             '<p>Three legally feasible 2030 building blocks that plug onto national systems without dismantling domestic welfare homes.</p>' +
           '</a>' +
           '<a class="babel-t8-exit-card" href="countries.html">' +
-            '<span class="babel-t8-exit-tag">Deepens Zoom Levels 4 to 7</span>' +
+            '<span class="babel-t8-exit-tag">Deepens Levels 4 to 7</span>' +
             '<strong>EU-27 Hotspots (Map) &#8594;</strong>' +
             '<p>Interactive European vector map showing ten live cross-border commuter corridors and national financing families.</p>' +
           '</a>' +
@@ -1556,13 +1555,15 @@ function renderTier6Stage(tier) {
         '<svg class="babel-stage-svg" viewBox="0 0 640 220" role="img" aria-label="' + esc(tier.visual_caption) + '">' +
           '<rect x="16" y="16" width="608" height="188" rx="12" class="bsvg-panel"/>' +
           (isVillage
-            ? '<circle cx="220" cy="110" r="78" class="bsvg-estate-a"/>' +
-              '<circle cx="420" cy="110" r="78" class="bsvg-estate-b"/>' +
-              '<circle cx="320" cy="110" r="28" class="bsvg-box is-lit"/>' +
-              '<text x="190" y="106" text-anchor="middle" class="bsvg-title">' + esc(UI.t3FamA) + '</text>' +
-              '<text x="450" y="106" text-anchor="middle" class="bsvg-title">' + esc(UI.t3FamB) + '</text>' +
-              '<text x="320" y="114" text-anchor="middle" class="bsvg-small">~70</text>' +
-              '<text x="320" y="190" text-anchor="middle" class="bsvg-muted">' + esc(UI.t3Center) + '</text>'
+            ? '<circle cx="248" cy="100" r="74" class="bsvg-estate-a"/>' +
+              '<circle cx="392" cy="100" r="74" class="bsvg-estate-b"/>' +
+              '<line x1="320" y1="24" x2="320" y2="172" class="bsvg-wall" stroke-dasharray="6 4"/>' +
+              '<rect x="258" y="82" width="124" height="36" rx="8" class="bsvg-box is-lit"/>' +
+              '<text x="196" y="104" text-anchor="middle" class="bsvg-title">' + esc(UI.t3FamA) + '</text>' +
+              '<text x="444" y="104" text-anchor="middle" class="bsvg-title">' + esc(UI.t3FamB) + '</text>' +
+              '<text x="320" y="104" text-anchor="middle" class="bsvg-small">Shared daily life</text>' +
+              '<text x="320" y="38" text-anchor="middle" class="bsvg-muted">Hard boundary line</text>' +
+              '<text x="320" y="194" text-anchor="middle" class="bsvg-muted">' + esc(UI.t3Center) + '</text>'
             : '<rect x="44" y="64" width="160" height="72" rx="10" class="bsvg-box"/>' +
               '<text x="124" y="104" text-anchor="middle" class="bsvg-title">Non-standard file</text>' +
               '<line x1="210" y1="100" x2="262" y2="100" class="bsvg-arrow is-lit"/>' +
@@ -1638,21 +1639,20 @@ function renderTier6Stage(tier) {
       '<div class="babel-paradox-card" role="region" aria-label="' + esc(UI.paradoxEyebrow) + '">' +
         '<div class="babel-paradox-head">' +
           '<span class="eyebrow">' + esc(UI.paradoxEyebrow + conflictTag) + '</span>' +
-          (es.conflict_label ? '<span class="babel-esc-badge">' + esc(tier.id === TOTAL_SCALES ? UI.escModeClimax : UI.escModeSerial) + '</span>' : '') +
         '</div>' +
         '<div class="babel-paradox-grid">' +
           '<div class="babel-paradox-col is-either">' +
-            '<span class="tts-only">On the one hand: </span>' +
+            '<span class="tts-only">First, when you look at only one side: </span>' +
             '<h4>' + esc(UI.ofOfTitle) + '</h4>' +
             '<p>' + escProse(ofRule) + '</p>' +
           '</div>' +
           '<div class="babel-paradox-col is-both">' +
-            '<span class="tts-only">On the other hand: </span>' +
+            '<span class="tts-only">Second, when you step back and see both sides together: </span>' +
             '<h4>' + esc(UI.enEnTitle) + '</h4>' +
             '<p>' + escProse(enRule) + '</p>' +
           '</div>' +
         '</div>' +
-        '<div class="babel-paradox-toll"><span class="tts-only">In short: </span><strong>' + esc(UI.bodyTollLabel) + ':</strong> ' + escProse(p.body_toll || "") + '</div>' +
+        '<div class="babel-paradox-toll"><span class="tts-only">As a direct result, </span><strong>' + esc(UI.bodyTollLabel) + ':</strong> ' + escProse(p.body_toll || "") + '</div>' +
       '</div>'
     );
   }
@@ -1763,7 +1763,7 @@ function renderTier6Stage(tier) {
 
   function renderSecondaryCollapsibles(tier) {
     var parts = [];
-    // Scale 4: Double Paradox + Why This Matters
+    // Level 4: Double Paradox + Why This Matters
     if (tier.id === 4 && tier.nest_atlas && tier.nest_atlas.double_paradox) {
       parts.push(renderCollapsible(
         "The Double Paradox & Why This Matters",
@@ -1771,7 +1771,7 @@ function renderTier6Stage(tier) {
         renderDoubleParadoxSection(tier.nest_atlas.double_paradox)
       ));
     }
-    // Zoom Level 5: Interactive EU-27 Zones Map + Human Life vs Material & Fiscal Flows
+    // Level 5: Interactive EU-27 Zones Map + Human Life vs Material & Fiscal Flows
     if (tier.id === 5 && tier.internal_zones) {
       parts.push(renderTier5ZonesMap(tier));
     }
@@ -1785,7 +1785,7 @@ function renderTier6Stage(tier) {
         renderTier5VsTable(tier)
       ));
     }
-    // Zoom Level 6: Historical Bridge + Mutual Blind Spot, 4-Pillar Table, Cultural Contrast, Transatlantic Friction, Microstates
+    // Level 6: Historical Bridge + Mutual Blind Spot, 4-Pillar Table, Cultural Contrast, Transatlantic Friction, Microstates
     if (tier.id === 6 && tier.us_vs_eu_deep) {
       var deep = tier.us_vs_eu_deep;
       var asym = deep.asymmetry || {};
@@ -1872,7 +1872,7 @@ function renderTier6Stage(tier) {
         ));
       }
     }
-    // Scale 7: Interactive Outer-Ring Map + Switzerland as a Mini-EU Laboratory
+    // Level 7: Interactive Outer-Ring Map + Switzerland as a Mini-EU Laboratory
     if (tier.id === 7 && tier.outer_ring_map) {
       parts.push(renderTier7OuterMap(tier));
     }
@@ -1909,7 +1909,7 @@ function renderTier6Stage(tier) {
       ));
     }
 
-    // Scale 8: Global Scale (193 UN Member States & Four Pillars)
+    // Level 8: Global Scale (193 UN Member States & Four Pillars)
     if (tier.id === 8 && tier.global_stage) {
       parts.push(renderCollapsible(
         "Planetary Scale: 193 United Nations Countries & The Four Pillars",
@@ -1956,7 +1956,6 @@ function renderTier6Stage(tier) {
             '<p class="babel-tier-sub">' + esc(tier.subtitle) + '</p>' +
           '</header>' +
 
-          (tier.signpost ? '<div class="babel-s1-signpost" role="note"><p>' + esc(tier.signpost.text) + '</p><div class="babel-s1-signpost-actions"><button type="button" class="secondary-cta" data-set-tier="4">' + esc(tier.signpost.scale5_label) + '</button><a class="secondary-cta" href="proposal.html">' + esc(tier.signpost.proposal_label) + '</a></div></div>' : "") +
           '<div class="babel-prose babel-tier-intro"><p>' + escProse(tier.summary) + '</p></div>' +
 
           '<div class="babel-visual-stage" aria-label="' + esc(UI.stageHint) + '">' +
@@ -2004,7 +2003,7 @@ function renderTier6Stage(tier) {
       (state.tierIdx === (TOTAL_SCALES - 1)
         ? '<div class="babel-collapsibles-stack" style="margin-top:1.25rem;">' +
             renderCollapsible(
-              "Six Recurring Patterns Across All 8 Zoom Levels",
+              "Six Recurring Patterns Across All 8 Levels",
               "Inspect the six structural mechanisms that repeat from 0 metres to 10,000 kilometres.",
               renderBabelReveal()
             ) +

@@ -1183,7 +1183,7 @@ if (resetBtn) {
   /* === END V23 GOOGLE TRANSLATE SWITCHER === */
 
 
-  /* === V23 WEB SPEECH AUDIO READER (STORY MODE) === */
+  /* === V23 WEB SPEECH AUDIO READER (STORY MODE + CLICK-TO-READ + LANG-LOCK) === */
   function setupSiteAudioReader() {
     var btn = document.getElementById("siteAudioBtn");
     if (!btn) return;
@@ -1212,6 +1212,20 @@ if (resetBtn) {
       GIP: 1, EURES: 1, KIFID: 1, AFM: 1, CPLT: 1
     };
 
+    var LOCALE_MAP = {
+      nl: "nl-NL", en: "en-US", de: "de-DE", fr: "fr-FR",
+      es: "es-ES", it: "it-IT", pt: "pt-PT", pl: "pl-PL"
+    };
+
+    var STOPWORDS = {
+      nl: { de:1, het:1, een:1, van:1, voor:1, met:1, dat:1, die:1, niet:1, zijn:1, wordt:1, maar:1, ook:1, naar:1, bij:1, door:1, tussen:1, over:1, geen:1, onder:1, tegen:1, uit:1, waar:1, deze:1, dit:1, hoe:1, wanneer:1 },
+      en: { the:1, and:1, of:1, to:1, is:1, that:1, for:1, with:1, are:1, from:1, this:1, not:1, by:1, which:1, across:1, between:1, when:1, where:1, both:1, either:1, how:1, your:1, their:1, into:1 },
+      de: { der:1, die:1, das:1, und:1, von:1, zu:1, den:1, mit:1, ist:1, auf:1, für:1, nicht:1, sich:1, ein:1, eine:1, dem:1, auch:1, bei:1, über:1, nach:1, durch:1, oder:1, wie:1, zwischen:1 },
+      fr: { le:1, la:1, les:1, des:1, du:1, et:1, un:1, une:1, pour:1, dans:1, que:1, qui:1, pas:1, est:1, sur:1, avec:1, par:1, aux:1, plus:1, mais:1, entre:1, cette:1, sont:1 },
+      es: { el:1, la:1, los:1, las:1, del:1, que:1, por:1, para:1, con:1, una:1, uno:1, como:1, pero:1, más:1, entre:1, sobre:1, sin:1, este:1, esta:1, son:1 },
+      it: { il:1, lo:1, gli:1, le:1, di:1, del:1, della:1, che:1, per:1, con:1, non:1, una:1, sono:1, tra:1, anche:1, come:1, nel:1, nella:1, sul:1, questo:1 }
+    };
+
     var SKIP_SELECTOR = [
       "script", "style", "nav", "header.site-topbar", "footer", "svg",
       "button", "form", "select", "option", "input", "textarea", "label",
@@ -1224,21 +1238,31 @@ if (resetBtn) {
     var INLINE_SKIP_SELECTOR = "script,style,svg,button,sup,.sr-only,[hidden],[data-tts-skip],.badge,.eyebrow,.meta-chip,.kbd-hint";
     var EXAMPLE_CARD_SELECTOR = ".babel-ex-card,.babel-example,.example-card";
     var GENERIC_CARD_SELECTOR = ".card,.grid-card,.pillar-card,.summary-card";
+    var INTERACTIVE_IGNORE_SELECTOR = "a, button, input, select, textarea, summary, label, [role='button']";
 
     var queue = [];
     var idx = 0;
     var isActive = false;
     var isPaused = false;
+    var clickToRead = true;
     var speakToken = 0;
     var pauseTimer = null;
     var activeHighlightEl = null;
+    var lastDetectedBase = "";
 
     var bar = null;
     var prevBtn = null;
     var playBtn = null;
     var nextBtn = null;
+    var clickReadBtn = null;
     var rateBtn = null;
     var progEl = null;
+
+    function makeLangInfo(base, fullHint) {
+      var b = (base || "en").toLowerCase().split("-")[0] || "en";
+      var bcp = (fullHint && fullHint.indexOf(b + "-") === 0) ? fullHint : (LOCALE_MAP[b] || b);
+      return { base: b, full: bcp.toLowerCase(), bcp47: bcp };
+    }
 
     function detectSpeechLang() {
       var raw = "";
@@ -1256,12 +1280,44 @@ if (resetBtn) {
         raw = docLang;
       }
       var base = raw.split("-")[0] || "en";
-      var localeMap = {
-        nl: "nl-NL", en: "en-US", de: "de-DE", fr: "fr-FR",
-        es: "es-ES", it: "it-IT", pt: "pt-PT", pl: "pl-PL"
-      };
-      var bcp47 = raw.indexOf("-") !== -1 ? raw : (localeMap[base] || raw);
-      return { base: base, full: bcp47.toLowerCase(), bcp47: bcp47 };
+      return makeLangInfo(base, raw);
+    }
+
+    function detectSpokenLang(text) {
+      var fallback = lastDetectedBase ? makeLangInfo(lastDetectedBase, "") : detectSpeechLang();
+      if (!text) return fallback;
+      var words = String(text).toLowerCase().match(/[a-z\u00e0-\u00ff]+/g);
+      if (!words || words.length < 3) return fallback;
+
+      var langs = ["nl", "en", "de", "fr", "es", "it"];
+      var bestLang = "";
+      var bestScore = 0;
+      var secondScore = 0;
+      for (var i = 0; i < langs.length; i++) {
+        var l = langs[i];
+        var dict = STOPWORDS[l];
+        var score = 0;
+        for (var j = 0; j < words.length; j++) {
+          if (dict[words[j]]) score += 1;
+        }
+        if (score > bestScore) {
+          secondScore = bestScore;
+          bestScore = score;
+          bestLang = l;
+        } else if (score > secondScore) {
+          secondScore = score;
+        }
+      }
+
+      if (bestLang && bestScore >= 2 && bestScore > secondScore) {
+        lastDetectedBase = bestLang;
+        return makeLangInfo(bestLang, "");
+      }
+      if (bestLang && bestScore === 1 && secondScore === 0 && words.length <= 6) {
+        lastDetectedBase = bestLang;
+        return makeLangInfo(bestLang, "");
+      }
+      return fallback;
     }
 
     function pickVoice(langInfo) {
@@ -1306,15 +1362,11 @@ if (resetBtn) {
       if (!text) return "";
       var s = String(text);
 
-      // Strip surrogate-pair emojis and decorative/pictographic Unicode symbols
       s = s.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, " ");
       s = s.replace(/[\u2600-\u27BF\uFE0E\uFE0F]/g, " ");
-
-      // Strip stray footnote brackets like [1], [12] and UI expand hints
       s = s.replace(/\[\d+\]/g, " ");
       s = s.replace(/\((?:click|klik)\s*\+\s*(?:for|voor)\s+[^)]+\)/gi, " ");
 
-      // Language-aware compound concepts & pairs
       s = s.replace(/\bOF\s*\/\s*OF\b/g, "of, of");
       s = s.replace(/\bEN\s*\/\s*EN\b/g, "en, en");
       s = s.replace(/\bEITHER\s*\/\s*OR\b/g, "either or");
@@ -1329,20 +1381,15 @@ if (resetBtn) {
       var dotWord = langBase === "nl" ? "punt" : (langBase === "de" ? "Punkt" : "dot");
       s = s.replace(/grensarbeid\.org/gi, "grensarbeid " + dotWord + " org");
 
-      // Strip decorative UI arrows, bullets, pipes and geometric glyphs
       s = s.replace(/[\u2190-\u21FF\u25A0-\u25FF\u2900-\u297F\u2022\u00B7|│▪▫◆◇★☆✓✔✕✖]/g, " ");
-
-      // Convert em-dashes and spaced en-dashes to gentle spoken commas
       s = s.replace(/\s*[\u2014]\s*/g, ", ");
       s = s.replace(/\s+[\u2013\-]\s+/g, ", ");
 
-      // Lowercase ALL-CAPS words of 2+ letters except allowlisted acronyms
       s = s.replace(/\b([A-Z\u00C0-\u00D6\u00D8-\u00DE]{2,})\b/g, function (word) {
         if (ACRONYM_ALLOW[word]) return word;
         return word.toLowerCase();
       });
 
-      // Tidy whitespace and repeated punctuation
       s = s.replace(/\s+/g, " ").trim();
       s = s.replace(/\s+([,.;:!?])/g, "$1");
       s = s.replace(/\.{2,}/g, ".");
@@ -1355,12 +1402,10 @@ if (resetBtn) {
       return s;
     }
 
-    function splitIntoChunks(text, pauseMs, el) {
+    function splitTextToStrings(text) {
       var MAX_LEN = 220;
       if (!text) return [];
-      if (text.length <= MAX_LEN) {
-        return [{ text: text, pauseMs: pauseMs, el: el }];
-      }
+      if (text.length <= MAX_LEN) return [text];
 
       var rawSentences = [];
       var reSent = /[.!?]+(?:\s+|$)/g;
@@ -1377,6 +1422,7 @@ if (resetBtn) {
         if (tailSent) rawSentences.push(tailSent);
       }
       if (!rawSentences.length) rawSentences = [text];
+
       var pieces = [];
       for (var i = 0; i < rawSentences.length; i++) {
         var sent = rawSentences[i].trim();
@@ -1384,7 +1430,6 @@ if (resetBtn) {
         if (sent.length <= MAX_LEN) {
           pieces.push(sent);
         } else {
-          // Gently split extra-long sentences on clause boundaries (ES5/Safari-safe, no lookbehind)
           var rawParts = sent.split(/([,;:])\s+/);
           var clauses = [];
           for (var c = 0; c < rawParts.length; c += 2) {
@@ -1419,13 +1464,20 @@ if (resetBtn) {
         }
       }
       if (buf) packed.push(buf);
+      return packed;
+    }
 
+    function splitIntoChunks(text, pauseMs, el, kind) {
+      var packed = splitTextToStrings(text);
       var out = [];
       for (var m = 0; m < packed.length; m++) {
         out.push({
           text: packed[m],
           pauseMs: (m === packed.length - 1) ? pauseMs : 120,
-          el: el
+          el: el,
+          kind: kind || "text",
+          partIdx: m,
+          partCount: packed.length
         });
       }
       return out;
@@ -1474,58 +1526,104 @@ if (resetBtn) {
       return parts.join(" ").replace(/\s+([,.;:!?\)])/g, "$1").replace(/\(\s+/g, "(").replace(/\s+/g, " ").trim();
     }
 
+    function extractExampleCardText(card) {
+      var titleEl = card.querySelector(".babel-ex-title, h3, h4, strong");
+      var descEl = card.querySelector(".babel-ex-short, p");
+      var detailEl = card.querySelector(".babel-ex-detail p");
+      var t = titleEl ? extractCleanElementText(titleEl) : "";
+      var d = descEl ? extractCleanElementText(descEl) : "";
+      var det = detailEl ? extractCleanElementText(detailEl) : "";
+      var combined = "";
+      if (t && d) {
+        combined = t.replace(/[:.\s]+$/, "") + ": " + d;
+      } else {
+        combined = t || d || extractCleanElementText(card);
+      }
+      if (det) {
+        combined = combined.replace(/[.\s]+$/, "") + ". " + det;
+      }
+      return combined;
+    }
+
+    function extractGenericCardText(card) {
+      var titleEl = card.querySelector("h2, h3, h4, strong");
+      var ps = card.querySelectorAll("p");
+      if (!titleEl || ps.length !== 1) return "";
+      var t = extractCleanElementText(titleEl);
+      var d = extractCleanElementText(ps[0]);
+      if (!t || !d) return "";
+      return t.replace(/[:.\s]+$/, "") + ": " + d;
+    }
+
+    function extractLiveRawForSegment(seg) {
+      if (!seg) return "";
+      var src = seg.sourceEl || seg.el;
+      if (!src || !document.body.contains(src)) return seg.text || "";
+      if (seg.kind === "tts-only") {
+        return (src.textContent || "").replace(/\s+/g, " ").trim();
+      }
+      if (seg.kind === "example-card") {
+        return extractExampleCardText(src);
+      }
+      if (seg.kind === "generic-card") {
+        return extractGenericCardText(src) || extractCleanElementText(src);
+      }
+      return extractCleanElementText(src);
+    }
+
+    function clearClickableMarkers() {
+      var prev = document.querySelectorAll(".tts-clickable[data-tts-idx]");
+      for (var i = 0; i < prev.length; i++) {
+        prev[i].classList.remove("tts-clickable");
+        prev[i].removeAttribute("data-tts-idx");
+      }
+    }
+
+    function applyClickableMarkers() {
+      clearClickableMarkers();
+      for (var i = 0; i < queue.length; i++) {
+        var el = queue[i].el;
+        if (el && el.nodeType === 1 && !el.hasAttribute("data-tts-idx")) {
+          el.classList.add("tts-clickable");
+          el.setAttribute("data-tts-idx", String(i));
+        }
+      }
+    }
+
     function buildStoryQueue() {
       var mainEl = document.querySelector("main") || document.body;
-      var langBase = detectSpeechLang().base;
       var segments = [];
       var visited = [];
+      lastDetectedBase = "";
 
-      function pushText(raw, pauseMs, el) {
+      // Pre-detect page language from main visible text so short headings stay locked to live translated language
+      var sampleText = (mainEl.innerText || mainEl.textContent || "").slice(0, 1400);
+      var pageLangInfo = detectSpokenLang(sampleText);
+      var langBase = pageLangInfo.base;
+
+      function pushText(raw, pauseMs, el, kind, sourceEl) {
         var norm = normalizeForSpeech(raw, langBase);
         if (!norm) return;
-        var split = splitIntoChunks(norm, pauseMs, el);
+        var split = splitIntoChunks(norm, pauseMs, el, kind);
         for (var i = 0; i < split.length; i++) {
+          split[i].sourceEl = sourceEl || el;
           segments.push(split[i]);
         }
       }
 
-      function markVisited(el) {
-        visited.push(el);
-      }
-
-      function isVisited(el) {
-        return visited.indexOf(el) !== -1;
-      }
+      function markVisited(el) { visited.push(el); }
+      function isVisited(el) { return visited.indexOf(el) !== -1; }
 
       function handleExampleCard(card) {
-        var titleEl = card.querySelector(".babel-ex-title, h3, h4, strong");
-        var descEl = card.querySelector(".babel-ex-short, p");
-        var detailEl = card.querySelector(".babel-ex-detail p");
-        var t = titleEl ? extractCleanElementText(titleEl) : "";
-        var d = descEl ? extractCleanElementText(descEl) : "";
-        var det = detailEl ? extractCleanElementText(detailEl) : "";
-        var combined = "";
-        if (t && d) {
-          combined = t.replace(/[:.\s]+$/, "") + ": " + d;
-        } else {
-          combined = t || d || extractCleanElementText(card);
-        }
-        if (det) {
-          combined = combined.replace(/[.\s]+$/, "") + ". " + det;
-        }
-        pushText(combined, 220, card);
+        pushText(extractExampleCardText(card), 220, card, "example-card", card);
         markVisited(card);
       }
 
       function handleGenericCard(card) {
         if (card.querySelector("table, form, details, section, article")) return false;
-        var titleEl = card.querySelector("h2, h3, h4, strong");
-        var ps = card.querySelectorAll("p");
-        if (!titleEl || ps.length !== 1) return false;
-        var t = extractCleanElementText(titleEl);
-        var d = extractCleanElementText(ps[0]);
-        if (!t || !d) return false;
-        pushText(t.replace(/[:.\s]+$/, "") + ": " + d, 220, card);
+        var combined = extractGenericCardText(card);
+        if (!combined) return false;
+        pushText(combined, 220, card, "generic-card", card);
         markVisited(card);
         return true;
       }
@@ -1539,27 +1637,25 @@ if (resetBtn) {
           if (!isNodeVisible(node)) return;
           var ttsText = (node.textContent || "").replace(/\s+/g, " ").trim();
           var pause = (node.classList.contains("tts-story-summary") || ttsText.length > 70) ? 220 : 120;
-          pushText(ttsText, pause, null);
+          pushText(ttsText, pause, null, "tts-only", node);
           markVisited(node);
           return;
         }
 
         if (!isNodeVisible(node)) return;
 
-        // Example cards (checked before SKIP_SELECTOR because babel-ex-card wraps title/short inside a toggle button)
         if (matchesSel(node, EXAMPLE_CARD_SELECTOR)) {
           handleExampleCard(node);
           return;
         }
 
-        // Strict skip list (but still rescue explicit .tts-story-summary inside non-hidden skipped containers)
         if (matchesSel(node, SKIP_SELECTOR)) {
           var tagSkip = (node.tagName || "").toLowerCase();
           if (tagSkip !== "script" && tagSkip !== "style" && tagSkip !== "noscript" && tagSkip !== "svg" && !matchesSel(node, "[hidden], details:not([open])")) {
             var summaries = node.querySelectorAll(".tts-story-summary");
             for (var s = 0; s < summaries.length; s++) {
               if (!isVisited(summaries[s]) && isNodeVisible(summaries[s])) {
-                pushText((summaries[s].textContent || "").replace(/\s+/g, " ").trim(), 220, null);
+                pushText((summaries[s].textContent || "").replace(/\s+/g, " ").trim(), 220, null, "tts-only", summaries[s]);
                 markVisited(summaries[s]);
               }
             }
@@ -1567,33 +1663,31 @@ if (resetBtn) {
           return;
         }
 
-        // Simple 2-part summary/grid cards -> combine into 1 smooth sentence
         if (matchesSel(node, GENERIC_CARD_SELECTOR)) {
           if (handleGenericCard(node)) return;
         }
 
-        // Paradox body-toll line (contains .tts-only + <strong> + text directly without <p>)
         if (node.classList && node.classList.contains("babel-paradox-toll")) {
-          pushText(extractCleanElementText(node), 220, node);
+          pushText(extractCleanElementText(node), 220, node, "text", node);
           markVisited(node);
           return;
         }
 
         var tag = (node.tagName || "").toLowerCase();
         if (tag === "h1" || tag === "h2" || tag === "h3") {
-          pushText(extractCleanElementText(node), 420, node);
+          pushText(extractCleanElementText(node), 420, node, "text", node);
           markVisited(node);
           return;
         }
         if (tag === "h4") {
-          pushText(extractCleanElementText(node), 220, node);
+          pushText(extractCleanElementText(node), 220, node, "text", node);
           markVisited(node);
           return;
         }
         if (tag === "p" || tag === "blockquote" || tag === "figcaption") {
           var txt = extractCleanElementText(node);
           var pPause = txt.length <= 55 ? 120 : 220;
-          pushText(txt, pPause, node);
+          pushText(txt, pPause, node, "text", node);
           markVisited(node);
           return;
         }
@@ -1603,7 +1697,7 @@ if (resetBtn) {
             for (var k = 0; k < liKids.length; k++) walk(liKids[k]);
           } else {
             var liTxt = extractCleanElementText(node);
-            pushText(liTxt, liTxt.length <= 55 ? 120 : 220, node);
+            pushText(liTxt, liTxt.length <= 55 ? 120 : 220, node, "text", node);
             markVisited(node);
           }
           return;
@@ -1650,6 +1744,10 @@ if (resetBtn) {
       }
     }
 
+    function syncClickModeClass() {
+      document.documentElement.classList.toggle("tts-click-mode", !!(isActive && clickToRead));
+    }
+
     function ensureBar() {
       if (bar) return;
       bar = document.createElement("div");
@@ -1670,8 +1768,8 @@ if (resetBtn) {
       playBtn = document.createElement("button");
       playBtn.type = "button";
       playBtn.className = "site-audio-ctrl";
-      playBtn.textContent = "\u23EF";
-      playBtn.setAttribute("aria-label", "Play or pause");
+      playBtn.textContent = "\u23F8";
+      playBtn.setAttribute("aria-label", "Pause");
       playBtn.addEventListener("click", togglePause);
 
       nextBtn = document.createElement("button");
@@ -1687,6 +1785,19 @@ if (resetBtn) {
       stopBtn.textContent = "\u23F9";
       stopBtn.setAttribute("aria-label", "Stop reading");
       stopBtn.addEventListener("click", stopReading);
+
+      clickReadBtn = document.createElement("button");
+      clickReadBtn.type = "button";
+      clickReadBtn.className = "site-audio-ctrl site-audio-clickmode is-on";
+      clickReadBtn.textContent = "\uD83D\uDC46";
+      clickReadBtn.setAttribute("aria-pressed", "true");
+      clickReadBtn.setAttribute("title", "Click-to-Read: click any paragraph to read from there");
+      clickReadBtn.setAttribute("aria-label", "Toggle Click-to-Read");
+      clickReadBtn.addEventListener("click", function () {
+        clickToRead = !clickToRead;
+        syncClickModeClass();
+        updateUi();
+      });
 
       rateBtn = document.createElement("button");
       rateBtn.type = "button";
@@ -1710,6 +1821,7 @@ if (resetBtn) {
       bar.appendChild(playBtn);
       bar.appendChild(nextBtn);
       bar.appendChild(stopBtn);
+      bar.appendChild(clickReadBtn);
       bar.appendChild(rateBtn);
       bar.appendChild(progEl);
       bar.appendChild(closeBtn);
@@ -1717,18 +1829,45 @@ if (resetBtn) {
     }
 
     function updateUi() {
-      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
-      if (isActive) btn.classList.add("is-active");
-      else btn.classList.remove("is-active");
+      var isNlUi = (lastDetectedBase || detectSpeechLang().base) === "nl";
+      // Never overwrite visible text inside #siteAudioBtn so Chrome Translate stays intact
+      btn.setAttribute("aria-pressed", (isActive && !isPaused) ? "true" : "false");
+      btn.classList.toggle("is-active", !!isActive);
+      btn.classList.toggle("is-paused", !!(isActive && isPaused));
       if (bar) bar.hidden = !isActive;
       document.documentElement.classList.toggle("audio-bar-open", !!isActive);
+      syncClickModeClass();
       if (progEl && queue.length) {
         progEl.textContent = Math.min(idx + 1, queue.length) + " / " + queue.length;
       }
       if (prevBtn) prevBtn.disabled = idx <= 0;
       if (nextBtn) nextBtn.disabled = idx >= queue.length - 1;
-      if (playBtn) playBtn.textContent = isPaused ? "\u25B6" : "\u23EF";
+      if (playBtn) {
+        playBtn.textContent = isPaused ? "\u25B6" : "\u23F8";
+        playBtn.setAttribute("aria-label", isPaused ? (isNlUi ? "Hervatten" : "Resume") : (isNlUi ? "Pauzeren" : "Pause"));
+      }
+      if (clickReadBtn) {
+        clickReadBtn.setAttribute("aria-pressed", clickToRead ? "true" : "false");
+        clickReadBtn.classList.toggle("is-on", !!clickToRead);
+      }
       if (rateBtn) rateBtn.textContent = currentRate + "x";
+    }
+
+    function resolveLiveSpokenSegment(seg) {
+      var liveRaw = extractLiveRawForSegment(seg);
+      var langInfo = detectSpokenLang(liveRaw);
+      var norm = normalizeForSpeech(liveRaw, langInfo.base);
+      if (!norm) {
+        return { text: seg.text || "", langInfo: langInfo };
+      }
+      if (seg.partCount && seg.partCount > 1) {
+        var chunks = splitTextToStrings(norm);
+        if (chunks.length) {
+          var chosen = chunks[Math.min(seg.partIdx || 0, chunks.length - 1)];
+          return { text: chosen, langInfo: langInfo };
+        }
+      }
+      return { text: norm, langInfo: langInfo };
     }
 
     function speakCurrent() {
@@ -1739,14 +1878,20 @@ if (resetBtn) {
       }
       var seg = queue[idx];
       var myToken = ++speakToken;
+      var resolved = resolveLiveSpokenSegment(seg);
       updateUi();
       applyHighlight(seg.el);
 
-      var langInfo = detectSpeechLang();
-      var utt = new window.SpeechSynthesisUtterance(seg.text);
-      utt.lang = langInfo.bcp47;
+      if (!resolved.text) {
+        idx += 1;
+        speakCurrent();
+        return;
+      }
+
+      var utt = new window.SpeechSynthesisUtterance(resolved.text);
+      utt.lang = resolved.langInfo.bcp47;
       utt.rate = currentRate;
-      var v = pickVoice(langInfo);
+      var v = pickVoice(resolved.langInfo);
       if (v) utt.voice = v;
 
       utt.onend = function () {
@@ -1768,7 +1913,7 @@ if (resetBtn) {
       synth.speak(utt);
     }
 
-    function startReading() {
+    function startReading(startIdx) {
       window.dispatchEvent(new CustomEvent("site:stopLocalAudio"));
       speakToken += 1;
       clearPauseTimer();
@@ -1776,11 +1921,23 @@ if (resetBtn) {
       synth.cancel();
       queue = buildStoryQueue();
       if (!queue.length) return;
-      idx = 0;
+      idx = (typeof startIdx === "number" && startIdx >= 0 && startIdx < queue.length) ? startIdx : 0;
       isActive = true;
       isPaused = false;
+      applyClickableMarkers();
       ensureBar();
       updateUi();
+      speakCurrent();
+    }
+
+    function jumpToSegment(targetIdx) {
+      if (!isActive || !queue.length) return;
+      var target = Math.max(0, Math.min(queue.length - 1, targetIdx));
+      speakToken += 1;
+      clearPauseTimer();
+      synth.cancel();
+      idx = target;
+      isPaused = false;
       speakCurrent();
     }
 
@@ -1799,21 +1956,20 @@ if (resetBtn) {
       }
     }
 
+    // Reliable segment-based pause/resume (never calls broken speechSynthesis.pause()/resume())
     function togglePause() {
       if (!isActive) return;
       if (isPaused) {
         isPaused = false;
-        if (synth.paused) {
-          synth.resume();
-        } else {
-          speakCurrent();
-        }
+        updateUi();
+        speakCurrent();
       } else {
         isPaused = true;
+        speakToken += 1;
         clearPauseTimer();
-        synth.pause();
+        synth.cancel();
+        updateUi();
       }
-      updateUi();
     }
 
     function cycleRate() {
@@ -1834,6 +1990,7 @@ if (resetBtn) {
       speakToken += 1;
       clearPauseTimer();
       clearHighlight();
+      clearClickableMarkers();
       isActive = false;
       isPaused = false;
       synth.cancel();
@@ -1845,20 +2002,39 @@ if (resetBtn) {
     }
 
     btn.addEventListener("click", function () {
-      if (!isActive) startReading();
+      if (!isActive) startReading(0);
       else togglePause();
+    });
+
+    // Click-to-Read delegated handler inside <main>
+    document.addEventListener("click", function (ev) {
+      if (!isActive || !clickToRead) return;
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      if (t.closest("#siteAudioBar, header.site-topbar")) return;
+      var mainEl = document.querySelector("main") || document.body;
+      if (!mainEl.contains(t)) return;
+      if (t.closest(INTERACTIVE_IGNORE_SELECTOR)) return;
+
+      var clickable = t.closest(".tts-clickable[data-tts-idx]");
+      if (!clickable) return;
+      var targetIdx = parseInt(clickable.getAttribute("data-tts-idx"), 10);
+      if (isNaN(targetIdx)) return;
+      ev.preventDefault();
+      jumpToSegment(targetIdx);
     });
 
     window.addEventListener("site:stopGlobalAudio", function () {
       if (isActive) stopReading();
     });
+
     window.addEventListener("site:storyChanged", function () {
       if (!isActive) return;
       var wasPlaying = !isPaused;
       stopReading();
       if (wasPlaying) {
         window.setTimeout(function () {
-          startReading();
+          startReading(0);
         }, 90);
       }
     });
@@ -2294,7 +2470,7 @@ if (resetBtn) {
       if (nextBtn) nextBtn.disabled = page >= totalPages;
 
       if (slice.length === 0) {
-        root.innerHTML = '<p class="muted">Geen stukken gevonden met de huidige selectie. Probeer "Alle 1.032 stukken" of schakel profielbeperking tijdelijk uit.</p>';
+        root.innerHTML = '<p class="muted">Geen stukken gevonden met de huidige selectie. Probeer "Alle 1.000+ stukken" of schakel profielbeperking tijdelijk uit.</p>';
         return;
       }
 
