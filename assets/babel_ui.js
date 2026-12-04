@@ -1,8 +1,8 @@
 /*
- * babel_ui.js — V13 Visual 8-Scale Explorer ('Eight Scales, One Mechanism')
+ * babel_ui.js — V13 Visual 8-Scale Explorer ('Eight Zoom Levels, One Mechanism')
  * 100% EN single-source architecture, tiers.length === 8 (#scale-1..#scale-8),
  * centred Flag & SVG Zoom Lightbox (#babelPopupModal) on EVERY image & diagram,
- * Scale 4 split titles, Scale 5 Schengen+DAC, Scale 6 Microstates, Scale 7 Outer Ring,
+ * Scale 4 split titles, Zoom Level 5 Schengen+DAC, Zoom Level 6 Microstates, Scale 7 Outer Ring,
  * Scale 8 Simple Human Conclusion + 8-Scale Reveal, WCAG AAA.
  */
 (function () {
@@ -72,19 +72,19 @@
   }
 
   var UI = {
-    zoomAria: "Zoom controller across 8 scales",
+    zoomAria: "Zoom controller across 8 zoom levels",
     zoomIn: "− Zoom in",
     zoomOut: "+ Zoom out",
-    prevTier: "← Previous scale",
-    nextTier: "Next scale →",
+    prevTier: "← Previous zoom level",
+    nextTier: "Next zoom level →",
     distanceLabel: "Distance",
     escModeSerial: "Serial (EITHER / OR)",
     escModeClimax: "Conclusion · Two Ways to Live",
-    paradoxEyebrow: "The BOTH/AND Paradox at this scale",
+    paradoxEyebrow: "The BOTH/AND Paradox at this zoom level",
     ofOfTitle: "EITHER / OR — The screen locks",
     enEnTitle: "BOTH / AND — Real life gets stuck",
     bodyTollLabel: "The toll on body, time, and family",
-    examplesTitle: "Top 5 everyday examples at this scale (click + for details)",
+    examplesTitle: "Top 5 everyday examples at this zoom level (click + for details)",
     readMorePrefix: "Historical context",
     readMoreHint: "Timeline and milestones",
     localPatternsTitle: "What this is called at this distance",
@@ -94,12 +94,12 @@
     pickerLabel: "The Settler Side (roots & home)",
     hunterLabel: "The Mover Side (movement & switching)",
     humanLabel: "The Human Behind the Machine",
-    revealEyebrow: "Eight Scales Synthesis · Scale 8",
-    revealTitle: "All 8 scales stacked together: six recurring patterns",
-    revealLead: "For seven scales you saw a different world with its own working terms and units. Click below to overlay all eight scales and uncover how the exact same six rules recur everywhere.",
+    revealEyebrow: "Eight Zoom Levels Synthesis · Scale 8",
+    revealTitle: "All 8 zoom levels stacked together: six recurring patterns",
+    revealLead: "For seven scales you saw a different world with its own working terms and units. Click below to overlay all eight zoom levels and uncover how the exact same six rules recur everywhere.",
     dropMaskOpen: "Hide the 8-scale comparison",
-    dropMaskClosed: "Overlay all 8 scales: uncover the 6 universal patterns",
-    revealCascadeTitle: "Same mechanism across all 8 scales",
+    dropMaskClosed: "Overlay all 8 zoom levels: uncover the 6 universal patterns",
+    revealCascadeTitle: "Same mechanism across all 8 zoom levels",
     revealGoTier: "Open Scale",
     patternMech: "Mechanism",
     patternEveryday: "In everyday life",
@@ -184,7 +184,7 @@
     t8SerialFail: "Where serial (EITHER/OR) breaks down",
     t8ParallelOut: "The parallel way forward (BOTH/AND)",
     t8TowerEyebrow: "Full 8-Scale Cross-Section",
-    t8TowerTitle: "All 8 scales in one cross-section (click any floor to jump, or tap frame to enlarge ⤢)",
+    t8TowerTitle: "All 8 zoom levels in one cross-section (click any floor to jump, or tap frame to enlarge ⤢)",
     t8TowerAxis: "Zooming out from 0 m to Full 8-Scale View ↑",
     hashPrefix: "scale-"
   };
@@ -1075,7 +1075,7 @@ function openDoubleParadoxModal(cardIdx, triggerEl) {
     return (
       '<section class="babel-t6-fp-wrap" aria-label="' + esc(fp.title || "Four-Pillar Comparison") + '">' +
         '<div class="babel-t6-fp-head">' +
-          '<span class="eyebrow">' + esc(fp.eyebrow || "Same 4 Pillars as Scale 5") + '</span>' +
+          '<span class="eyebrow">' + esc(fp.eyebrow || "Same 4 Pillars as Zoom Level 5") + '</span>' +
           '<h4>' + esc(fp.title || "") + '</h4>' +
           (fp.intro ? '<p class="babel-t6-fp-intro">' + esc(fp.intro) + '</p>' : "") +
         '</div>' +
@@ -1475,7 +1475,7 @@ function renderTier6Stage(tier) {
         '<div class="babel-t8-exit-head">' +
           '<span class="eyebrow">Theory to Practice</span>' +
           '<h3>Explore the Evidence in Practice</h3>' +
-          '<p>Move directly from the eight-scale pattern into the concrete 2030 blueprint, the European hotspot map, or the documented Netherlands–Belgium case file.</p>' +
+          '<p>Move directly from the eight-level pattern into the concrete 2030 blueprint, the European hotspot map, or the documented Netherlands–Belgium case file.</p>' +
         '</div>' +
         '<div class="babel-t8-exit-grid">' +
           '<a class="babel-t8-exit-card" href="proposal.html">' +
@@ -1484,7 +1484,7 @@ function renderTier6Stage(tier) {
             '<p>Three legally feasible 2030 building blocks that plug onto national systems without dismantling domestic welfare homes.</p>' +
           '</a>' +
           '<a class="babel-t8-exit-card" href="countries.html">' +
-            '<span class="babel-t8-exit-tag">Deepens Scales 4 to 7</span>' +
+            '<span class="babel-t8-exit-tag">Deepens Zoom Levels 4 to 7</span>' +
             '<strong>EU-27 Hotspots (Map) &#8594;</strong>' +
             '<p>Interactive European vector map showing ten live cross-border commuter corridors and national financing families.</p>' +
           '</a>' +
@@ -1771,7 +1771,7 @@ function renderTier6Stage(tier) {
         renderDoubleParadoxSection(tier.nest_atlas.double_paradox)
       ));
     }
-    // Scale 5: Interactive EU-27 Zones Map + Human Life vs Material & Fiscal Flows
+    // Zoom Level 5: Interactive EU-27 Zones Map + Human Life vs Material & Fiscal Flows
     if (tier.id === 5 && tier.internal_zones) {
       parts.push(renderTier5ZonesMap(tier));
     }
@@ -1785,7 +1785,7 @@ function renderTier6Stage(tier) {
         renderTier5VsTable(tier)
       ));
     }
-    // Scale 6: Historical Bridge + Mutual Blind Spot, 4-Pillar Table, Cultural Contrast, Transatlantic Friction, Microstates
+    // Zoom Level 6: Historical Bridge + Mutual Blind Spot, 4-Pillar Table, Cultural Contrast, Transatlantic Friction, Microstates
     if (tier.id === 6 && tier.us_vs_eu_deep) {
       var deep = tier.us_vs_eu_deep;
       var asym = deep.asymmetry || {};
@@ -2006,7 +2006,7 @@ function renderTier6Stage(tier) {
       (state.tierIdx === (TOTAL_SCALES - 1)
         ? '<div class="babel-collapsibles-stack" style="margin-top:1.25rem;">' +
             renderCollapsible(
-              "Six Recurring Patterns Across All 8 Scales",
+              "Six Recurring Patterns Across All 8 Zoom Levels",
               "Inspect the six structural mechanisms that repeat from 0 metres to 10,000 kilometres.",
               renderBabelReveal()
             ) +

@@ -7899,3 +7899,88 @@ html.audio-bar-open .back-to-top-btn {
   bottom: 5.5rem;
 }
 /* === END V23 P0 AUDIT FIXES === */
+
+/* === V23 P1 BLOCK 1: DIRECT NL/EN SWITCH, METHOD NOTE & PRACTICE MAP CALLOUT === */
+.lang-switch-btn {
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  min-width: 38px;
+  justify-content: center;
+}
+.method-note {
+  margin: 0.9rem 0 1.25rem;
+  padding: 0.85rem 1.05rem;
+  border-left: 3px solid var(--au-accent, #2563eb);
+  background: var(--au-surface-alt, rgba(37, 99, 235, 0.06));
+  border-radius: 0 8px 8px 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+.method-note strong {
+  color: var(--au-text);
+}
+.practice-map-strip {
+  margin: 1rem 0 1.25rem;
+  padding: 0.95rem 1.1rem;
+  border: 1.5px solid var(--au-accent, #2563eb);
+  border-radius: 10px;
+  background: var(--au-surface-alt, rgba(37, 99, 235, 0.06));
+}
+.practice-map-strip h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.04rem;
+}
+.practice-map-strip p {
+  margin: 0 0 0.65rem;
+  font-size: 0.94rem;
+}
+.practice-map-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+@media (max-width: 640px) {
+  .lang-switch-btn {
+    padding: 0.25rem 0.45rem;
+    font-size: 0.82rem;
+  }
+}
+/* === END V23 P1 BLOCK 1 === */
+
+/* === V23 P1 BLOCK 2: MOBILE TAP TARGETS >= 44PX & SECTOR ASYMMETRY NOTE === */
+.sector-asymmetry-box {
+  margin: 0.35rem 0 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border-left: 3px solid var(--au-accent, #2563eb);
+  background: var(--au-surface-alt, rgba(37, 99, 235, 0.06));
+  border-radius: 0 8px 8px 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.audio-btn.is-playing {
+  border-color: var(--au-accent, #2563eb);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+}
+@media (max-width: 768px) {
+  .audio-btn,
+  .pill-btn,
+  .ctrl-btn,
+  .lang-switch-btn,
+  .nl-step-link,
+  .nl-step-adj,
+  .flag-toggle-btn,
+  .map-toggle-btn,
+  .hotspot-pill,
+  .babel-nav-btn,
+  .d0-fb-chip {
+    min-height: 44px;
+    min-width: 44px;
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+  .pagination-bar .pill-btn {
+    padding: 0.45rem 0.75rem;
+  }
+}
+/* === END V23 P1 BLOCK 2 === */

@@ -1,11 +1,11 @@
 /* ============================================================================
- * babel_data.js — SANDBOX V14 (EN, 8 Scales, CBS NL, Statbel BE & Double Paradox)
+ * babel_data.js — SANDBOX V14 (EN, 8 Zoom Levels, CBS NL, Statbel BE & Double Paradox)
  * ============================================================================ */
 window.BABEL_DATA = {
   "en": {
     "lang": "en",
     "version": "v13",
-    "title": "Eight Scales, One Mechanism",
+    "title": "Eight Zoom Levels, One Mechanism",
     "subtitle": "Zoom out step by step across eight distances to see why the same human pattern keeps returning under different names.",
     "intro": "Standing right up against a wall only shows a single brick. Only as you step back pace by pace — from zero metres on the daily workfloor to above the rooftops, national tax and care silos, Europe's outer ring, and the human conclusion — do you see why the exact same friction keeps returning under different names.",
     "zoom_instruction": "Step back distance by distance (Scale 1 to 8) and uncover on the final scale how all eight collapse into one mechanism.",
@@ -146,8 +146,8 @@ window.BABEL_DATA = {
           "url": "../eu/proposal.html"
         },
         "signpost": {
-          "text": "Looking specifically for cross-border social security? Jump straight to Scale 5 or the 2030 Proposal — Scales 1–4 explain why the exact same mechanism repeats from a single desk up to whole regions.",
-          "scale5_label": "Jump to Scale 5 →",
+          "text": "Looking specifically for cross-border social security? Jump straight to Zoom Level 5 or the 2030 Proposal — Zoom Levels 1–4 explain why the exact same mechanism repeats from a single desk up to whole regions.",
+          "scale5_label": "Jump to Zoom Level 5 →",
           "proposal_label": "Open 2030 Proposal →"
         }
       },
@@ -734,7 +734,7 @@ window.BABEL_DATA = {
       {
         "id": 5,
         "zoom_distance": "100 km — The national facade & tax pipe",
-        "scale_label": "Scale 5 of 8 — National Silos, Schengen & The Tax Gap (100 km)",
+        "scale_label": "Zoom Level 5 of 8 — National Silos, Schengen & The Tax Gap (100 km)",
         "title": "The National Facade: Open Borders for the Wallet, Sealed Rooms for Care",
         "subtitle": "Open borders for earnings, sealed rooms for care and protection.",
         "visual_type": "sector_silos",
@@ -1362,7 +1362,7 @@ window.BABEL_DATA = {
       {
         "id": 6,
         "zoom_distance": "1,000 km — Continent & ocean",
-        "scale_label": "Scale 6 of 8 — US vs. EU-27, 5 Microstates & 14M+ Movers (1,000 km)",
+        "scale_label": "Zoom Level 6 of 8 — US vs. EU-27, 5 Microstates & 14M+ Movers (1,000 km)",
         "title": "Continent & Ocean: 50 States Under One Flag Versus 27 Homes Beside One Flag",
         "subtitle": "Two inverted systems — each built for one human profile and blind to the other.",
         "visual_type": "flags_us_vs_eu",
@@ -1576,7 +1576,7 @@ window.BABEL_DATA = {
             "body": "European peoples helped build the United States. Those who remained in Europe spent centuries weaving dense local communities and strong national welfare states built around staying rooted; the emigrants who crossed the Atlantic built a federation around movement, self-reliance, and a single open continental market."
           },
           "four_pillar_compare": {
-            "eyebrow": "Same 4 Pillars as Scale 5",
+            "eyebrow": "Same 4 Pillars as Zoom Level 5",
             "title": "Living in State A, Working in State B (US) vs. Member State A & Member State B (EU)",
             "intro": "How internal borders behave across the exact same four life pillars when a citizen lives in one jurisdiction and works in another.",
             "col_pillar": "Pillar",
@@ -2197,7 +2197,7 @@ window.BABEL_DATA = {
         "title": "10,000 km — Global Scale & Seven Practical Bridges",
         "subtitle": "From 193 United Nations countries back down to seven realistic steps.",
         "visual_type": "parallel_bridge",
-        "visual_caption": "All 8 scales stacked into one cross-section.",
+        "visual_caption": "All 8 zoom levels stacked into one cross-section.",
         "visual_scene": {
           "national_houses": "27 National Homes (100% preservation of own flag, laws, languages and traditions)",
           "parallel_track": "1 Narrow, Voluntary Parallel Track (EU-Nomad) exclusively for cross-border lives (A → B → C → D)",
@@ -2270,7 +2270,7 @@ window.BABEL_DATA = {
         "escalation_step": {
           "conflict_label": "The Conclusion — Two Ways to Live & One Parallel Track",
           "serial_rule": "Serial EITHER/OR forces rooted nests and mobile citizens to fight over one mould; parallel BOTH/AND lets both ways of life flourish side by side.",
-          "build_up_line": "With all eight scales in view, the penny drops: from the smallest work order to Europe's outer ring, the exact same mechanism repeats under different names."
+          "build_up_line": "With all eight zoom levels in view, the penny drops: from the smallest work order to Europe's outer ring, the exact same mechanism repeats under different names."
         },
         "summary": "From zero metres at a local counter to ten thousand kilometres across 193 United Nations countries, the exact same design habit repeats at every distance. Capital, supervision, and tax data move automatically across borders, while everyday healthcare, work history, and disability protection stall at invisible institutional walls. Unlocking that gap does not require erasing any national home — only a small, voluntary BOTH/AND hinge at each scale.",
         "everyday_examples": [
@@ -2522,13 +2522,13 @@ window.BABEL_DATA = {
               "short_action": "Recognise neighbouring regions mutually and give border info desks formal escalation power."
             },
             {
-              "scale": "Scale 5 · 100 km · National Silos",
+              "scale": "Zoom Level 5 · 100 km · National Silos",
               "title": "Citizen-Controlled Cross-Border Data at Fiscal Speed",
               "body": "Build automatic, citizen-controlled sharing of medical recognitions, insured work history, and disability status with binding legal deadlines — running at the exact same speed tax data already travels automatically today [8].",
               "short_action": "Share citizen-approved health and work records at the same speed as tax data."
             },
             {
-              "scale": "Scale 6 · 1,000 km · EU & Federal Level",
+              "scale": "Zoom Level 6 · 1,000 km · EU & Federal Level",
               "title": "Voluntary Parallel EU-Nomad Track & Reasoned-Reply Escalation",
               "body": "Create an optional twenty-eighth European coordination status (EU-Nomad) for mobile citizens alongside existing national systems, paired with a statutory duty to issue a reasoned reply within fixed deadlines and automatic administrative escalation alongside the European mediation network — preserving full national administrative law and judicial review [9].",
               "short_action": "Launch a voluntary EU-Nomad track backed by statutory reasoned-reply escalation."
@@ -2682,7 +2682,7 @@ window.BABEL_DATA = {
         "number": "01",
         "title": "The EITHER/OR Clamp Versus BOTH/AND Reality",
         "subtitle": "Same mechanism, different names: systems accept EITHER box A OR box B, but lock up when life is BOTH/AND.",
-        "mechanism": "Whether it is a job code on Scale 1, a work status on Scale 5, or two countries on Scale 6: forms demand one single box and reject any life that touches two at once.",
+        "mechanism": "Whether it is a job code on Scale 1, a work status on Zoom Level 5, or two countries on Zoom Level 6: forms demand one single box and reject any life that touches two at once.",
         "everyday_trace": "The teacher or nurse balancing screen rules and human care, or the worker combining two roles or two countries.",
         "audit_trace": "18+ months at zero income because a Dutch residence and a Belgian employment record mutually block each other."
       },

@@ -1059,6 +1059,7 @@ if (resetBtn) {
         if (!audioBtn) return;
         ev.preventDefault();
         ev.stopPropagation();
+        window.dispatchEvent(new CustomEvent("site:stopGlobalAudio"));
         playDiagramAudio(audioBtn);
       });
     }
@@ -1206,7 +1207,9 @@ if (resetBtn) {
     var ACRONYM_ALLOW = {
       EU: 1, UN: 1, US: 1, UK: 1, NL: 1, BE: 1, UWV: 1, SVB: 1, CM: 1,
       BKR: 1, ING: 1, AVG: 1, WIA: 1, WMO: 1, GGD: 1, ACM: 1, AP: 1,
-      VAT: 1, GDP: 1, ISO: 1, PDF: 1
+      VAT: 1, GDP: 1, ISO: 1, PDF: 1, CC: 1, BY: 1, PETI: 1, EC: 1,
+      EESSI: 1, DAC: 1, CRS: 1, RIZIV: 1, RSZ: 1, ICD: 1, ICF: 1,
+      GIP: 1, EURES: 1, KIFID: 1, AFM: 1
     };
 
     var SKIP_SELECTOR = [
@@ -1456,7 +1459,19 @@ if (resetBtn) {
       for (var i = 0; i < rm.length; i++) {
         if (rm[i].parentNode) rm[i].parentNode.removeChild(rm[i]);
       }
-      return (clone.textContent || "").replace(/\s+/g, " ").trim();
+      var parts = [];
+      (function collectText(n) {
+        if (!n) return;
+        if (n.nodeType === 3) {
+          var v = (n.nodeValue || "").replace(/\s+/g, " ");
+          if (v.trim()) parts.push(v.trim());
+          return;
+        }
+        if (n.nodeType === 1) {
+          for (var c = 0; c < n.childNodes.length; c++) collectText(n.childNodes[c]);
+        }
+      })(clone);
+      return parts.join(" ").replace(/\s+([,.;:!?\)])/g, "$1").replace(/\(\s+/g, "(").replace(/\s+/g, " ").trim();
     }
 
     function buildStoryQueue() {
@@ -1754,6 +1769,7 @@ if (resetBtn) {
     }
 
     function startReading() {
+      window.dispatchEvent(new CustomEvent("site:stopLocalAudio"));
       speakToken += 1;
       clearPauseTimer();
       clearHighlight();
@@ -1833,6 +1849,9 @@ if (resetBtn) {
       else togglePause();
     });
 
+    window.addEventListener("site:stopGlobalAudio", function () {
+      if (isActive) stopReading();
+    });
     window.addEventListener("site:storyChanged", function () {
       if (!isActive) return;
       var wasPlaying = !isPaused;
@@ -2105,6 +2124,7 @@ if (resetBtn) {
         const subParts = [];
         chap.subchapters.forEach(function (sub) {
           const orgHtmls = [];
+          const sectorAsymNotes = [];
           sub.orgs.forEach(function (org) {
             totalOrgs += 1;
             if (!chapVisible) return;
@@ -2114,6 +2134,10 @@ if (resetBtn) {
 
             shownOrgs += 1;
             const bodyBlocks = org.paragraphs.map(function (para) {
+              if (para.indexOf("Wettelijke termijnasymmetrie (burger vs. instelling):") === 0) {
+                if (sectorAsymNotes.indexOf(para) === -1) sectorAsymNotes.push(para);
+                return "";
+              }
               if (para.indexOf("__H4__:") === 0) {
                 return "<h4>" + escapeHtml(para.slice(7)) + "</h4>";
               }
@@ -2131,7 +2155,7 @@ if (resetBtn) {
               (org.role_strip ? '<div class="role-strip-box">' + escapeHtml(org.role_strip) + '</div>' : '') +
               bodyBlocks +
               '<p style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:0.8rem;">' +
-              '<a class="secondary-cta" href="feitenregister.html?org=' + encodeURIComponent(org.filter_key) + '&mode=all">Bekijk feiten van deze instantie →</a>' +
+              '<a class="secondary-cta" aria-label="Bekijk feiten voor ' + escapeHtml(org.name) + '" href="feitenregister.html?org=' + encodeURIComponent(org.filter_key) + '&mode=all">Bekijk feiten: ' + escapeHtml(org.name) + ' →</a>' +
               '<a class="example-crosslink" style="margin-top:0;" href="' + escapeHtml(org.solution_href) + '">' + escapeHtml(org.solution_label) + '</a>' +
               '</p>' +
               '</div>' +
@@ -2139,7 +2163,8 @@ if (resetBtn) {
             );
           });
           if (orgHtmls.length > 0) {
-            subParts.push('<h3 style="margin:1rem 0 0.55rem;">' + escapeHtml(sub.title) + '</h3>' + orgHtmls.join(""));
+            const asymHtml = sectorAsymNotes.length ? ('<div class="sector-asymmetry-box">' + sectorAsymNotes.map(function (n) { return '<p style="margin:0.2rem 0;">' + escapeHtml(n) + '</p>'; }).join('') + '</div>') : '';
+            subParts.push('<h3 style="margin:1rem 0 0.55rem;">' + escapeHtml(sub.title) + '</h3>' + asymHtml + orgHtmls.join(""));
           }
         });
 
