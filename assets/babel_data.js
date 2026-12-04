@@ -6,9 +6,9 @@ window.BABEL_DATA = {
     "lang": "en",
     "version": "v13",
     "title": "Eight Levels, One Mechanism",
-    "subtitle": "Zoom out step by step across eight distances to see why the same human pattern keeps returning under different names.",
-    "intro": "Standing right up against a wall only shows a single brick. Only as you step back pace by pace — from zero metres on the daily workfloor to above the rooftops, national tax and care silos, Europe's outer ring, and the human conclusion — do you see why the exact same friction keeps returning under different names.",
-    "zoom_instruction": "Step back distance by distance (Scale 1 to 8) and uncover on the final scale how all eight collapse into one mechanism.",
+    "subtitle": "Move outward step by step across eight distances to see why the same human pattern keeps returning under different names.",
+    "intro": "Standing right up against a wall only shows a single brick. Only as you move outward pace by pace — from zero metres on the daily workfloor to above the rooftops, national tax and care silos, Europe's outer ring, and the human conclusion — do you see why the exact same friction keeps returning under different names.",
+    "zoom_instruction": "Move outward distance by distance (Scale 1 to 8) and uncover on the final scale how all eight collapse into one mechanism.",
     "scale_badges": {
       "months": "18+ months",
       "interactions": "1,000+ interactions",
@@ -48,7 +48,7 @@ window.BABEL_DATA = {
           "serial_rule": "EITHER you fit my fixed task code, OR your request does not belong at this desk — never both.",
           "build_up_line": "At zero metres, friction starts as an everyday workfloor clash between living craftsmanship and an imposed checklist."
         },
-        "summary": "Here you stand with your nose pressed right against the brick wall. Every day you see the exact same bricks and mortar joints, so close that you do not even notice an entire building rises around you. It works just like coffee: anyone who drinks the exact same brand and roast every morning eventually stops tasting it, until someone pours a different cup. At zero metres the wall disappears from view and every local checklist feels like the only normal way to work.",
+        "summary": "Here you stand at zero metres, right inside one organisation. An administrative border does not begin at a national frontier: it starts right here between internal departments and fixed task checklists. Two teams looking at the same real-world situation each view it through their own flat lens, so a single human need can look like two completely unrelated tickets.",
         "everyday_examples": [
           {
             "tag": "Primary Education · EU",
@@ -88,7 +88,7 @@ window.BABEL_DATA = {
         ],
         "en_en_paradox": {
           "either_or_rule": "Looking closely at only one task list or screen rule makes every case look simple, because the person on the other side of the desk is reduced to a single code.",
-          "both_and_reality": "Stepping back reveals that real work always combines clear rules with human judgment, because the person across the desk brings a living situation that never fits into one checkbox.",
+          "both_and_reality": "Looking from a wider distance reveals that real work always combines clear rules with human judgment, because the person across the desk brings a living situation that never fits into one checkbox.",
           "body_toll": "When professionals are measured solely on rigid screen codes, the collision causes daily exhaustion, quiet frustration, and growing staff turnover on both sides of the counter."
         },
         "local_patterns": [
@@ -148,7 +148,7 @@ window.BABEL_DATA = {
         "id": 2,
         "zoom_distance": "5 m — Cracks around the house",
         "scale_label": "Level 2 of 8: Household & Split Service Desks (5 m)",
-        "title": "A Few Steps Back: The Seam Between Two Separate Wall Sections",
+        "title": "Five Metres Outward: The Seam Between Two Separate Wall Sections",
         "subtitle": "Two tidy desks meet and leave a household stuck between.",
         "visual_type": "pingpong_tickets",
         "visual_caption": "Two-desk ticket ping-pong around one household.",
@@ -173,9 +173,9 @@ window.BABEL_DATA = {
         "escalation_step": {
           "conflict_label": "Neighbour & Desk Clash",
           "serial_rule": "EITHER it falls inside our partial contract, OR you must call the other desk — never together on one ticket.",
-          "build_up_line": "Five metres back, the same drive for strict demarcation turns into a clash between two organisations blocking each other serially around one household."
+          "build_up_line": "At a distance of five metres, the same drive for strict demarcation turns into a clash between two organisations blocking each other serially around one household."
         },
-        "summary": "You take a few steps back to five metres. Now you are no longer looking at a single brick, but seeing the vertical crack between two separate wall sections standing right next to each other around an ordinary house. Both wall sections look tidy and well-regulated from the inside, yet right along the seam between them nothing connects.",
+        "summary": "Move outward to a distance of five metres along the same street inside a single country. Even for households that never cross a national border, internal task lines between neighbouring desks, utility providers, and service chains split one daily issue into closed tickets where each office points politely to the desk next door.",
         "everyday_examples": [
           {
             "tag": "Home Fibre & Telecom · EU",
@@ -215,7 +215,7 @@ window.BABEL_DATA = {
         ],
         "en_en_paradox": {
           "either_or_rule": "Looking only inside one office or customer ticket makes it easy to close a file and point to the neighbouring desk, without seeing how the chain breaks for the household waiting outside.",
-          "both_and_reality": "Stepping back shows that daily life depends on delivery, billing, care, and administration moving together, so one closed ticket never solves a shared handoff.",
+          "both_and_reality": "Looking from a wider distance shows that daily life depends on delivery, billing, care, and administration moving together, so one closed ticket never solves a shared handoff.",
           "body_toll": "Households lose hours in telephone queues and repeated proof uploads, watching solvable everyday matters turn into growing stress at the kitchen table."
         },
         "local_patterns": [
@@ -274,7 +274,7 @@ window.BABEL_DATA = {
       {
         "id": 3,
         "zoom_distance": "50 m — Across the village square",
-        "scale_label": "Level 3 of 8: Village, Yard & Municipality (50 m)",
+        "scale_label": "Level 3 of 8: Neighbouring Municipalities (5 km)",
         "title": "Across the Village Square: Fences Around Yard and Municipality",
         "subtitle": "Where local belonging turns into a quiet boundary line.",
         "visual_type": "village_fences",
@@ -304,7 +304,7 @@ window.BABEL_DATA = {
           "serial_rule": "EITHER you fit inside our yard and our municipal border, OR the gate stays shut — never in between.",
           "build_up_line": "At fifty metres, the same territorial instinct fences off entire parcels, village families, and municipal departments against one another."
         },
-        "summary": "You walk further back to fifty metres until you can look across the entire village square. Now you no longer see just the seam around a single house, but how walls enclose whole yards, streets, and municipalities between inside and outside. Whatever fits the local circle receives support; anyone who steps across the municipal line or deviates from the local template finds the gate closed.",
+        "summary": "Move outward across two neighbouring municipalities within the same country, just five kilometres apart. Under a national framework law, central government sets the general duty of care or support, while Municipality A and Municipality B each set their own local rules, thresholds, eligibility checks, and contracted providers for local social support, medical aids, special transport, or fee waivers. A resident who moves five kilometres to the neighbouring town can lose active support or face a fresh assessment under different local standards.",
         "everyday_examples": [
           {
             "tag": "Local Community & Boundaries",
@@ -344,7 +344,7 @@ window.BABEL_DATA = {
         ],
         "en_en_paradox": {
           "either_or_rule": "Looking only at a standard municipal form or one local boundary line cuts straight through the middle of a community, treating neighbours who live across a line as outsiders.",
-          "both_and_reality": "Stepping back makes the shared centre visible, where local residents, families, care networks, and commuters depend on both sides of the boundary every single day.",
+          "both_and_reality": "Looking from a wider distance makes the shared centre visible, where local residents, families, care networks, and commuters depend on both sides of the boundary every single day.",
           "body_toll": "Vulnerable residents become isolated, family care is delayed, and local volunteers burn out when rigid boundaries split one living community in two."
         },
         "local_patterns": [
@@ -403,7 +403,7 @@ window.BABEL_DATA = {
       {
         "id": 4,
         "zoom_distance": "5 km — Above the landscape of nests",
-        "scale_label": "Level 4 of 8: Provinces, Regions, Languages & Enclaves (5 km)",
+        "scale_label": "Level 4 of 8: Provinces, Regions & Internal Borders (30 to 50 km)",
         "title": "Above the Rooftops: Distinct Regional Nests Under One National Flag",
         "subtitle": "Distinct provinces and regions cooperating under one national roof.",
         "visual_type": "language_bridge",
@@ -592,7 +592,7 @@ window.BABEL_DATA = {
           "serial_rule": "EITHER you belong to one administrative nest, OR to the other — never across the regional, language, or enclave boundary.",
           "build_up_line": "At five kilometres up, local pride appears as a dense mosaic of provinces, regions, language laws, and enclaves — each united under its national flag, yet clashing along internal seams."
         },
-        "summary": "Now you rise five kilometres above the rooftops. From this altitude you see how dozens of distinct regional nests — 12 provinces in the Netherlands and 3 Regions, 3 Communities, and 10 provinces in Belgium — each guard their own history, dialect, and governance, yet decided centuries ago to cooperate under one national flag. For residents who move across those regional and linguistic seams for work, care, or family, however, the rules shift every few kilometres.",
+        "summary": "Now rise above the rooftops across a thirty to fifty kilometre region. Even inside one passport and one national tax system, internal provincial, regional, and federal-state borders create different care budgets, schooling rules, and waiting times. Across the Netherlands (12 provinces) and Belgium (3 Regions, 3 Communities, and 10 provinces), daily life moves in a natural circle while internal administrative lines divide that circle into separate squares.",
         "everyday_examples": [
           {
             "tag": "The Netherlands · 1579 Union",
@@ -636,7 +636,7 @@ window.BABEL_DATA = {
         ],
         "en_en_paradox": {
           "either_or_rule": "Looking at only one provincial border or language line turns regional identity into a closed box, leaving anyone who works, studies, or receives care across that line outside the standard procedure.",
-          "both_and_reality": "Stepping back reveals living border basins where people naturally belong to their regional home while crossing provincial and language seams every day for work, hospital care, and family.",
+          "both_and_reality": "Looking from a wider distance reveals living border basins where people naturally belong to their regional home while crossing provincial and language seams every day for work, hospital care, and family.",
           "body_toll": "Families face recurring administrative friction, locked digital portals, and the constant burden of proving their existence just a few kilometres from home."
         },
         "local_patterns": [
@@ -744,7 +744,7 @@ window.BABEL_DATA = {
           "serial_rule": "EITHER your file fits the rules of our national compartment, OR the room next door locks — never one shared reality.",
           "build_up_line": "At one hundred kilometres, the same compartmentalised logic collides across major national ministries and sectors that all index the same personal ID."
         },
-        "summary": "Step back to one hundred kilometres until the full national system fills the view. Inside the twenty-seven Member States of the European Union, internal border posts disappeared across twenty-five Schengen countries so goods and workers can cross freely to earn [5]. Meanwhile, automatic European tax-reporting rules send payroll, banking, property, and pension data straight to national tax offices — the tax authority always knows what was earned [3]. Yet behind that same national border, healthcare, sickness, disability, and social protection remain locked inside twenty-seven separate administrative rooms [1].",
+        "summary": "Move outward to a distance of one hundred kilometres until the full national system comes into view. Inside the twenty-seven Member States of the European Union, internal border posts disappeared across twenty-five Schengen countries so goods and workers can cross freely to earn [5]. Meanwhile, automatic European tax-reporting rules send payroll, banking, property, and pension data straight to national tax offices — the tax authority always knows what was earned [3]. Yet behind that same national border, healthcare, sickness, disability, and social protection remain locked inside twenty-seven separate administrative rooms [1].",
         "everyday_examples": [
           {
             "tag": "Automatic Tax vs. Manual Benefit (automatic European tax-reporting rules [3])",
@@ -785,7 +785,7 @@ window.BABEL_DATA = {
         ],
         "en_en_paradox": {
           "either_or_rule": "Looking from inside one national ministry lets tax offices share data automatically across borders while social security and health funds seal their screens behind national silos.",
-          "both_and_reality": "Stepping back shows that the same person is simultaneously a taxpayer, a patient, an employee, and a parent, so income collection and social protection must move at the same speed.",
+          "both_and_reality": "Looking from a wider distance shows that the same person is simultaneously a taxpayer, a patient, an employee, and a parent, so income collection and social protection must move at the same speed.",
           "body_toll": "When national silos disconnect during illness or incapacity, families endure prolonged administrative stress, delayed care, and mounting financial pressure during months of silence."
         },
         "local_patterns": [
@@ -1686,7 +1686,7 @@ window.BABEL_DATA = {
         ],
         "en_en_paradox": {
           "either_or_rule": "Looking at European social protection through a single national lens treats crossing an internal border as leaving the safety net behind, even after decades of full contributions.",
-          "both_and_reality": "Stepping back shows how twenty-seven autonomous nations can keep their own flags, languages, and welfare laws while adding one shared bridge for citizens who work and live across a border.",
+          "both_and_reality": "Looking from a wider distance shows how twenty-seven autonomous nations can keep their own flags, languages, and welfare laws while adding one shared bridge for citizens who work and live across a border.",
           "body_toll": "Without that bridge, families who paid full contributions for decades can suddenly fall to zero replacement income right on the threshold between two prosperous European welfare states."
         },
         "local_patterns": [
@@ -1911,7 +1911,7 @@ window.BABEL_DATA = {
           "serial_rule": "EITHER a state sits 100% inside every uniform box, OR mobile workers hit treaty seams between EEA, bilateral, euro, and opt-out rings.",
           "build_up_line": "At 2,500 kilometres, Europe is not one uniform super-state, but concentric rings of neighbours who want friendship and trade while guarding their own identity."
         },
-        "summary": "Step back to 2,500 kilometres and Europe's outer ring comes into view. Around the twenty-seven Member States sit close European neighbours outside the European Union — Norway, Iceland, Liechtenstein, Switzerland, the United Kingdom, Montenegro, Kosovo, and five European microstates. Each links to the European single market, Schengen, or the euro through separate treaties while guarding its own institutions and currency [1]. For citizens working across those external seams, separate treaty frameworks create sudden gaps in healthcare, pensions, and residency rights.",
+        "summary": "Move outward to a distance of 2,500 kilometres until Europe's outer ring comes into view. Around the twenty-seven Member States sit close European neighbours outside the European Union — Norway, Iceland, Liechtenstein, Switzerland, the United Kingdom, Montenegro, Kosovo, and five European microstates. Each links to the European single market, Schengen, or the euro through separate treaties while guarding its own institutions and currency [1]. For citizens working across those external seams, separate treaty frameworks create sudden gaps in healthcare, pensions, and residency rights.",
         "everyday_examples": [
           {
             "tag": "Switzerland · 120+ Bilateral Accords",
@@ -1951,7 +1951,7 @@ window.BABEL_DATA = {
         ],
         "en_en_paradox": {
           "either_or_rule": "Looking strictly at treaty membership draws a sharp wall at the outer border, ignoring that millions of commuters and families live and work daily across neighbouring agreements.",
-          "both_and_reality": "Stepping back shows that the European Economic Area, Switzerland, the United Kingdom, and European microstates are deeply intertwined with daily cross-border work, care, and family life.",
+          "both_and_reality": "Looking from a wider distance shows that the European Economic Area, Switzerland, the United Kingdom, and European microstates are deeply intertwined with daily cross-border work, care, and family life.",
           "body_toll": "Cross-border workers and families along these neighbouring corridors get caught between overlapping rules, facing sudden drops in healthcare, pensions, and legal certainty."
         },
         "local_patterns": [
@@ -2295,7 +2295,7 @@ window.BABEL_DATA = {
         ],
         "en_en_paradox": {
           "either_or_rule": "Looking at the debate from only one extreme forces a false choice between closing every national border behind sealed walls or erasing local identity into one uniform system.",
-          "both_and_reality": "Stepping back shows a calmer practical path: twenty-seven sovereign homes keep their own laws and languages while one voluntary parallel bridge protects mobile citizens across borders.",
+          "both_and_reality": "Looking from a wider distance shows a calmer practical path: twenty-seven sovereign homes keep their own laws and languages while one voluntary parallel bridge protects mobile citizens across borders.",
           "body_toll": "Without that shared bridge, settled citizens grow distrustful of distant institutions while cross-border families pay the physical, mental, and financial price of an unfinished architecture."
         },
         "local_patterns": [

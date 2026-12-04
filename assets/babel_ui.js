@@ -82,7 +82,7 @@
     escModeClimax: "Conclusion: Two Ways to Live",
     paradoxEyebrow: "From One Angle to Both Sides",
     ofOfTitle: "1. Looking at only one side",
-    enEnTitle: "2. Stepping back to see both sides",
+    enEnTitle: "2. Looking from a wider distance to see both sides",
     bodyTollLabel: "3. The direct toll on body, mind, and family",
     examplesTitle: "Top 5 everyday examples at this level (click + for details)",
     readMorePrefix: "Historical context",
@@ -185,7 +185,7 @@
     t8ParallelOut: "The parallel way forward (BOTH/AND)",
     t8TowerEyebrow: "Full 8-Scale Cross-Section",
     t8TowerTitle: "All 8 levels in one cross-section (click any floor to jump, or tap frame to enlarge ⤢)",
-    t8TowerAxis: "Stepping back from 0 m to Full 8-Level View ↑",
+    t8TowerAxis: "Moving outward from 0 m to Full 8-Level View ↑",
     hashPrefix: "scale-"
   };
 
@@ -228,7 +228,17 @@
   }
 
   function escProse(str) {
-    return esc(str).replace(/\[(\d+)\]/g, '<sup class="babel-fn-ref" aria-hidden="true">[$1]</sup>');
+    return esc(str).replace(/\[(\d+)\]/g, '<sup class="babel-fn-ref" data-tts-skip="true"><button type="button" class="fn-trigger" data-fn-ref="$1" aria-expanded="false" aria-label="Footnote $1">[$1]</button></sup>');
+  }
+
+  function renderLocalFootnotesStrip(tier) {
+    var fns = tier && Array.isArray(tier.footnotes) ? tier.footnotes : [];
+    if (!fns.length) return "";
+    var items = fns.map(function (fn) {
+      var shortLabel = (fn.code || fn.text || "").slice(0, 62);
+      return '<button type="button" class="fn-trigger section-fn-item" data-fn-ref="' + esc(fn.ref) + '" aria-expanded="false" aria-label="Footnote ' + esc(fn.ref) + ': ' + esc(shortLabel) + '"><strong>[' + esc(fn.ref) + ']</strong> ' + esc(shortLabel) + '</button>';
+    }).join("");
+    return '<div class="section-footnotes-strip" data-tts-skip="true" role="note" aria-label="Footnotes for this level"><span class="section-fn-label">Sources:</span>' + items + '</div>';
   }
 
   function renderZoneCollisions(zc) {
@@ -696,6 +706,88 @@
     );
   }
 
+  function renderTier1ProjectionCard() {
+    var projSvg =
+      '<svg class="babel-stage-svg" id="babelMechL1Svg" viewBox="0 0 640 210" role="img" aria-label="2D versus 3D perspective projection diagram">' +
+        '<rect x="12" y="12" width="616" height="186" rx="12" class="bsvg-panel"/>' +
+        '<rect x="30" y="38" width="132" height="124" rx="8" class="bsvg-box"/>' +
+        '<circle cx="96" cy="96" r="34" class="bsvg-proj-shape"/>' +
+        '<text x="96" y="148" text-anchor="middle" class="bsvg-small">Circle (2D)</text>' +
+        '<text x="96" y="30" text-anchor="middle" class="bsvg-muted">View A</text>' +
+        '<line x1="162" y1="66" x2="268" y2="66" class="bsvg-proj-ray"/>' +
+        '<line x1="162" y1="128" x2="268" y2="128" class="bsvg-proj-ray"/>' +
+        '<ellipse cx="284" cy="97" rx="16" ry="32" class="bsvg-proj-cyl"/>' +
+        '<rect x="284" y="65" width="72" height="64" class="bsvg-proj-cyl"/>' +
+        '<ellipse cx="356" cy="97" rx="16" ry="32" class="bsvg-proj-cyl"/>' +
+        '<text x="320" y="152" text-anchor="middle" class="bsvg-title">3D Object</text>' +
+        '<line x1="372" y1="66" x2="478" y2="66" class="bsvg-proj-ray"/>' +
+        '<line x1="372" y1="128" x2="478" y2="128" class="bsvg-proj-ray"/>' +
+        '<rect x="478" y="38" width="132" height="124" rx="8" class="bsvg-box"/>' +
+        '<rect x="508" y="65" width="72" height="64" rx="3" class="bsvg-proj-shape"/>' +
+        '<text x="544" y="148" text-anchor="middle" class="bsvg-small">Rectangle (2D)</text>' +
+        '<text x="544" y="30" text-anchor="middle" class="bsvg-muted">View B</text>' +
+      '</svg>';
+    return (
+      '<div class="babel-mech-card" id="babelMechL1Card">' +
+        wrapZoomableSvg(projSvg, "2D Shadows vs. 3D Reality", "mech-l1-2d3d") +
+        '<p class="babel-mech-caption">One fixed angle sees only a flat 2D shadow, while combining both angles reveals the real 3D object.</p>' +
+      '</div>'
+    );
+  }
+
+  function renderTier3FrameworkCard() {
+    var fwSvg =
+      '<svg class="babel-stage-svg" id="babelMechL3Svg" viewBox="0 0 640 220" role="img" aria-label="National framework law above Municipality A and Municipality B">' +
+        '<rect x="12" y="12" width="616" height="196" rx="12" class="bsvg-panel"/>' +
+        '<rect x="32" y="26" width="576" height="38" rx="8" class="bsvg-box is-lit"/>' +
+        '<text x="320" y="50" text-anchor="middle" class="bsvg-title">National framework</text>' +
+        '<rect x="32" y="82" width="264" height="108" rx="10" class="bsvg-ok-flow"/>' +
+        '<text x="164" y="108" text-anchor="middle" class="bsvg-title">Municipality A</text>' +
+        '<text x="164" y="132" text-anchor="middle" class="bsvg-small">Active support</text>' +
+        '<text x="164" y="156" text-anchor="middle" class="bsvg-muted">Local rules A</text>' +
+        '<line x1="320" y1="76" x2="320" y2="194" class="bsvg-wall" stroke-dasharray="6 4"/>' +
+        '<rect x="344" y="82" width="264" height="108" rx="10" class="bsvg-stop-flow"/>' +
+        '<text x="476" y="108" text-anchor="middle" class="bsvg-title">Municipality B</text>' +
+        '<text x="476" y="132" text-anchor="middle" class="bsvg-small">New check / pause</text>' +
+        '<text x="476" y="156" text-anchor="middle" class="bsvg-muted">Local rules B</text>' +
+        '<line x1="244" y1="136" x2="392" y2="136" class="bsvg-arrow is-lit"/>' +
+        '<polygon points="398,136 386,130 386,142" class="bsvg-arrowhead"/>' +
+        '<circle cx="240" cy="136" r="7" class="bsvg-proj-cyl"/>' +
+        '<rect x="292" y="112" width="56" height="20" rx="6" class="bsvg-box"/>' +
+        '<text x="320" y="126" text-anchor="middle" class="bsvg-small">5 km</text>' +
+      '</svg>';
+    return (
+      '<div class="babel-mech-card" id="babelMechL3Card">' +
+        wrapZoomableSvg(fwSvg, "National Framework vs. Local Municipal Rules", "mech-l3-framework") +
+        '<p class="babel-mech-caption">One national framework sits above both towns, yet moving five kilometres from Municipality A to Municipality B can halt support under different local rules.</p>' +
+      '</div>'
+    );
+  }
+
+  function renderTier4GridCard() {
+    var gridSvg =
+      '<svg class="babel-stage-svg" id="babelMechL4Svg" viewBox="0 0 640 216" role="img" aria-label="Daily life radius overlaid on a 2x2 regional grid">' +
+        '<rect x="12" y="12" width="616" height="192" rx="12" class="bsvg-panel"/>' +
+        '<rect x="120" y="26" width="198" height="78" rx="6" class="bsvg-box"/>' +
+        '<rect x="322" y="26" width="198" height="78" rx="6" class="bsvg-box"/>' +
+        '<rect x="120" y="108" width="198" height="78" rx="6" class="bsvg-box"/>' +
+        '<rect x="322" y="108" width="198" height="78" rx="6" class="bsvg-box"/>' +
+        '<text x="164" y="50" text-anchor="middle" class="bsvg-muted">Region A</text>' +
+        '<text x="476" y="50" text-anchor="middle" class="bsvg-muted">Region B</text>' +
+        '<text x="164" y="174" text-anchor="middle" class="bsvg-muted">Region C</text>' +
+        '<text x="476" y="174" text-anchor="middle" class="bsvg-muted">Region D</text>' +
+        '<circle cx="320" cy="106" r="62" class="bsvg-life-circle"/>' +
+        '<text x="320" y="102" text-anchor="middle" class="bsvg-title">Daily life radius</text>' +
+        '<text x="320" y="122" text-anchor="middle" class="bsvg-small">30 to 50 km</text>' +
+      '</svg>';
+    return (
+      '<div class="babel-mech-card" id="babelMechL4Card">' +
+        wrapZoomableSvg(gridSvg, "Daily Life Radius on an Administrative Grid", "mech-l4-grid") +
+        '<p class="babel-mech-caption">Work, schooling, and care form one smooth daily circle, even when internal provincial or regional lines cut that circle into four separate jurisdictions.</p>' +
+      '</div>'
+    );
+  }
+
   function renderTier1Stage(tier) {
     var leftSvg =
       '<svg class="babel-stage-svg" viewBox="0 0 320 156" role="img" aria-label="' + esc(UI.t1LeftHead) + '">' +
@@ -729,6 +821,7 @@
       '</svg>';
 
     return (
+      renderTier1ProjectionCard() +
       '<div class="babel-t1-grid">' +
         '<div class="babel-t1-panel">' +
           '<h4>' + esc(UI.t1LeftHead) + '</h4>' +
@@ -794,6 +887,7 @@
       '</div>';
 
     return (
+      renderTier4GridCard() +
       panEuStrip +
       '<p class="babel-stage-hint-line">' + esc(UI.t4ClickHint) + '</p>' +
       '<div class="babel-nest-grid">' +
@@ -1576,7 +1670,8 @@ function renderTier6Stage(tier) {
           '<button type="button" class="babel-chip-btn' + (isVillage ? " is-active" : "") + '" data-t3-view="village" aria-pressed="' + (isVillage ? "true" : "false") + '">' + esc(UI.t3ViewVillage) + '</button>' +
           '<button type="button" class="babel-chip-btn' + (!isVillage ? " is-active" : "") + '" data-t3-view="desk" aria-pressed="' + (!isVillage ? "true" : "false") + '">' + esc(UI.t3ViewDesk) + '</button>' +
         '</div>' +
-        wrapZoomableSvg(t3Svg, tier.title, "t3-village")
+        wrapZoomableSvg(t3Svg, tier.title, "t3-village") +
+        renderTier3FrameworkCard()
       );
     }
 
@@ -1647,7 +1742,7 @@ function renderTier6Stage(tier) {
             '<p>' + escProse(ofRule) + '</p>' +
           '</div>' +
           '<div class="babel-paradox-col is-both">' +
-            '<span class="tts-only">Second, when you step back and see both sides together: </span>' +
+            '<span class="tts-only">Second, when you look from a wider distance and see both sides together: </span>' +
             '<h4>' + esc(UI.enEnTitle) + '</h4>' +
             '<p>' + escProse(enRule) + '</p>' +
           '</div>' +
@@ -1956,7 +2051,7 @@ function renderTier6Stage(tier) {
             '<p class="babel-tier-sub">' + esc(tier.subtitle) + '</p>' +
           '</header>' +
 
-          '<div class="babel-prose babel-tier-intro"><p>' + escProse(tier.summary) + '</p></div>' +
+          '<div class="babel-prose babel-tier-intro"><p>' + escProse(tier.summary) + '</p>' + renderLocalFootnotesStrip(tier) + '</div>' +
 
           '<div class="babel-visual-stage" aria-label="' + esc(UI.stageHint) + '">' +
             renderVisualStage(tier) +
@@ -2012,6 +2107,7 @@ function renderTier6Stage(tier) {
       renderTier8PracticeExit();
 
     root.innerHTML = html;
+    window.dispatchEvent(new CustomEvent("site:footnotesUpdated"));
     syncHash();
     if (onTierSwitch) {
       window.requestAnimationFrame(function () {

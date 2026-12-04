@@ -8028,3 +8028,252 @@ html[data-theme="hc"].tts-click-mode .tts-clickable:hover {
   }
 }
 /* === END V23 AUDIO CLICK-TO-READ === */
+
+/* === V23 SITEWIDE FOOTNOTE POPOVER & LOCAL SOURCE STRIP (04-12-2026) === */
+sup.babel-fn-ref {
+  line-height: 0;
+  vertical-align: super;
+  font-size: 0.78em;
+}
+.fn-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.24rem;
+  margin: 0 0.06rem;
+  min-width: 1.5rem;
+  min-height: 1.35rem;
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  border-radius: 4px;
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--au-accent-strong, #1d4ed8);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+  vertical-align: baseline;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.fn-trigger:hover,
+.fn-trigger[aria-expanded="true"] {
+  background: var(--au-accent, #2563eb);
+  border-color: var(--au-accent, #2563eb);
+  color: #ffffff;
+}
+html[data-theme="dark"] .fn-trigger {
+  background: rgba(96, 165, 250, 0.16);
+  border-color: rgba(96, 165, 250, 0.45);
+  color: #93c5fd;
+}
+html[data-theme="dark"] .fn-trigger:hover,
+html[data-theme="dark"] .fn-trigger[aria-expanded="true"] {
+  background: #3b82f6;
+  color: #ffffff;
+}
+html[data-theme="hc"] .fn-trigger {
+  background: #000000;
+  border: 1.5px solid #ffe600;
+  color: #ffe600;
+}
+html[data-theme="hc"] .fn-trigger:hover,
+html[data-theme="hc"] .fn-trigger[aria-expanded="true"] {
+  background: #ffe600;
+  color: #000000;
+}
+
+.section-footnotes-strip {
+  margin-top: 0.85rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--au-border, rgba(148, 163, 184, 0.35));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--au-muted, #64748b);
+}
+.section-fn-label {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
+.section-fn-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.18rem 0.45rem;
+  border-radius: 6px;
+  border: 1px solid var(--au-border, rgba(148, 163, 184, 0.35));
+  background: var(--au-surface-alt, rgba(148, 163, 184, 0.08));
+  color: var(--au-text);
+  font-size: 0.8rem;
+  text-align: left;
+  cursor: pointer;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.section-fn-item:hover {
+  border-color: var(--au-accent, #2563eb);
+}
+
+.site-fn-popover {
+  position: fixed;
+  z-index: 2300;
+  max-width: min(420px, calc(100vw - 24px));
+  background: var(--au-surface, #ffffff);
+  color: var(--au-text, #0f172a);
+  border: 1.5px solid var(--au-accent, #2563eb);
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.site-fn-popover[hidden] {
+  display: none !important;
+}
+.site-fn-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--au-border, rgba(148, 163, 184, 0.3));
+}
+.site-fn-pop-titlewrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+}
+.site-fn-pop-num {
+  display: inline-block;
+  padding: 0.08rem 0.35rem;
+  border-radius: 5px;
+  background: var(--au-accent, #2563eb);
+  color: #ffffff;
+  font-size: 0.8rem;
+}
+.site-fn-pop-close {
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--au-border, rgba(148, 163, 184, 0.4));
+  background: transparent;
+  color: var(--au-text);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.site-fn-pop-body {
+  max-height: 45vh;
+  overflow-y: auto;
+  word-break: break-word;
+}
+.site-fn-pop-body a {
+  color: var(--au-accent-strong, #2563eb);
+  text-decoration: underline;
+}
+html[data-theme="dark"] .site-fn-popover {
+  background: #111827;
+  color: #f1f5f9;
+  border-color: #60a5fa;
+}
+html[data-theme="hc"] .site-fn-popover {
+  background: #000000;
+  color: #ffffff;
+  border: 2.5px solid #ffe600;
+}
+html[data-theme="hc"] .site-fn-pop-num {
+  background: #ffe600;
+  color: #000000;
+}
+@media (max-width: 640px) {
+  .site-fn-popover {
+    left: 0.75rem !important;
+    right: 0.75rem !important;
+    top: auto !important;
+    bottom: 1rem !important;
+    width: auto !important;
+    max-width: none;
+  }
+  html.audio-bar-open .site-fn-popover {
+    bottom: 5.5rem !important;
+  }
+  .site-fn-pop-close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+/* === END V23 SITEWIDE FOOTNOTE POPOVER === */
+
+/* === V23 INTERNAL BORDER MECHANISM SVGS (04-12-2026) === */
+.babel-mech-card {
+  margin: 0.9rem 0 1.1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--au-border, rgba(148, 163, 184, 0.35));
+  border-radius: 12px;
+  background: var(--au-surface-alt, rgba(148, 163, 184, 0.05));
+}
+.babel-mech-caption {
+  margin: 0.5rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--au-muted, #64748b);
+}
+.bsvg-proj-ray {
+  stroke: currentColor;
+  stroke-opacity: 0.4;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.bsvg-proj-cyl {
+  fill: rgba(37, 99, 235, 0.16);
+  stroke: var(--au-accent, #2563eb);
+  stroke-width: 2;
+}
+.bsvg-proj-shape {
+  fill: rgba(37, 99, 235, 0.1);
+  stroke: var(--au-accent-strong, #1d4ed8);
+  stroke-width: 2;
+}
+.bsvg-ok-flow {
+  fill: rgba(22, 163, 74, 0.14);
+  stroke: #16a34a;
+  stroke-width: 2;
+}
+.bsvg-stop-flow {
+  fill: rgba(220, 38, 38, 0.12);
+  stroke: #dc2626;
+  stroke-width: 2;
+}
+.bsvg-life-circle {
+  fill: rgba(37, 99, 235, 0.13);
+  stroke: var(--au-accent, #2563eb);
+  stroke-width: 2.5;
+}
+html[data-theme="dark"] .bsvg-proj-cyl,
+html[data-theme="dark"] .bsvg-life-circle {
+  fill: rgba(96, 165, 250, 0.18);
+  stroke: #60a5fa;
+}
+html[data-theme="dark"] .bsvg-proj-shape {
+  stroke: #93c5fd;
+}
+html[data-theme="hc"] .bsvg-proj-cyl,
+html[data-theme="hc"] .bsvg-proj-shape,
+html[data-theme="hc"] .bsvg-life-circle {
+  fill: rgba(255, 230, 0, 0.14);
+  stroke: #ffe600;
+}
+html[data-theme="hc"] .bsvg-ok-flow {
+  stroke: #4ade80;
+}
+html[data-theme="hc"] .bsvg-stop-flow {
+  stroke: #f87171;
+}
+/* === END V23 INTERNAL BORDER MECHANISM SVGS === */

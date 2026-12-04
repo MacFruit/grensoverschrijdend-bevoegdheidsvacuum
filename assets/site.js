@@ -1232,10 +1232,10 @@ if (resetBtn) {
       "noscript", "sup", ".sr-only", "[hidden]", "[data-tts-skip]",
       ".filter-bar", ".btn-group", ".kbd-hint", ".meta-chip", ".eyebrow",
       ".badge", ".babel-zoom-bar", ".babel-flag-wall", ".babel-t8-flag-strip",
-      ".babel-footnotes", ".sandbox-support-box", "details:not([open])", "table"
+      ".babel-footnotes", ".section-footnotes-strip", "#siteFootnotePopover", ".fn-trigger", ".sandbox-support-box", "details:not([open])", "table"
     ].join(",");
 
-    var INLINE_SKIP_SELECTOR = "script,style,svg,button,sup,.sr-only,[hidden],[data-tts-skip],.badge,.eyebrow,.meta-chip,.kbd-hint";
+    var INLINE_SKIP_SELECTOR = "script,style,svg,button,sup,.fn-trigger,.section-footnotes-strip,.sr-only,[hidden],[data-tts-skip],.badge,.eyebrow,.meta-chip,.kbd-hint";
     var EXAMPLE_CARD_SELECTOR = ".babel-ex-card,.babel-example,.example-card";
     var GENERIC_CARD_SELECTOR = ".card,.grid-card,.pillar-card,.summary-card";
     var INTERACTIVE_IGNORE_SELECTOR = "a, button, input, select, textarea, summary, label, [role='button']";
@@ -2047,6 +2047,177 @@ if (resetBtn) {
   }
   /* === END V23 WEB SPEECH AUDIO READER === */
 
+  /* === V23 SITEWIDE FOOTNOTE POPOVER ENGINE === */
+  function setupSiteFootnotePopups() {
+    var popover = null;
+    var popNumEl = null;
+    var popTitleEl = null;
+    var popBodyEl = null;
+    var popCloseBtn = null;
+    var activeTrigger = null;
+    var footnoteMap = {};
+
+    function indexFootnotes() {
+      footnoteMap = {};
+      var items = document.querySelectorAll(".babel-footnotes li");
+      for (var i = 0; i < items.length; i++) {
+        var li = items[i];
+        var numEl = li.querySelector(".babel-fn-num");
+        if (!numEl) continue;
+        var m = (numEl.textContent || "").match(/\d+/);
+        if (!m) continue;
+        var ref = m[0];
+        var clone = li.cloneNode(true);
+        var rm = clone.querySelector(".babel-fn-num");
+        if (rm && rm.parentNode) rm.parentNode.removeChild(rm);
+        footnoteMap[ref] = {
+          ref: ref,
+          html: clone.innerHTML.trim(),
+          text: (clone.textContent || "").replace(/\s+/g, " ").trim()
+        };
+      }
+    }
+
+    function ensurePopover() {
+      if (popover) return;
+      popover = document.createElement("div");
+      popover.id = "siteFootnotePopover";
+      popover.className = "site-fn-popover";
+      popover.setAttribute("role", "dialog");
+      popover.setAttribute("aria-modal", "false");
+      popover.setAttribute("data-tts-skip", "true");
+      popover.hidden = true;
+
+      var head = document.createElement("div");
+      head.className = "site-fn-pop-head";
+
+      var titleWrap = document.createElement("div");
+      titleWrap.className = "site-fn-pop-titlewrap";
+
+      popNumEl = document.createElement("span");
+      popNumEl.className = "site-fn-pop-num";
+
+      popTitleEl = document.createElement("span");
+      popTitleEl.className = "site-fn-pop-label";
+
+      titleWrap.appendChild(popNumEl);
+      titleWrap.appendChild(popTitleEl);
+
+      popCloseBtn = document.createElement("button");
+      popCloseBtn.type = "button";
+      popCloseBtn.className = "site-fn-pop-close";
+      popCloseBtn.textContent = "\u00D7";
+      popCloseBtn.setAttribute("aria-label", "Close footnote");
+      popCloseBtn.addEventListener("click", function () { closePopover(true); });
+
+      head.appendChild(titleWrap);
+      head.appendChild(popCloseBtn);
+
+      popBodyEl = document.createElement("div");
+      popBodyEl.className = "site-fn-pop-body";
+
+      popover.appendChild(head);
+      popover.appendChild(popBodyEl);
+      document.body.appendChild(popover);
+    }
+
+    function positionPopover(trigger) {
+      if (!popover || !trigger) return;
+      if (window.innerWidth <= 640) {
+        popover.style.left = "";
+        popover.style.top = "";
+        return;
+      }
+      var tr = trigger.getBoundingClientRect();
+      var pw = Math.min(420, window.innerWidth - 24);
+      popover.style.width = pw + "px";
+      var ph = popover.offsetHeight || 160;
+      var left = Math.max(12, Math.min(tr.left - 16, window.innerWidth - pw - 12));
+      var top = tr.bottom + 8;
+      if (top + ph > window.innerHeight - 16) {
+        top = Math.max(12, tr.top - ph - 8);
+      }
+      popover.style.left = Math.round(left) + "px";
+      popover.style.top = Math.round(top) + "px";
+    }
+
+    function closePopover(restoreFocus) {
+      if (popover) popover.hidden = true;
+      if (activeTrigger) {
+        activeTrigger.setAttribute("aria-expanded", "false");
+        var prev = activeTrigger;
+        activeTrigger = null;
+        if (restoreFocus && typeof prev.focus === "function") {
+          try { prev.focus(); } catch (e) {}
+        }
+      }
+    }
+
+    function openPopover(trigger, ref) {
+      indexFootnotes();
+      var entry = footnoteMap[String(ref)];
+      if (!entry) return;
+      ensurePopover();
+      if (activeTrigger === trigger && !popover.hidden) {
+        closePopover(false);
+        return;
+      }
+      if (activeTrigger && activeTrigger !== trigger) {
+        activeTrigger.setAttribute("aria-expanded", "false");
+      }
+      var isNl = (document.documentElement.lang || "").toLowerCase().indexOf("nl") === 0;
+      popNumEl.textContent = "[" + entry.ref + "]";
+      popTitleEl.textContent = isNl ? "Bronverwijzing" : "Reference";
+      popBodyEl.innerHTML = entry.html;
+      popover.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+      activeTrigger = trigger;
+      positionPopover(trigger);
+    }
+
+    document.addEventListener("click", function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var trig = t.closest(".fn-trigger[data-fn-ref]");
+      if (trig) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        openPopover(trig, trig.getAttribute("data-fn-ref"));
+        return;
+      }
+      if (popover && !popover.hidden && !t.closest("#siteFootnotePopover")) {
+        closePopover(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && popover && !popover.hidden) {
+        ev.preventDefault();
+        closePopover(true);
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      if (popover && !popover.hidden && activeTrigger) {
+        positionPopover(activeTrigger);
+      }
+    });
+
+    window.addEventListener("site:storyChanged", function () {
+      closePopover(false);
+      indexFootnotes();
+    });
+
+    window.addEventListener("site:footnotesUpdated", function () {
+      closePopover(false);
+      indexFootnotes();
+    });
+
+    indexFootnotes();
+  }
+  /* === END V23 SITEWIDE FOOTNOTE POPOVER ENGINE === */
+
+
 
   /* === V23 UNIVERSAL IMAGE ZOOM LIGHTBOX === */
   function setupSiteImgLightbox() {
@@ -2180,6 +2351,7 @@ if (resetBtn) {
   document.addEventListener("DOMContentLoaded", function () {
     setupSiteImgLightbox();
     setupSiteAudioReader();
+    setupSiteFootnotePopups();
     setupGoogleTranslate();
     applyThemeAndPrefs();
     setupSettingsAndAudio();
