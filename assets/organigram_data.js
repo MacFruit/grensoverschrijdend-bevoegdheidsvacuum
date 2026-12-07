@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "07-12-2026",
   "total_orgs": 79,
-  "total_records": 1074,
+  "total_records": 1077,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -523,7 +523,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "branchekoepelsenbedrijfsleven",
           "label": "Branchekoepels & Bedrijfsleven",
           "subtitle": "Werkgevers-, haven- en sectorkoepels",
-          "record_count": 6,
+          "record_count": 7,
           "href": "feitenregister.html#branchekoepelsenbedrijfsleven"
         },
         {
@@ -631,7 +631,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "onafhankelijkeexpertsnl",
           "label": "Onafhankelijke Experts (NL)",
           "subtitle": "Medische & functionele toetsing (NL)",
-          "record_count": 8,
+          "record_count": 10,
           "href": "feitenregister.html#onafhankelijkeexpertsnl"
         }
       ],

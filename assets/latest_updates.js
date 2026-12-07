@@ -5,6 +5,24 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "07-12-2026",
+      "org_key": "onafhankelijkeexpertsnl",
+      "org_label": "Onafhankelijke Experts (NL)",
+      "direction": "UIT",
+      "title": "Aanvraag eenmalige ergotherapeutische belastbaarheidsbeoordeling aan huis bij fysiek Zeeland",
+      "href_from_root": "nl/feitenregister.html#onafhankelijkeexpertsnl",
+      "href_from_nl": "feitenregister.html#onafhankelijkeexpertsnl"
+    },
+    {
+      "date": "07-12-2026",
+      "org_key": "branchekoepelsenbedrijfsleven",
+      "org_label": "Branchekoepels & Bedrijfsleven",
+      "direction": "UIT",
+      "title": "Gerichte Nederlandse praktijksignalen aan nvvk en zorgverzekeraars Nederland",
+      "href_from_root": "nl/feitenregister.html#branchekoepelsenbedrijfsleven",
+      "href_from_nl": "feitenregister.html#branchekoepelsenbedrijfsleven"
+    },
+    {
+      "date": "07-12-2026",
       "org_key": "sabewazeeland",
       "org_label": "Sabewa Zeeland",
       "direction": "IN",
@@ -74,24 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Afwijzing consultatie tot mei 2027 wegens aanvragen vanuit het buitenland",
       "href_from_root": "nl/feitenregister.html#uza",
       "href_from_nl": "feitenregister.html#uza"
-    },
-    {
-      "date": "07-12-2026",
-      "org_key": "beneluxparlement",
-      "org_label": "Benelux Parlement",
-      "direction": "UIT",
-      "title": "Praktijknotitie en drie agenderingsvragen over grensbelemmeringen (EESSI, foutcode 5124 en EDC)",
-      "href_from_root": "nl/feitenregister.html#beneluxparlement",
-      "href_from_nl": "feitenregister.html#beneluxparlement"
-    },
-    {
-      "date": "07-12-2026",
-      "org_key": "edf",
-      "org_label": "EDF",
-      "direction": "UIT",
-      "title": "Empirische praktijknotitie over Richtlijn (EU) 2024/2841 (EDC) en redelijke aanpassingen bij grensarbeid",
-      "href_from_root": "nl/feitenregister.html#edf",
-      "href_from_nl": "feitenregister.html#edf"
     }
   ]
 };
