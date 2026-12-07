@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "07-12-2026",
-  "total_orgs": 78,
-  "total_records": 1067,
+  "total_orgs": 79,
+  "total_records": 1073,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -519,6 +519,13 @@ window.ORGANIGRAM_DATA = {
         }
       ],
       "crossborder": [
+        {
+          "org_key": "branchekoepelsenbedrijfsleven",
+          "label": "Branchekoepels & Bedrijfsleven",
+          "subtitle": "Werkgevers-, haven- en sectorkoepels",
+          "record_count": 6,
+          "href": "feitenregister.html#branchekoepelsenbedrijfsleven"
+        },
         {
           "org_key": "mediapubliekeintellectuelen",
           "label": "Media & Publiek Debat",
