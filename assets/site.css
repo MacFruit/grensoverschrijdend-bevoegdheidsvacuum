@@ -8934,3 +8934,185 @@ html[data-theme="hc"] .schelde-hero-seal {
   }
 }
 /* === V23 BRAND MARK & SCHELDE HERO BANNER END === */
+
+/* === V23 LATEST UPDATES BANNER === */
+.updates-banner {
+  margin: 1.35rem 0 0;
+  padding: 1rem 1.15rem;
+  background: var(--au-surface);
+  border: 1px solid var(--au-border);
+  border-radius: 12px;
+}
+
+main.page-main > .updates-banner {
+  margin: 0 0 1.35rem;
+}
+
+.updates-banner-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.updates-banner-title-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.updates-status-dot {
+  flex: 0 0 auto;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--au-accent-strong);
+  margin-top: 0.45rem;
+  box-shadow: 0 0 0 4px var(--au-accent-bg);
+}
+
+.updates-banner-title-wrap h2,
+.updates-banner-title-wrap h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: var(--au-text);
+}
+
+.updates-banner-sub {
+  margin: 0.15rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--au-text-muted);
+}
+
+.updates-date-badge {
+  flex: 0 0 auto;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.updates-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--au-border);
+}
+
+.updates-item {
+  border-bottom: 1px solid var(--au-border);
+}
+
+.updates-item[hidden] {
+  display: none;
+}
+
+.updates-link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.52rem 0.25rem;
+  text-decoration: none;
+  color: var(--au-text);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  border-radius: 6px;
+}
+
+.updates-link:hover,
+.updates-link:focus-visible {
+  background: var(--au-surface-alt);
+  text-decoration: none;
+}
+
+.updates-link:hover .updates-title,
+.updates-link:focus-visible .updates-title {
+  color: var(--au-accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.updates-date-pill {
+  flex: 0 0 auto;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  padding: 0.08rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--au-border);
+  background: var(--au-surface-alt);
+  color: var(--au-text-muted);
+  white-space: nowrap;
+}
+
+.updates-org-tag {
+  flex: 0 0 auto;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--au-accent-strong);
+  white-space: nowrap;
+}
+
+.updates-dir {
+  flex: 0 0 auto;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--au-text-muted);
+}
+
+.updates-dir.is-out {
+  color: var(--au-accent-strong);
+}
+
+.updates-title {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
+}
+
+.updates-banner-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  margin-top: 0.75rem;
+}
+
+.updates-toggle-btn {
+  min-height: 44px;
+}
+
+.updates-all-link {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.updates-noscript {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  color: var(--au-text-muted);
+}
+
+@media (max-width: 720px) {
+  .updates-banner {
+    padding: 0.9rem 0.9rem;
+  }
+  .updates-link {
+    flex-wrap: wrap;
+    row-gap: 0.2rem;
+  }
+  .updates-title {
+    flex-basis: 100%;
+  }
+}
+
+html[data-quiet="true"] .updates-banner,
+html[data-quiet="true"] .updates-banner * {
+  transition: none !important;
+  animation: none !important;
+}
+/* === END V23 LATEST UPDATES BANNER === */

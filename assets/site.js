@@ -2944,6 +2944,17 @@ if (resetBtn) {
         }
       }
       speedMode = "all";
+    } else if (window.location.hash && orgSel) {
+      const hashOrg = window.location.hash.replace(/^#/, "").replace(/^org=/i, "").trim().toLowerCase();
+      if (hashOrg) {
+        for (let i = 0; i < orgSel.options.length; i++) {
+          if (orgSel.options[i].value.toLowerCase() === hashOrg) {
+            orgSel.value = orgSel.options[i].value;
+            speedMode = "all";
+            break;
+          }
+        }
+      }
     }
     if (params.get("q") && searchInput) {
       searchInput.value = params.get("q");
@@ -3310,10 +3321,76 @@ if (resetBtn) {
   }
   /* === END V12 STATIC DIAGRAM LIGHTBOX === */
 
+  function renderLatestUpdatesBanner() {
+    const host = document.getElementById("sec-latest-updates");
+    const listEl = document.getElementById("latestUpdatesList");
+    const badgeEl = document.getElementById("latestUpdatesDateBadge");
+    const toggleBtn = document.getElementById("latestUpdatesToggleBtn");
+    const data = window.LATEST_UPDATES;
+    if (!host || !listEl || !data || !Array.isArray(data.items) || data.items.length === 0) {
+      if (host && (!data || !Array.isArray(data.items) || data.items.length === 0)) {
+        if (toggleBtn) toggleBtn.hidden = true;
+      }
+      return;
+    }
+
+    const lang = (host.getAttribute("data-updates-lang") || "en").toLowerCase();
+    const isNl = lang === "nl";
+    if (badgeEl && data.updated_nl) {
+      badgeEl.textContent = (isNl ? "Bijgewerkt " : "Updated ") + data.updated_nl;
+    }
+
+    const initialCount = 5;
+    let expanded = false;
+
+    listEl.innerHTML = data.items.map(function (item, idx) {
+      const href = isNl ? (item.href_from_nl || "feitenregister.html") : (item.href_from_root || "nl/feitenregister.html");
+      const isOut = item.direction === "UIT";
+      const dirSym = isOut ? "↑" : "↓";
+      const dirLabel = isOut ? (isNl ? "Uitgaand" : "Outgoing") : (isNl ? "Inkomend" : "Incoming");
+      const hiddenAttr = idx >= initialCount ? " hidden" : "";
+      return (
+        '<li class="updates-item" data-update-idx="' + idx + '"' + hiddenAttr + '>' +
+        '<a class="updates-link" href="' + escapeHtml(href) + '">' +
+        '<span class="updates-date-pill">' + escapeHtml(item.date) + '</span>' +
+        '<span class="updates-org-tag">' + escapeHtml(item.org_label) + '</span>' +
+        '<span class="updates-dir' + (isOut ? ' is-out' : '') + '" aria-label="' + escapeHtml(dirLabel) + '" title="' + escapeHtml(dirLabel) + '">' + dirSym + '</span>' +
+        '<span class="updates-title">' + escapeHtml(item.title) + '</span>' +
+        '</a>' +
+        '</li>'
+      );
+    }).join("");
+
+    if (toggleBtn) {
+      if (data.items.length <= initialCount) {
+        toggleBtn.hidden = true;
+      } else {
+        const total = data.items.length;
+        const syncToggle = function () {
+          toggleBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
+          if (expanded) {
+            toggleBtn.textContent = isNl ? "Toon minder updates" : "Show fewer updates";
+          } else {
+            toggleBtn.textContent = isNl ? ("Toon alle " + total + " updates") : ("Show all " + total + " updates");
+          }
+          listEl.querySelectorAll(".updates-item").forEach(function (li, i) {
+            li.hidden = !expanded && i >= initialCount;
+          });
+        };
+        toggleBtn.addEventListener("click", function () {
+          expanded = !expanded;
+          syncToggle();
+        });
+        syncToggle();
+      }
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     setupGlobalSearch();
     setupStaticDiagramLightbox();
     initV6FlagBlocksAndMobile();
+    renderLatestUpdatesBanner();
     renderNlOrganisatiesPage();
     renderNlFeitenregisterPage();
     renderNlRechtenPage();
