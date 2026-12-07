@@ -3067,7 +3067,7 @@ if (resetBtn) {
       });
     });
 
-    // Alles open/dicht knop voor de 6 mechanisme-schema's
+    // Alles open/dicht knop voor de mechanisme-schema's
     const toggleSchemasBtn = document.getElementById("toggleAllSchemasBtn");
     if (toggleSchemasBtn && !toggleSchemasBtn.dataset.bound) {
       toggleSchemasBtn.dataset.bound = "1";
@@ -3076,8 +3076,8 @@ if (resetBtn) {
         const shouldOpen = cards.some(function (d) { return !d.open; });
         cards.forEach(function (d) { d.open = shouldOpen; });
         toggleSchemasBtn.textContent = shouldOpen
-          ? "Klap alle 6 schema's dicht"
-          : "Klap alle 6 schema's open";
+          ? ("Klap alle " + cards.length + " schema's dicht")
+          : ("Klap alle " + cards.length + " schema's open");
       });
     }
 

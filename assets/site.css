@@ -9947,3 +9947,61 @@ html[data-quiet="true"] .orgchart-stage * {
   }
 }
 /* === END V23 VISIO INSTITUTIONAL ORGANIGRAM === */
+
+/* === V23 SCHEMA 7 EXAMPLES GRID === */
+.schema7-examples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.schema7-example-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.85rem 0.95rem;
+  background: var(--au-surface-alt);
+  border: 1px solid var(--au-border);
+  border-left: 4px solid var(--au-accent);
+  border-radius: 6px;
+}
+
+.schema7-example-card h4 {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.3;
+  color: var(--au-text);
+}
+
+.schema7-example-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--au-text-muted);
+}
+
+.schema7-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.schema7-ref-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--au-accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .schema7-examples-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* === END V23 SCHEMA 7 EXAMPLES GRID === */
