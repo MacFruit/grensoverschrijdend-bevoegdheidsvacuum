@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "07-12-2026",
+      "org_key": "energiedirect",
+      "org_label": "Energiedirect",
+      "direction": "IN",
+      "title": "Geautomatiseerde reactie Energiedirect buiten gemachtigd kanaal: Sjabloon contractverlenging en interne...",
+      "href_from_root": "nl/feitenregister.html#energiedirect",
+      "href_from_nl": "feitenregister.html#energiedirect"
+    },
+    {
+      "date": "07-12-2026",
       "org_key": "onafhankelijkeexpertsnl",
       "org_label": "Onafhankelijke Experts (NL)",
       "direction": "UIT",
@@ -29,15 +38,6 @@ window.LATEST_UPDATES = {
       "title": "Afsluitende reactie team innen op verzoek 16-11-2026 (zp 100354005): Aanslagen voldaan, geen verdere...",
       "href_from_root": "nl/feitenregister.html#sabewazeeland",
       "href_from_nl": "feitenregister.html#sabewazeeland"
-    },
-    {
-      "date": "07-12-2026",
-      "org_key": "energiedirect",
-      "org_label": "Energiedirect",
-      "direction": "UIT",
-      "title": "Verzoek uitstel factuur december 2026 tot juli 2027 en navraag artikel 2.46 Energieregeling",
-      "href_from_root": "nl/feitenregister.html#energiedirect",
-      "href_from_nl": "feitenregister.html#energiedirect"
     },
     {
       "date": "07-12-2026",
