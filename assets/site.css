@@ -9948,7 +9948,76 @@ html[data-quiet="true"] .orgchart-stage * {
 }
 /* === END V23 VISIO INSTITUTIONAL ORGANIGRAM === */
 
-/* === V23 SCHEMA 7 EXAMPLES GRID === */
+/* === V23 SCHEMA 7 EXAMPLES GRID & HIGH-CONTRAST SVG === */
+:root,
+html[data-theme="dark"] {
+  --s7-outer-bg: #0d1524;
+  --s7-outer-stroke: #3b5578;
+  --s7-outer-sw: 2;
+  --s7-card-bg: #152238;
+  --s7-title: #ffffff;
+  --s7-body: #e8eef7;
+  --s7-arrow: #7cc4fa;
+  --s7-step1-bg: #1d4ed8;
+  --s7-step1-stroke: #3b82f6;
+  --s7-step2-bg: #b45309;
+  --s7-step2-stroke: #d97706;
+  --s7-step3-bg: #b91c1c;
+  --s7-step3-stroke: #ef4444;
+  --s7-step-text: #ffffff;
+  --s7-card-sw: 2.5;
+}
+
+html[data-theme="light"] {
+  --s7-outer-bg: #f8fafc;
+  --s7-outer-stroke: #64748b;
+  --s7-outer-sw: 2;
+  --s7-card-bg: #ffffff;
+  --s7-title: #0f172a;
+  --s7-body: #1e293b;
+  --s7-arrow: #1d4ed8;
+  --s7-step1-bg: #1d4ed8;
+  --s7-step1-stroke: #1d4ed8;
+  --s7-step2-bg: #b45309;
+  --s7-step2-stroke: #b45309;
+  --s7-step3-bg: #b91c1c;
+  --s7-step3-stroke: #b91c1c;
+  --s7-step-text: #ffffff;
+  --s7-card-sw: 2.5;
+}
+
+html[data-theme="hc"] {
+  --s7-outer-bg: #000000;
+  --s7-outer-stroke: #ffffff;
+  --s7-outer-sw: 3;
+  --s7-card-bg: #000000;
+  --s7-title: #ffffff;
+  --s7-body: #ffffff;
+  --s7-arrow: #ffff00;
+  --s7-step1-bg: #000000;
+  --s7-step1-stroke: #00e5ff;
+  --s7-step2-bg: #000000;
+  --s7-step2-stroke: #ffff00;
+  --s7-step3-bg: #000000;
+  --s7-step3-stroke: #ff6b6b;
+  --s7-step-text: #ffffff;
+  --s7-card-sw: 3;
+}
+
+/* Voorkom dubbele kleurinversie op Schema 7 SVG (inline en in lightbox-modal) */
+.docc-svg-wrap svg.schema7-flow-svg,
+.babel-modal-svg-scroll svg.schema7-flow-svg,
+html[data-theme="dark"] .docc-svg-wrap svg.schema7-flow-svg,
+html[data-theme="dark"] .babel-modal-svg-scroll svg.schema7-flow-svg,
+html[data-theme="hc"] .docc-svg-wrap svg.schema7-flow-svg,
+html[data-theme="hc"] .babel-modal-svg-scroll svg.schema7-flow-svg {
+  filter: none !important;
+}
+
+.docc-svg-wrap:has(.schema7-flow-svg) {
+  background: var(--s7-outer-bg);
+}
+
 .schema7-examples-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
