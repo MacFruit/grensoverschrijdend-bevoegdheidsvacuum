@@ -33,7 +33,7 @@ window.LATEST_UPDATES = {
     {
       "date": "07-12-2026",
       "org_key": "ep",
-      "org_label": "EP",
+      "org_label": "Europees Parlement",
       "direction": "UIT",
       "title": "Rechtstreekse empirische praktijknotities aan Belgisch en Nederlands Europarlementslid (Commissie EMPL)",
       "href_from_root": "nl/feitenregister.html#ep",

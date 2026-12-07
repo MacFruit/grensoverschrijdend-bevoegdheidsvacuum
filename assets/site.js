@@ -3386,11 +3386,241 @@ if (resetBtn) {
     }
   }
 
+  function renderOrganigramPage() {
+    const root = document.getElementById("orgChartRoot");
+    if (!root || !window.ORGANIGRAM_DATA) return;
+
+    const data = window.ORGANIGRAM_DATA;
+    const countChip = document.getElementById("orgChartCountChip");
+    const searchInput = document.getElementById("orgChartSearchInput");
+    const densityBtn = document.getElementById("orgChartDensityBtn");
+    const printBtn = document.getElementById("orgChartPrintBtn");
+    const scopeBtns = document.querySelectorAll("[data-orgchart-scope]");
+
+    let currentScope = "ALL";
+    let currentQuery = "";
+    let isCompact = false;
+
+    const downArrowSvg =
+      '<svg aria-hidden="true" width="14" height="22" viewBox="0 0 14 22"><line x1="7" y1="0" x2="7" y2="16" stroke="currentColor" stroke-width="2"/><polygon points="2,14 12,14 7,21" fill="currentColor"/></svg>';
+    const dropArrowSvg =
+      '<svg aria-hidden="true" class="visio-bus-arrow" width="10" height="8" viewBox="0 0 10 8"><polygon points="0,0 10,0 5,8" fill="currentColor"/></svg>';
+
+    function fmtNum(n) {
+      return Number(n || 0).toLocaleString("nl-NL");
+    }
+
+    function matchesQuery(item, q) {
+      if (!q) return true;
+      const hay = (item.label + " " + item.subtitle + " " + item.org_key).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    }
+
+    function filterList(items, q) {
+      return (items || []).filter(function (it) { return matchesQuery(it, q); });
+    }
+
+    function renderNode(item, toneClass) {
+      return (
+        '<a class="visio-node ' + toneClass + '" href="' + escapeHtml(item.href || ("feitenregister.html#" + item.org_key)) + '">' +
+        '<span class="visio-node-top">' +
+        '<span class="visio-node-name">' + escapeHtml(item.label) + '</span>' +
+        '<span class="visio-node-badge" title="' + escapeHtml(String(item.record_count) + " dossierstukken") + '">' + escapeHtml(String(item.record_count)) + '</span>' +
+        '</span>' +
+        (item.subtitle ? '<span class="visio-node-sub">' + escapeHtml(item.subtitle) + '</span>' : '') +
+        '</a>'
+      );
+    }
+
+    function renderLevelCard(stepLabel, levelObj, toneClass, q) {
+      const filtered = filterList(levelObj && levelObj.items, q);
+      if (q && filtered.length === 0) return "";
+      const cardsHtml = filtered.map(function (it) { return renderNode(it, toneClass); }).join("");
+      return (
+        '<section class="visio-level-card">' +
+        '<div class="visio-level-head">' +
+        '<div class="visio-level-title-wrap">' +
+        '<span class="visio-level-step">' + escapeHtml(stepLabel) + '</span>' +
+        '<h3>' + escapeHtml((levelObj && levelObj.title) || stepLabel) + '</h3>' +
+        '</div>' +
+        '<span class="meta-chip">' + escapeHtml(String(filtered.length)) + '</span>' +
+        '</div>' +
+        '<div class="visio-node-grid">' + cardsHtml + '</div>' +
+        '</section>'
+      );
+    }
+
+    function renderCountryCol(countryTitle, countryCodeClass, levelsObj, q) {
+      const l1 = renderLevelCard("Niveau 1", levelsObj && levelsObj.level1, countryCodeClass, q);
+      const l2 = renderLevelCard("Niveau 2", levelsObj && levelsObj.level2, countryCodeClass, q);
+      const l3 = renderLevelCard("Niveau 3", levelsObj && levelsObj.level3, countryCodeClass, q);
+      const shownCount =
+        filterList(levelsObj && levelsObj.level1 && levelsObj.level1.items, q).length +
+        filterList(levelsObj && levelsObj.level2 && levelsObj.level2.items, q).length +
+        filterList(levelsObj && levelsObj.level3 && levelsObj.level3.items, q).length;
+      if (q && shownCount === 0) return "";
+      return (
+        '<section class="visio-country-col ' + countryCodeClass + '">' +
+        '<div class="visio-country-head">' +
+        '<h2>' + escapeHtml(countryTitle) + '</h2>' +
+        '<span class="meta-chip">' + escapeHtml(String(shownCount)) + ' instanties</span>' +
+        '</div>' +
+        '<div class="visio-levels-stack">' + l1 + l2 + l3 + '</div>' +
+        '</section>'
+      );
+    }
+
+    function render() {
+      const q = currentQuery.trim().toLowerCase();
+      root.classList.toggle("is-compact", isCompact);
+
+      const intlItems = filterList(data.supranational && data.supranational.international, q);
+      const euItems = filterList(data.supranational && data.supranational.europe, q);
+      const cbItems = filterList(data.crossborder, q);
+
+      const beAllCount =
+        filterList(data.belgium && data.belgium.level1 && data.belgium.level1.items, q).length +
+        filterList(data.belgium && data.belgium.level2 && data.belgium.level2.items, q).length +
+        filterList(data.belgium && data.belgium.level3 && data.belgium.level3.items, q).length;
+      const nlAllCount =
+        filterList(data.netherlands && data.netherlands.level1 && data.netherlands.level1.items, q).length +
+        filterList(data.netherlands && data.netherlands.level2 && data.netherlands.level2.items, q).length +
+        filterList(data.netherlands && data.netherlands.level3 && data.netherlands.level3.items, q).length;
+
+      const showSupra = currentScope === "ALL" || currentScope === "EU";
+      const showBe = currentScope === "ALL" || currentScope === "BE";
+      const showNl = currentScope === "ALL" || currentScope === "NL";
+      const showCb = currentScope === "ALL";
+
+      let visibleTotal = 0;
+      if (showSupra) visibleTotal += intlItems.length + euItems.length;
+      if (showBe) visibleTotal += beAllCount;
+      if (showNl) visibleTotal += nlAllCount;
+      if (showCb) visibleTotal += cbItems.length;
+
+      if (countChip) {
+        const baseText =
+          fmtNum(data.total_orgs) + " instanties | " +
+          fmtNum(data.total_records) + " dossierstukken | Bijgewerkt " +
+          String(data.generated_nl || "");
+        countChip.textContent = (currentScope !== "ALL" || q)
+          ? (baseText + " | Getoond: " + fmtNum(visibleTotal))
+          : baseText;
+      }
+
+      if (visibleTotal === 0) {
+        root.innerHTML = '<div class="visio-empty-note">Geen instanties gevonden binnen dit filter. Wis de zoekterm of kies Volledig schema.</div>';
+        return;
+      }
+
+      let html = '<div class="visio-diagram">';
+
+      if (showSupra && (intlItems.length > 0 || euItems.length > 0)) {
+        html += '<div class="visio-supra-wrap">';
+        if (intlItems.length > 0) {
+          html +=
+            '<section class="visio-tier-box is-un">' +
+            '<div class="visio-tier-head"><div>' +
+            '<span class="visio-tier-kicker">Supranationaal · Mondiaal Verdragskader</span>' +
+            '<h2 class="visio-tier-title">Verenigde Naties (Mensenrechten &amp; CRPD)</h2>' +
+            '</div><span class="meta-chip">' + escapeHtml(String(intlItems.length)) + '</span></div>' +
+            '<div class="visio-node-grid is-single-un">' +
+            intlItems.map(function (it) { return renderNode(it, "is-un"); }).join("") +
+            '</div></section>';
+        }
+        if (intlItems.length > 0 && euItems.length > 0) {
+          html += '<div class="visio-stem-down">' + downArrowSvg + '</div>';
+        }
+        if (euItems.length > 0) {
+          html +=
+            '<section class="visio-tier-box is-eu">' +
+            '<div class="visio-tier-head"><div>' +
+            '<span class="visio-tier-kicker">Supranationaal · Europees &amp; Intergouvernementeel</span>' +
+            '<h2 class="visio-tier-title">Europa &amp; Benelux</h2>' +
+            '</div><span class="meta-chip">' + escapeHtml(String(euItems.length)) + '</span></div>' +
+            '<div class="visio-node-grid is-eu">' +
+            euItems.map(function (it) { return renderNode(it, "is-eu"); }).join("") +
+            '</div></section>';
+        }
+        if (currentScope === "ALL" && (beAllCount > 0 || nlAllCount > 0)) {
+          html +=
+            '<div class="visio-bus-split" aria-hidden="true">' +
+            '<span class="visio-bus-drop is-left">' + dropArrowSvg + '</span>' +
+            '<span class="visio-bus-drop is-center"></span>' +
+            '<span class="visio-bus-drop is-right">' + dropArrowSvg + '</span>' +
+            '</div>';
+        }
+        html += '</div>';
+      }
+
+      if (showBe || showNl) {
+        const beCol = showBe ? renderCountryCol("België", "is-be", data.belgium, q) : "";
+        const nlCol = showNl ? renderCountryCol("Nederland", "is-nl", data.netherlands, q) : "";
+        let cbCol = "";
+        if (showCb && (!q || cbItems.length > 0)) {
+          cbCol =
+            '<aside aria-label="Rijksgrens en grensoverschrijdende loketten" class="visio-border-spine">' +
+            '<span class="visio-border-badge">Rijksgrens BE / NL</span>' +
+            '<div class="visio-bridge-stack">' +
+            cbItems.map(function (it) {
+              return '<div class="visio-bridge-item">' + renderNode(it, "is-cb") + '</div>';
+            }).join("") +
+            '</div></aside>';
+        }
+        const singleMode = !(beCol && nlCol && cbCol);
+        html +=
+          '<div class="visio-bilateral-grid' + (singleMode ? ' is-single' : '') + '">' +
+          beCol + cbCol + nlCol +
+          '</div>';
+      }
+
+      html += '</div>';
+      root.innerHTML = html;
+    }
+
+    scopeBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentScope = btn.getAttribute("data-orgchart-scope") || "ALL";
+        scopeBtns.forEach(function (b) {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        render();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener("input", function () {
+        currentQuery = searchInput.value || "";
+        render();
+      });
+    }
+
+    if (densityBtn) {
+      densityBtn.addEventListener("click", function () {
+        isCompact = !isCompact;
+        densityBtn.textContent = isCompact ? "Weergave: Compact" : "Weergave: Detail";
+        densityBtn.setAttribute("aria-pressed", isCompact ? "false" : "true");
+        render();
+      });
+    }
+
+    if (printBtn) {
+      printBtn.addEventListener("click", function () {
+        window.print();
+      });
+    }
+
+    render();
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     setupGlobalSearch();
     setupStaticDiagramLightbox();
     initV6FlagBlocksAndMobile();
     renderLatestUpdatesBanner();
+    renderOrganigramPage();
     renderNlOrganisatiesPage();
     renderNlFeitenregisterPage();
     renderNlRechtenPage();
