@@ -3395,16 +3395,54 @@ if (resetBtn) {
     const searchInput = document.getElementById("orgChartSearchInput");
     const densityBtn = document.getElementById("orgChartDensityBtn");
     const printBtn = document.getElementById("orgChartPrintBtn");
+    const relTextEl = document.getElementById("orgChartRelationText");
     const scopeBtns = document.querySelectorAll("[data-orgchart-scope]");
 
     let currentScope = "ALL";
     let currentQuery = "";
     let isCompact = false;
 
+    const defaultRelHint = "Beweeg over of selecteer een kaart om directe tegenhangers en toezichthouders te markeren.";
+
+    // Bouw snelle lookup-tabellen voor namen, directe tegenhangers en toezichtslijnen
+    const labelByKey = {};
+    const cpMap = {};
+    const cpLabelMap = {};
+    const supMap = {};
+    const subMap = {};
+
+    (data.top || []).forEach(function (it) { labelByKey[it.org_key] = it.label; });
+    (data.supranational_branches || []).forEach(function (b) {
+      (b.items || []).forEach(function (it) { labelByKey[it.org_key] = it.label; });
+    });
+    (data.rows || []).forEach(function (r) {
+      (r.be || []).concat(r.nl || [], r.crossborder || []).forEach(function (it) {
+        labelByKey[it.org_key] = it.label;
+      });
+    });
+
+    (data.counterparts || []).forEach(function (pair) {
+      const a = pair.be;
+      const b = pair.nl;
+      if (!a || !b) return;
+      (cpMap[a] = cpMap[a] || []).push(b);
+      (cpMap[b] = cpMap[b] || []).push(a);
+      cpLabelMap[a + "|" + b] = pair.label || "";
+      cpLabelMap[b + "|" + a] = pair.label || "";
+    });
+
+    Object.keys(data.supervisors || {}).forEach(function (childKey) {
+      const sups = data.supervisors[childKey] || [];
+      supMap[childKey] = sups.slice();
+      sups.forEach(function (supKey) {
+        (subMap[supKey] = subMap[supKey] || []).push(childKey);
+      });
+    });
+
     const downArrowSvg =
-      '<svg aria-hidden="true" width="14" height="22" viewBox="0 0 14 22"><line x1="7" y1="0" x2="7" y2="16" stroke="currentColor" stroke-width="2"/><polygon points="2,14 12,14 7,21" fill="currentColor"/></svg>';
+      '<svg aria-hidden="true" width="14" height="24" viewBox="0 0 14 24"><line x1="7" y1="0" x2="7" y2="18" stroke="currentColor" stroke-width="2"/><polygon points="2,16 12,16 7,23" fill="currentColor"/></svg>';
     const dropArrowSvg =
-      '<svg aria-hidden="true" class="visio-bus-arrow" width="10" height="8" viewBox="0 0 10 8"><polygon points="0,0 10,0 5,8" fill="currentColor"/></svg>';
+      '<svg aria-hidden="true" class="tree-tsplit-arrow" width="10" height="8" viewBox="0 0 10 8"><polygon points="0,0 10,0 5,8" fill="currentColor"/></svg>';
 
     function fmtNum(n) {
       return Number(n || 0).toLocaleString("nl-NL");
@@ -3412,7 +3450,7 @@ if (resetBtn) {
 
     function matchesQuery(item, q) {
       if (!q) return true;
-      const hay = (item.label + " " + item.subtitle + " " + item.org_key).toLowerCase();
+      const hay = (item.label + " " + (item.subtitle || "") + " " + (item.role_tag || "") + " " + item.org_key).toLowerCase();
       return hay.indexOf(q) !== -1;
     }
 
@@ -3422,81 +3460,116 @@ if (resetBtn) {
 
     function renderNode(item, toneClass) {
       return (
-        '<a class="visio-node ' + toneClass + '" href="' + escapeHtml(item.href || ("feitenregister.html#" + item.org_key)) + '">' +
-        '<span class="visio-node-top">' +
-        '<span class="visio-node-name">' + escapeHtml(item.label) + '</span>' +
-        '<span class="visio-node-badge" title="' + escapeHtml(String(item.record_count) + " dossierstukken") + '">' + escapeHtml(String(item.record_count)) + '</span>' +
+        '<a class="tree-node ' + toneClass + '" data-org-key="' + escapeHtml(item.org_key) + '" href="' + escapeHtml(item.href || ("feitenregister.html#" + item.org_key)) + '">' +
+        '<span class="tree-node-top">' +
+        '<span class="tree-node-name">' + escapeHtml(item.label) + '</span>' +
+        '<span class="tree-node-badge" title="' + escapeHtml(String(item.record_count) + " dossierstukken") + '">' + escapeHtml(String(item.record_count)) + '</span>' +
         '</span>' +
-        (item.subtitle ? '<span class="visio-node-sub">' + escapeHtml(item.subtitle) + '</span>' : '') +
+        (item.subtitle ? '<span class="tree-node-sub">' + escapeHtml(item.subtitle) + '</span>' : '') +
         '</a>'
       );
     }
 
-    function renderLevelCard(stepLabel, levelObj, toneClass, q) {
-      const filtered = filterList(levelObj && levelObj.items, q);
-      if (q && filtered.length === 0) return "";
-      const cardsHtml = filtered.map(function (it) { return renderNode(it, toneClass); }).join("");
-      return (
-        '<section class="visio-level-card">' +
-        '<div class="visio-level-head">' +
-        '<div class="visio-level-title-wrap">' +
-        '<span class="visio-level-step">' + escapeHtml(stepLabel) + '</span>' +
-        '<h3>' + escapeHtml((levelObj && levelObj.title) || stepLabel) + '</h3>' +
-        '</div>' +
-        '<span class="meta-chip">' + escapeHtml(String(filtered.length)) + '</span>' +
-        '</div>' +
-        '<div class="visio-node-grid">' + cardsHtml + '</div>' +
-        '</section>'
-      );
+    function clearRelations() {
+      root.classList.remove("has-relation-focus");
+      root.querySelectorAll(".tree-node.is-active-node, .tree-node.is-counterpart-hit, .tree-node.is-supervisor-hit").forEach(function (el) {
+        el.classList.remove("is-active-node", "is-counterpart-hit", "is-supervisor-hit");
+      });
+      if (relTextEl) relTextEl.textContent = defaultRelHint;
     }
 
-    function renderCountryCol(countryTitle, countryCodeClass, levelsObj, q) {
-      const l1 = renderLevelCard("Niveau 1", levelsObj && levelsObj.level1, countryCodeClass, q);
-      const l2 = renderLevelCard("Niveau 2", levelsObj && levelsObj.level2, countryCodeClass, q);
-      const l3 = renderLevelCard("Niveau 3", levelsObj && levelsObj.level3, countryCodeClass, q);
-      const shownCount =
-        filterList(levelsObj && levelsObj.level1 && levelsObj.level1.items, q).length +
-        filterList(levelsObj && levelsObj.level2 && levelsObj.level2.items, q).length +
-        filterList(levelsObj && levelsObj.level3 && levelsObj.level3.items, q).length;
-      if (q && shownCount === 0) return "";
-      return (
-        '<section class="visio-country-col ' + countryCodeClass + '">' +
-        '<div class="visio-country-head">' +
-        '<h2>' + escapeHtml(countryTitle) + '</h2>' +
-        '<span class="meta-chip">' + escapeHtml(String(shownCount)) + ' instanties</span>' +
-        '</div>' +
-        '<div class="visio-levels-stack">' + l1 + l2 + l3 + '</div>' +
-        '</section>'
-      );
+    function highlightRelations(orgKey) {
+      clearRelations();
+      if (!orgKey) return;
+      const cps = cpMap[orgKey] || [];
+      const sups = supMap[orgKey] || [];
+      const subs = subMap[orgKey] || [];
+      const hasAny = cps.length > 0 || sups.length > 0 || subs.length > 0;
+      if (!hasAny) {
+        if (relTextEl) {
+          relTextEl.textContent = (labelByKey[orgKey] || orgKey) + ": klik om het volledige tijdspoor in het Feitenregister te openen.";
+        }
+        return;
+      }
+
+      root.classList.add("has-relation-focus");
+      const activeEl = root.querySelector('.tree-node[data-org-key="' + orgKey + '"]');
+      if (activeEl) activeEl.classList.add("is-active-node");
+
+      cps.forEach(function (k) {
+        const el = root.querySelector('.tree-node[data-org-key="' + k + '"]');
+        if (el) el.classList.add("is-counterpart-hit");
+      });
+      sups.concat(subs).forEach(function (k) {
+        const el = root.querySelector('.tree-node[data-org-key="' + k + '"]');
+        if (el && !el.classList.contains("is-counterpart-hit")) el.classList.add("is-supervisor-hit");
+      });
+
+      if (relTextEl) {
+        const parts = [];
+        if (cps.length > 0) {
+          parts.push("Tegenhanger: " + cps.map(function (k) { return labelByKey[k] || k; }).join(", "));
+        }
+        if (sups.length > 0) {
+          parts.push("Toezicht door: " + sups.map(function (k) { return labelByKey[k] || k; }).join(", "));
+        }
+        if (subs.length > 0) {
+          parts.push("Houdt toezicht op: " + subs.map(function (k) { return labelByKey[k] || k; }).join(", "));
+        }
+        relTextEl.textContent = (labelByKey[orgKey] || orgKey) + " · " + parts.join(" | ");
+      }
+    }
+
+    function bindNodeInteractions() {
+      root.querySelectorAll(".tree-node[data-org-key]").forEach(function (el) {
+        const key = el.getAttribute("data-org-key");
+        el.addEventListener("mouseenter", function () { highlightRelations(key); });
+        el.addEventListener("focus", function () { highlightRelations(key); });
+        el.addEventListener("mouseleave", clearRelations);
+        el.addEventListener("blur", clearRelations);
+      });
     }
 
     function render() {
       const q = currentQuery.trim().toLowerCase();
       root.classList.toggle("is-compact", isCompact);
-
-      const intlItems = filterList(data.supranational && data.supranational.international, q);
-      const euItems = filterList(data.supranational && data.supranational.europe, q);
-      const cbItems = filterList(data.crossborder, q);
-
-      const beAllCount =
-        filterList(data.belgium && data.belgium.level1 && data.belgium.level1.items, q).length +
-        filterList(data.belgium && data.belgium.level2 && data.belgium.level2.items, q).length +
-        filterList(data.belgium && data.belgium.level3 && data.belgium.level3.items, q).length;
-      const nlAllCount =
-        filterList(data.netherlands && data.netherlands.level1 && data.netherlands.level1.items, q).length +
-        filterList(data.netherlands && data.netherlands.level2 && data.netherlands.level2.items, q).length +
-        filterList(data.netherlands && data.netherlands.level3 && data.netherlands.level3.items, q).length;
+      clearRelations();
 
       const showSupra = currentScope === "ALL" || currentScope === "EU";
       const showBe = currentScope === "ALL" || currentScope === "BE";
       const showNl = currentScope === "ALL" || currentScope === "NL";
       const showCb = currentScope === "ALL";
 
-      let visibleTotal = 0;
-      if (showSupra) visibleTotal += intlItems.length + euItems.length;
-      if (showBe) visibleTotal += beAllCount;
-      if (showNl) visibleTotal += nlAllCount;
-      if (showCb) visibleTotal += cbItems.length;
+      const topFiltered = showSupra ? filterList(data.top, q) : [];
+      const branchesFiltered = showSupra
+        ? (data.supranational_branches || []).map(function (br) {
+            return { id: br.id, title: br.title, items: filterList(br.items, q) };
+          }).filter(function (br) { return !q || br.items.length > 0; })
+        : [];
+
+      const rowsFiltered = (showBe || showNl)
+        ? (data.rows || []).map(function (r) {
+            const beList = showBe ? filterList(r.be, q) : [];
+            const nlList = showNl ? filterList(r.nl, q) : [];
+            const cbList = showCb ? filterList(r.crossborder, q) : [];
+            return {
+              id: r.id,
+              level: r.level,
+              title: r.title,
+              supervision_note: r.supervision_note,
+              be: beList,
+              nl: nlList,
+              crossborder: cbList,
+              total: beList.length + nlList.length + cbList.length,
+            };
+          }).filter(function (r) { return r.total > 0; })
+        : [];
+
+      const supraCount = topFiltered.length + branchesFiltered.reduce(function (s, b) { return s + b.items.length; }, 0);
+      const beTotal = rowsFiltered.reduce(function (s, r) { return s + r.be.length; }, 0);
+      const nlTotal = rowsFiltered.reduce(function (s, r) { return s + r.nl.length; }, 0);
+      const cbTotal = rowsFiltered.reduce(function (s, r) { return s + r.crossborder.length; }, 0);
+      const visibleTotal = supraCount + beTotal + nlTotal + cbTotal;
 
       if (countChip) {
         const baseText =
@@ -3513,69 +3586,123 @@ if (resetBtn) {
         return;
       }
 
-      let html = '<div class="visio-diagram">';
+      let html = '<div class="tree-diagram">';
 
-      if (showSupra && (intlItems.length > 0 || euItems.length > 0)) {
-        html += '<div class="visio-supra-wrap">';
-        if (intlItems.length > 0) {
+      // Niveau 0: VN OHCHR topkaart
+      if (topFiltered.length > 0) {
+        html += '<div class="tree-top-wrap">';
+        topFiltered.forEach(function (it) {
           html +=
-            '<section class="visio-tier-box is-un">' +
-            '<div class="visio-tier-head"><div>' +
-            '<span class="visio-tier-kicker">Supranationaal · Mondiaal Verdragskader</span>' +
-            '<h2 class="visio-tier-title">Verenigde Naties (Mensenrechten &amp; CRPD)</h2>' +
-            '</div><span class="meta-chip">' + escapeHtml(String(intlItems.length)) + '</span></div>' +
-            '<div class="visio-node-grid is-single-un">' +
-            intlItems.map(function (it) { return renderNode(it, "is-un"); }).join("") +
-            '</div></section>';
-        }
-        if (intlItems.length > 0 && euItems.length > 0) {
-          html += '<div class="visio-stem-down">' + downArrowSvg + '</div>';
-        }
-        if (euItems.length > 0) {
-          html +=
-            '<section class="visio-tier-box is-eu">' +
-            '<div class="visio-tier-head"><div>' +
-            '<span class="visio-tier-kicker">Supranationaal · Europees &amp; Intergouvernementeel</span>' +
-            '<h2 class="visio-tier-title">Europa &amp; Benelux</h2>' +
-            '</div><span class="meta-chip">' + escapeHtml(String(euItems.length)) + '</span></div>' +
-            '<div class="visio-node-grid is-eu">' +
-            euItems.map(function (it) { return renderNode(it, "is-eu"); }).join("") +
-            '</div></section>';
-        }
-        if (currentScope === "ALL" && (beAllCount > 0 || nlAllCount > 0)) {
-          html +=
-            '<div class="visio-bus-split" aria-hidden="true">' +
-            '<span class="visio-bus-drop is-left">' + dropArrowSvg + '</span>' +
-            '<span class="visio-bus-drop is-center"></span>' +
-            '<span class="visio-bus-drop is-right">' + dropArrowSvg + '</span>' +
-            '</div>';
+            '<section class="tree-top-card">' +
+            '<span class="tree-level-kicker">Niveau 0 · Mondiaal Verdragskader</span>' +
+            (it.role_tag ? '<p class="tree-role-tag">' + escapeHtml(it.role_tag) + '</p>' : '') +
+            renderNode(it, "is-un") +
+            '</section>';
+        });
+        if (branchesFiltered.length > 0) {
+          html += '<div class="tree-stem-v" aria-hidden="true">' + downArrowSvg + '</div>';
         }
         html += '</div>';
       }
 
-      if (showBe || showNl) {
-        const beCol = showBe ? renderCountryCol("België", "is-be", data.belgium, q) : "";
-        const nlCol = showNl ? renderCountryCol("Nederland", "is-nl", data.netherlands, q) : "";
-        let cbCol = "";
-        if (showCb && (!q || cbItems.length > 0)) {
-          cbCol =
-            '<aside aria-label="Rijksgrens en grensoverschrijdende loketten" class="visio-border-spine">' +
-            '<span class="visio-border-badge">Rijksgrens BE / NL</span>' +
-            '<div class="visio-bridge-stack">' +
-            cbItems.map(function (it) {
-              return '<div class="visio-bridge-item">' + renderNode(it, "is-cb") + '</div>';
-            }).join("") +
-            '</div></aside>';
-        }
-        const singleMode = !(beCol && nlCol && cbCol);
+      // Niveau 1: 3 EU/Benelux-takken
+      if (branchesFiltered.length > 0) {
+        const euCount = branchesFiltered.reduce(function (s, b) { return s + b.items.length; }, 0);
         html +=
-          '<div class="visio-bilateral-grid' + (singleMode ? ' is-single' : '') + '">' +
-          beCol + cbCol + nlCol +
+          '<section class="tree-eu-section" aria-label="Supranationaal niveau Europa en Benelux">' +
+          '<div class="tree-eu-banner"><span>Niveau 1 · Supranationaal (Europa &amp; Benelux)</span><span class="meta-chip">' + escapeHtml(String(euCount)) + '</span></div>' +
+          '<div class="tree-eu-fork" aria-hidden="true"></div>' +
+          '<div class="tree-eu-grid">' +
+          branchesFiltered.map(function (br) {
+            return (
+              '<div class="tree-branch-col">' +
+              '<div class="tree-branch-head"><h2>' + escapeHtml(br.title) + '</h2><span class="meta-chip">' + escapeHtml(String(br.items.length)) + '</span></div>' +
+              '<div class="tree-twig-list is-eu is-branch-list">' +
+              br.items.map(function (it) { return '<div class="tree-node-wrap">' + renderNode(it, "is-eu") + '</div>'; }).join("") +
+              '</div></div>'
+            );
+          }).join("") +
           '</div>';
+        if (rowsFiltered.length > 0) {
+          html +=
+            '<div class="tree-main-tsplit" aria-hidden="true">' +
+            '<span class="tree-tsplit-drop is-left">' + dropArrowSvg + '</span>' +
+            '<span class="tree-tsplit-drop is-center"></span>' +
+            '<span class="tree-tsplit-drop is-right">' + dropArrowSvg + '</span>' +
+            '</div>';
+        }
+        html += '</section>';
+      }
+
+      // Niveau 2 t/m 6: 5 horizontale tegenhangerrijen BE / Rijksgrens / NL
+      if (rowsFiltered.length > 0) {
+        const bilateralMode = showBe && showNl && showCb;
+        html += '<div class="tree-country-header-bar' + (bilateralMode ? '' : ' is-single') + '">';
+        if (showBe) {
+          html += '<div class="tree-country-banner is-be"><h2>België (BE)</h2><span class="meta-chip">' + escapeHtml(String(beTotal)) + ' instanties</span></div>';
+        }
+        if (bilateralMode) {
+          html += '<div class="tree-border-header-pill">Rijksgrens BE / NL · ' + escapeHtml(String(cbTotal)) + ' bruggen</div>';
+        }
+        if (showNl) {
+          html += '<div class="tree-country-banner is-nl"><h2>Nederland (NL)</h2><span class="meta-chip">' + escapeHtml(String(nlTotal)) + ' instanties</span></div>';
+        }
+        html += '</div>';
+
+        html += '<div class="tree-rows-wrap">';
+        rowsFiltered.forEach(function (row) {
+          html +=
+            '<section class="tree-level-row" id="orgchart-' + escapeHtml(row.id) + '">' +
+            '<div class="tree-row-head">' +
+            '<div class="tree-row-title-group">' +
+            '<span class="tree-row-step">' + escapeHtml(row.level) + '</span>' +
+            '<h3>' + escapeHtml(row.title) + '</h3>' +
+            '</div>' +
+            '<span class="tree-row-supervision">' + escapeHtml(row.supervision_note) + '</span>' +
+            '</div>' +
+            '<div class="tree-row-grid' + (bilateralMode ? '' : ' is-single') + '">';
+
+          if (showBe && (bilateralMode || row.be.length > 0)) {
+            html +=
+              '<div class="tree-side-col is-be">' +
+              '<span class="tree-side-label">België (' + escapeHtml(String(row.be.length)) + ')</span>' +
+              (row.be.length > 0
+                ? '<div class="tree-twig-list is-be">' +
+                  row.be.map(function (it) { return '<div class="tree-node-wrap">' + renderNode(it, "is-be") + '</div>'; }).join("") +
+                  '</div>'
+                : '<span class="muted">Geen treffers</span>') +
+              '</div>';
+          }
+
+          if (bilateralMode) {
+            html += '<aside aria-label="Rijksgrens en brugorganisaties" class="tree-border-axis">';
+            html += '<span class="tree-counterpart-tag">↔ tegenhanger</span>';
+            row.crossborder.forEach(function (it) {
+              html += '<div class="tree-bridge-wrap">' + renderNode(it, "is-cb") + '</div>';
+            });
+            html += '</aside>';
+          }
+
+          if (showNl && (bilateralMode || row.nl.length > 0)) {
+            html +=
+              '<div class="tree-side-col is-nl">' +
+              '<span class="tree-side-label">Nederland (' + escapeHtml(String(row.nl.length)) + ')</span>' +
+              (row.nl.length > 0
+                ? '<div class="tree-twig-list is-nl">' +
+                  row.nl.map(function (it) { return '<div class="tree-node-wrap">' + renderNode(it, "is-nl") + '</div>'; }).join("") +
+                  '</div>'
+                : '<span class="muted">Geen treffers</span>') +
+              '</div>';
+          }
+
+          html += '</div></section>';
+        });
+        html += '</div>';
       }
 
       html += '</div>';
       root.innerHTML = html;
+      bindNodeInteractions();
     }
 
     scopeBtns.forEach(function (btn) {
