@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "07-12-2026",
+      "org_key": "sabewazeeland",
+      "org_label": "Sabewa Zeeland",
+      "direction": "IN",
+      "title": "Afsluitende reactie team innen op verzoek 16-11-2026 (zp 100354005): Aanslagen voldaan, geen verdere...",
+      "href_from_root": "nl/feitenregister.html#sabewazeeland",
+      "href_from_nl": "feitenregister.html#sabewazeeland"
+    },
+    {
+      "date": "07-12-2026",
       "org_key": "energiedirect",
       "org_label": "Energiedirect",
       "direction": "UIT",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Empirische praktijknotitie over Richtlijn (EU) 2024/2841 (EDC) en redelijke aanpassingen bij grensarbeid",
       "href_from_root": "nl/feitenregister.html#edf",
       "href_from_nl": "feitenregister.html#edf"
-    },
-    {
-      "date": "07-12-2026",
-      "org_key": "verenigdenaties",
-      "org_label": "Verenigde Naties (OHCHR)",
-      "direction": "UIT",
-      "title": "Feitelijke vervolgupdate op Special Procedures melding hh33z8rq (UN CRPD)",
-      "href_from_root": "nl/feitenregister.html#verenigdenaties",
-      "href_from_nl": "feitenregister.html#verenigdenaties"
     }
   ]
 };

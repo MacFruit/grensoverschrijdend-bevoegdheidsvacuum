@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "07-12-2026",
   "total_orgs": 79,
-  "total_records": 1073,
+  "total_records": 1074,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -444,7 +444,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "sabewazeeland",
           "label": "Sabewa Zeeland",
           "subtitle": "Lokale belastingheffing & kwijtschelding",
-          "record_count": 10,
+          "record_count": 11,
           "href": "feitenregister.html#sabewazeeland"
         },
         {
