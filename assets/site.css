@@ -10227,6 +10227,68 @@ html[data-theme="hc"] .docc-svg-wrap svg.cyclus-flow-svg {
   overflow: visible;
 }
 
+@media (max-width: 900px) {
+  .primary-nav.is-open {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap !important;
+    align-items: stretch;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    max-height: calc(100dvh - 56px);
+    z-index: 1020;
+  }
+  .primary-nav.is-open > * {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+  .primary-nav.is-open .nav-dropdown {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+  }
+  .primary-nav.is-open .nav-dropdown-btn {
+    width: 100%;
+    min-height: 44px;
+    justify-content: space-between;
+    flex: 0 0 auto;
+  }
+  .primary-nav.is-open .nav-dropdown-menu {
+    position: static !important;
+    top: auto;
+    left: auto;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    box-shadow: none;
+    margin-top: 0.25rem;
+    padding: 0.25rem 0.25rem 0.25rem 0.85rem;
+    border-left: 2px solid var(--au-accent);
+    border-top: none;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 0;
+    background: transparent;
+    flex: 0 0 auto;
+  }
+  .primary-nav.is-open .nav-dropdown-menu:not([hidden]) {
+    display: flex !important;
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+  .primary-nav.is-open .nav-dropdown-item {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    white-space: normal;
+    flex: 0 0 auto;
+  }
+}
+
 @media (max-width: 768px) {
   .site-topbar {
     overflow: visible;
@@ -10239,33 +10301,40 @@ html[data-theme="hc"] .docc-svg-wrap svg.cyclus-flow-svg {
     flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.35rem;
-    padding: 0.35rem 0.5rem;
+    gap: 0.25rem;
+    padding: 0.3rem 0.4rem;
   }
   .brand-link {
-    flex: 1 1 auto;
+    flex: 0 1 auto;
     min-width: 0;
-    font-size: clamp(0.95rem, 4.2vw, 1.15rem);
+    font-size: clamp(0.84rem, 3.6vw, 0.98rem);
+    letter-spacing: -0.02em;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    gap: 0.35rem;
+    overflow: visible;
+    text-overflow: clip;
+    gap: 0.25rem;
+  }
+  .brand-mark {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
   }
   .topbar-controls {
     flex: 0 0 auto;
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
-    gap: 0.25rem;
+    gap: 0.18rem;
   }
   .topbar-controls .ctrl-btn,
   .topbar-controls .lang-switch-btn,
   .topbar-controls #siteAudioBtn,
   .topbar-controls .mobile-menu-btn {
-    min-width: 34px;
-    height: 36px;
-    min-height: 36px;
-    padding: 0 0.4rem;
+    min-width: 30px;
+    height: 34px;
+    min-height: 34px;
+    padding: 0 0.3rem;
+    font-size: 0.78rem;
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
@@ -10282,13 +10351,21 @@ html[data-theme="hc"] .docc-svg-wrap svg.cyclus-flow-svg {
   .topbar-controls #settingsToggleBtn .ctrl-short-icon,
   .topbar-controls #siteAudioBtn .ctrl-short-icon {
     display: inline;
-    font-size: 1rem;
+    font-size: 0.95rem;
     line-height: 1;
   }
-  .primary-nav.is-open {
-    z-index: 1020;
-    max-height: calc(100dvh - 64px);
-    overflow-y: auto;
+}
+
+@media (max-width: 390px) {
+  .brand-link {
+    font-size: 0.82rem;
+  }
+  .topbar-controls .ctrl-btn,
+  .topbar-controls .lang-switch-btn,
+  .topbar-controls #siteAudioBtn,
+  .topbar-controls .mobile-menu-btn {
+    min-width: 28px;
+    padding: 0 0.24rem;
   }
 }
 
