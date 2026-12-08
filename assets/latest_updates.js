@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "08-12-2026",
+      "org_key": "ingnederland",
+      "org_label": "ING Nederland",
+      "direction": "IN",
+      "title": "Antwoord BKR desk ING geen BKR registratie bij voortzetting regeling",
+      "href_from_root": "nl/feitenregister.html#ingnederland",
+      "href_from_nl": "feitenregister.html#ingnederland"
+    },
+    {
+      "date": "08-12-2026",
       "org_key": "onafhankelijkeexpertsnl",
       "org_label": "Onafhankelijke Experts (NL)",
       "direction": "IN",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Verzoek overzicht goedgekeurde Belgische puntbestemmingen en continuiteit vanaf 13 december 2026 (EBS)",
       "href_from_root": "nl/feitenregister.html#reizendoorzeeland",
       "href_from_nl": "feitenregister.html#reizendoorzeeland"
-    },
-    {
-      "date": "07-12-2026",
-      "org_key": "ep",
-      "org_label": "Europees Parlement",
-      "direction": "UIT",
-      "title": "Rechtstreekse empirische praktijknotities aan Belgisch en Nederlands Europarlementslid (Commissie EMPL)",
-      "href_from_root": "nl/feitenregister.html#ep",
-      "href_from_nl": "feitenregister.html#ep"
     }
   ]
 };
