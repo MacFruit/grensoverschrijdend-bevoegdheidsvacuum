@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "08-12-2026",
+      "org_key": "reizendoorzeeland",
+      "org_label": "Reizen door Zeeland",
+      "direction": "IN",
+      "title": "Antwoord Reizen door Zeeland UZA Edegem geen goedgekeurde puntbestemming",
+      "href_from_root": "nl/feitenregister.html#reizendoorzeeland",
+      "href_from_nl": "feitenregister.html#reizendoorzeeland"
+    },
+    {
+      "date": "08-12-2026",
       "org_key": "mediapubliekeintellectuelen",
       "org_label": "Media & Publiek Debat",
       "direction": "UIT",
@@ -50,6 +59,15 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "07-12-2026",
+      "org_key": "reizendoorzeeland",
+      "org_label": "Reizen door Zeeland",
+      "direction": "UIT",
+      "title": "Verzoek overzicht goedgekeurde Belgische puntbestemmingen en continuiteit vanaf 13 december 2026 (EBS)",
+      "href_from_root": "nl/feitenregister.html#reizendoorzeeland",
+      "href_from_nl": "feitenregister.html#reizendoorzeeland"
+    },
+    {
+      "date": "07-12-2026",
       "org_key": "onafhankelijkeexpertsnl",
       "org_label": "Onafhankelijke Experts (NL)",
       "direction": "UIT",
@@ -74,24 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Geautomatiseerde reactie Energiedirect buiten gemachtigd kanaal: Sjabloon contractverlenging en interne...",
       "href_from_root": "nl/feitenregister.html#energiedirect",
       "href_from_nl": "feitenregister.html#energiedirect"
-    },
-    {
-      "date": "07-12-2026",
-      "org_key": "branchekoepelsenbedrijfsleven",
-      "org_label": "Branchekoepels & Bedrijfsleven",
-      "direction": "UIT",
-      "title": "Gerichte Nederlandse praktijksignalen aan nvvk en zorgverzekeraars Nederland",
-      "href_from_root": "nl/feitenregister.html#branchekoepelsenbedrijfsleven",
-      "href_from_nl": "feitenregister.html#branchekoepelsenbedrijfsleven"
-    },
-    {
-      "date": "07-12-2026",
-      "org_key": "sabewazeeland",
-      "org_label": "Sabewa Zeeland",
-      "direction": "IN",
-      "title": "Afsluitende reactie team innen op verzoek 16-11-2026 (zp 100354005): Aanslagen voldaan, geen verdere...",
-      "href_from_root": "nl/feitenregister.html#sabewazeeland",
-      "href_from_nl": "feitenregister.html#sabewazeeland"
     }
   ]
 };
