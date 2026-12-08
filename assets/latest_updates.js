@@ -5,10 +5,19 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "08-12-2026",
+      "org_key": "mediapubliekeintellectuelen",
+      "org_label": "Media & Publiek Debat",
+      "direction": "UIT",
+      "title": "Redactiesignalen het financieele dagblad en avrotros radar over geautomatiseerde bankdruk (ING)",
+      "href_from_root": "nl/feitenregister.html#mediapubliekeintellectuelen",
+      "href_from_nl": "feitenregister.html#mediapubliekeintellectuelen"
+    },
+    {
+      "date": "08-12-2026",
       "org_key": "ingnederland",
       "org_label": "ING Nederland",
       "direction": "UIT",
-      "title": "Externe escalatie ING naar kifid dossier 26.09086, afm cas-28664-g5h8p9 en AP zaak 2026-047367",
+      "title": "Governance- en toezichtssignalen ING group dpo, stichting BKR en dnb (creq:chv944mbq)",
       "href_from_root": "nl/feitenregister.html#ingnederland",
       "href_from_nl": "feitenregister.html#ingnederland"
     },
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Afsluitende reactie team innen op verzoek 16-11-2026 (zp 100354005): Aanslagen voldaan, geen verdere...",
       "href_from_root": "nl/feitenregister.html#sabewazeeland",
       "href_from_nl": "feitenregister.html#sabewazeeland"
-    },
-    {
-      "date": "07-12-2026",
-      "org_key": "provinciezeeland",
-      "org_label": "Provincie Zeeland",
-      "direction": "UIT",
-      "title": "Feitelijke praktijknotitie en drie Statenvragen over grensvervoer (EBS), Belgische ziekenhuiszorg en EDC",
-      "href_from_root": "nl/feitenregister.html#provinciezeeland",
-      "href_from_nl": "feitenregister.html#provinciezeeland"
     }
   ]
 };

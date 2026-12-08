@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "08-12-2026",
   "total_orgs": 79,
-  "total_records": 1084,
+  "total_records": 1086,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -472,7 +472,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "ingnederland",
           "label": "ING Nederland",
           "subtitle": "Huisbank, krediet & BKR-registratie",
-          "record_count": 34,
+          "record_count": 35,
           "href": "feitenregister.html#ingnederland"
         },
         {
@@ -530,7 +530,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "mediapubliekeintellectuelen",
           "label": "Media & Publiek Debat",
           "subtitle": "Journalistiek & publieke berichtgeving",
-          "record_count": 17,
+          "record_count": 18,
           "href": "feitenregister.html#mediapubliekeintellectuelen"
         },
         {
