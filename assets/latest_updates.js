@@ -7,10 +7,19 @@ window.LATEST_UPDATES = {
       "date": "08-12-2026",
       "org_key": "ingnederland",
       "org_label": "ING Nederland",
-      "direction": "IN",
-      "title": "Antwoord BKR desk ING geen BKR registratie bij voortzetting regeling",
+      "direction": "UIT",
+      "title": "Externe escalatie ING naar kifid dossier 26.09086, afm cas-28664-g5h8p9 en AP zaak 2026-047367",
       "href_from_root": "nl/feitenregister.html#ingnederland",
       "href_from_nl": "feitenregister.html#ingnederland"
+    },
+    {
+      "date": "08-12-2026",
+      "org_key": "autoriteitpersoonsgegevens",
+      "org_label": "Autoriteit Persoonsgegevens",
+      "direction": "UIT",
+      "title": "Aanvullende klacht ING Nederland n.v. zaak 2026-047367 bij zaak 2026-046525",
+      "href_from_root": "nl/feitenregister.html#autoriteitpersoonsgegevens",
+      "href_from_nl": "feitenregister.html#autoriteitpersoonsgegevens"
     },
     {
       "date": "08-12-2026",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Feitelijke praktijknotitie en drie Statenvragen over grensvervoer (EBS), Belgische ziekenhuiszorg en EDC",
       "href_from_root": "nl/feitenregister.html#provinciezeeland",
       "href_from_nl": "feitenregister.html#provinciezeeland"
-    },
-    {
-      "date": "07-12-2026",
-      "org_key": "reizendoorzeeland",
-      "org_label": "Reizen door Zeeland",
-      "direction": "UIT",
-      "title": "Verzoek overzicht goedgekeurde Belgische puntbestemmingen en continuiteit vanaf 13 december 2026 (EBS)",
-      "href_from_root": "nl/feitenregister.html#reizendoorzeeland",
-      "href_from_nl": "feitenregister.html#reizendoorzeeland"
     }
   ]
 };

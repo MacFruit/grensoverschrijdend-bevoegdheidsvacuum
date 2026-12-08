@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "08-12-2026",
   "total_orgs": 79,
-  "total_records": 1082,
+  "total_records": 1084,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -259,7 +259,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "autoriteitpersoonsgegevens",
           "label": "Autoriteit Persoonsgegevens",
           "subtitle": "Nederlandse AVG-toezichthouder",
-          "record_count": 7,
+          "record_count": 8,
           "href": "feitenregister.html#autoriteitpersoonsgegevens"
         },
         {
@@ -472,7 +472,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "ingnederland",
           "label": "ING Nederland",
           "subtitle": "Huisbank, krediet & BKR-registratie",
-          "record_count": 33,
+          "record_count": 34,
           "href": "feitenregister.html#ingnederland"
         },
         {
