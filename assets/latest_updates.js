@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "08-12-2026",
+      "org_key": "onafhankelijkeexpertsbe",
+      "org_label": "Onafhankelijke Experts (BE)",
+      "direction": "UIT",
+      "title": "Aanvraag eenmalig consult niet-behandelend arts medisch attest afsluitverbod",
+      "href_from_root": "nl/feitenregister.html#onafhankelijkeexpertsbe",
+      "href_from_nl": "feitenregister.html#onafhankelijkeexpertsbe"
+    },
+    {
+      "date": "08-12-2026",
       "org_key": "energiedirect",
       "org_label": "Energiedirect",
       "direction": "IN",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Verzoek overzicht goedgekeurde Belgische puntbestemmingen en continuiteit vanaf 13 december 2026 (EBS)",
       "href_from_root": "nl/feitenregister.html#reizendoorzeeland",
       "href_from_nl": "feitenregister.html#reizendoorzeeland"
-    },
-    {
-      "date": "07-12-2026",
-      "org_key": "onafhankelijkeexpertsnl",
-      "org_label": "Onafhankelijke Experts (NL)",
-      "direction": "UIT",
-      "title": "Aanvraag eenmalige ergotherapeutische belastbaarheidsbeoordeling aan huis bij fysiek Zeeland",
-      "href_from_root": "nl/feitenregister.html#onafhankelijkeexpertsnl",
-      "href_from_nl": "feitenregister.html#onafhankelijkeexpertsnl"
     }
   ]
 };

@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "08-12-2026",
   "total_orgs": 79,
-  "total_records": 1088,
+  "total_records": 1089,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -608,7 +608,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "onafhankelijkeexpertsbe",
           "label": "Onafhankelijke Experts (BE)",
           "subtitle": "Medische & ergonomische toetsing (BE)",
-          "record_count": 1,
+          "record_count": 2,
           "href": "feitenregister.html#onafhankelijkeexpertsbe"
         }
       ],
