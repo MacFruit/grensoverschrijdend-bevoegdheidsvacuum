@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "08-12-2026",
+      "org_key": "energiedirect",
+      "org_label": "Energiedirect",
+      "direction": "IN",
+      "title": "Directiereactie Energiedirect: Oktoberfactuur definitief tot 1 juli 2027, afwijzing december-uitstel...",
+      "href_from_root": "nl/feitenregister.html#energiedirect",
+      "href_from_nl": "feitenregister.html#energiedirect"
+    },
+    {
+      "date": "08-12-2026",
       "org_key": "reizendoorzeeland",
       "org_label": "Reizen door Zeeland",
       "direction": "IN",
@@ -59,6 +68,15 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "07-12-2026",
+      "org_key": "energiedirect",
+      "org_label": "Energiedirect",
+      "direction": "IN",
+      "title": "Geautomatiseerde reactie Energiedirect buiten gemachtigd kanaal: Sjabloon contractverlenging en interne...",
+      "href_from_root": "nl/feitenregister.html#energiedirect",
+      "href_from_nl": "feitenregister.html#energiedirect"
+    },
+    {
+      "date": "07-12-2026",
       "org_key": "reizendoorzeeland",
       "org_label": "Reizen door Zeeland",
       "direction": "UIT",
@@ -74,24 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Aanvraag eenmalige ergotherapeutische belastbaarheidsbeoordeling aan huis bij fysiek Zeeland",
       "href_from_root": "nl/feitenregister.html#onafhankelijkeexpertsnl",
       "href_from_nl": "feitenregister.html#onafhankelijkeexpertsnl"
-    },
-    {
-      "date": "07-12-2026",
-      "org_key": "ec",
-      "org_label": "Europese Commissie",
-      "direction": "IN",
-      "title": "Antwoord uw Europa advies aanvraag 480536 European Disability Card",
-      "href_from_root": "nl/feitenregister.html#ec",
-      "href_from_nl": "feitenregister.html#ec"
-    },
-    {
-      "date": "07-12-2026",
-      "org_key": "energiedirect",
-      "org_label": "Energiedirect",
-      "direction": "IN",
-      "title": "Geautomatiseerde reactie Energiedirect buiten gemachtigd kanaal: Sjabloon contractverlenging en interne...",
-      "href_from_root": "nl/feitenregister.html#energiedirect",
-      "href_from_nl": "feitenregister.html#energiedirect"
     }
   ]
 };
