@@ -1506,6 +1506,7 @@ function renderTier6Stage(tier) {
             '<p>' + escProse(sc.missing_hinge.body || "") + '</p>' +
           '</article>' +
         '</div>' +
+        (sc.principle_note ? '<p class="babel-t8-steps-intro" style="margin-top:0.9rem;">' + escProse(sc.principle_note) + '</p>' : "") +
       '</section>'
     );
   }

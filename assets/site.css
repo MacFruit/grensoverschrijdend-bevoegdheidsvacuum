@@ -10074,3 +10074,150 @@ html[data-theme="hc"] .babel-modal-svg-scroll svg.schema7-flow-svg {
   }
 }
 /* === END V23 SCHEMA 7 EXAMPLES GRID === */
+
+/* === V23 CYCLUS PAGE & SVG TOKENS === */
+html[data-theme="dark"] {
+  --cyc-outer-bg: #151b23;
+  --cyc-outer-stroke: #3b4b5e;
+  --cyc-title: #f1f5f9;
+  --cyc-sys-bg: #1b2430;
+  --cyc-sys-a-stroke: #e06c75;
+  --cyc-sys-a-hdr: #8b1e1e;
+  --cyc-sys-b-stroke: #61afef;
+  --cyc-sys-b-hdr: #1a3c6e;
+  --cyc-hdr-text: #ffffff;
+  --cyc-body-text: #e6ecf2;
+  --cyc-muted-text: #b7c4d3;
+  --cyc-badge-bg: #12171f;
+  --cyc-card-bg: #1c2430;
+  --cyc-s1-stroke: #60a5fa;
+  --cyc-s1-tag: #93c5fd;
+  --cyc-s2-stroke: #fbbf24;
+  --cyc-s2-tag: #fcd34d;
+  --cyc-s3-stroke: #c084fc;
+  --cyc-s3-tag: #d8b4fe;
+  --cyc-s4-stroke: #2dd4bf;
+  --cyc-s4-tag: #5eead4;
+  --cyc-arrow: #cbd5e1;
+  --cyc-loop-bg: #1e293b;
+  --cyc-loop-stroke: #93c5fd;
+  --cyc-loop-text: #f1f5f9;
+  --cyc-base-bg: #1c2532;
+  --cyc-base-stroke: #64748b;
+  --cyc-base-title: #f8fafc;
+  --cyc-base-sub: #cbd5e1;
+}
+
+html[data-theme="light"] {
+  --cyc-outer-bg: #f8fafc;
+  --cyc-outer-stroke: #475569;
+  --cyc-title: #0f172a;
+  --cyc-sys-bg: #ffffff;
+  --cyc-sys-a-stroke: #8b1e1e;
+  --cyc-sys-a-hdr: #8b1e1e;
+  --cyc-sys-b-stroke: #1a3c6e;
+  --cyc-sys-b-hdr: #1a3c6e;
+  --cyc-hdr-text: #ffffff;
+  --cyc-body-text: #1e293b;
+  --cyc-muted-text: #475569;
+  --cyc-badge-bg: #f1f5f9;
+  --cyc-card-bg: #ffffff;
+  --cyc-s1-stroke: #1d4ed8;
+  --cyc-s1-tag: #1d4ed8;
+  --cyc-s2-stroke: #b45309;
+  --cyc-s2-tag: #b45309;
+  --cyc-s3-stroke: #4a3b6b;
+  --cyc-s3-tag: #4a3b6b;
+  --cyc-s4-stroke: #0f766e;
+  --cyc-s4-tag: #0f766e;
+  --cyc-arrow: #1e293b;
+  --cyc-loop-bg: #eef2ff;
+  --cyc-loop-stroke: #3730a3;
+  --cyc-loop-text: #1e1b4b;
+  --cyc-base-bg: #e2e8f0;
+  --cyc-base-stroke: #334155;
+  --cyc-base-title: #0f172a;
+  --cyc-base-sub: #334155;
+}
+
+html[data-theme="hc"] {
+  --cyc-outer-bg: #000000;
+  --cyc-outer-stroke: #ffffff;
+  --cyc-title: #ffffff;
+  --cyc-sys-bg: #000000;
+  --cyc-sys-a-stroke: #ff8080;
+  --cyc-sys-a-hdr: #000000;
+  --cyc-sys-b-stroke: #00e5ff;
+  --cyc-sys-b-hdr: #000000;
+  --cyc-hdr-text: #ffff00;
+  --cyc-body-text: #ffffff;
+  --cyc-muted-text: #ffff80;
+  --cyc-badge-bg: #000000;
+  --cyc-card-bg: #000000;
+  --cyc-s1-stroke: #00e5ff;
+  --cyc-s1-tag: #00e5ff;
+  --cyc-s2-stroke: #ffff00;
+  --cyc-s2-tag: #ffff00;
+  --cyc-s3-stroke: #ff99ff;
+  --cyc-s3-tag: #ff99ff;
+  --cyc-s4-stroke: #66ff99;
+  --cyc-s4-tag: #66ff99;
+  --cyc-arrow: #ffffff;
+  --cyc-loop-bg: #000000;
+  --cyc-loop-stroke: #ffff00;
+  --cyc-loop-text: #ffffff;
+  --cyc-base-bg: #000000;
+  --cyc-base-stroke: #ffffff;
+  --cyc-base-title: #ffffff;
+  --cyc-base-sub: #ffff80;
+}
+
+.docc-svg-wrap svg.cyclus-flow-svg,
+html[data-theme="dark"] .docc-svg-wrap svg.cyclus-flow-svg,
+html[data-theme="hc"] .docc-svg-wrap svg.cyclus-flow-svg {
+  filter: none !important;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cyclus-svg-wrap {
+  background: var(--cyc-outer-bg);
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.cyclus-blocks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.cyclus-step-card {
+  cursor: default;
+}
+
+.cyclus-step-card h3 {
+  margin: 0.25rem 0 0.5rem 0;
+  font-size: 1.06rem;
+}
+
+.cyclus-step-card p {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.cyclus-nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.65rem;
+}
+
+@media (max-width: 780px) {
+  .cyclus-blocks-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* === END V23 CYCLUS PAGE & SVG TOKENS === */
