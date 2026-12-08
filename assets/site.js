@@ -99,6 +99,7 @@
     const root = document.documentElement;
     root.setAttribute("data-theme", state.theme);
     root.style.setProperty("--au-font-scale", String(Number(state.scale) / 100));
+    root.setAttribute("data-font-scale", String(state.scale || "100"));
     root.setAttribute("data-spacing", state.spacing === "wide" ? "wide" : "normal");
     root.setAttribute("data-quiet", state.quiet === "true" ? "true" : "false");
     /* Taal strikt per spoor: index/eu=en, nl=nl */

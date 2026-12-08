@@ -10221,3 +10221,80 @@ html[data-theme="hc"] .docc-svg-wrap svg.cyclus-flow-svg {
   }
 }
 /* === END V23 CYCLUS PAGE & SVG TOKENS === */
+
+/* === V23 MOBILE 1-ROW TOPBAR & BRAND-TLD OVERRIDE === */
+.site-topbar {
+  overflow: visible;
+}
+
+@media (max-width: 768px) {
+  .site-topbar {
+    overflow: visible;
+  }
+  .brand-tld {
+    display: none;
+  }
+  .site-topbar .topbar-inner {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+    padding: 0.35rem 0.5rem;
+  }
+  .brand-link {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: clamp(0.95rem, 4.2vw, 1.15rem);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    gap: 0.35rem;
+  }
+  .topbar-controls {
+    flex: 0 0 auto;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .topbar-controls .ctrl-btn,
+  .topbar-controls .lang-switch-btn,
+  .topbar-controls #siteAudioBtn,
+  .topbar-controls .mobile-menu-btn {
+    min-width: 34px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0 0.4rem;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .topbar-controls .mobile-menu-btn .ctrl-full-label,
+  .topbar-controls #globalSearchBtn .ctrl-full-label,
+  .topbar-controls #settingsToggleBtn .ctrl-full-label,
+  .topbar-controls #siteAudioBtn .audio-btn-label {
+    display: none;
+  }
+  .topbar-controls .mobile-menu-btn .ctrl-short-icon,
+  .topbar-controls #globalSearchBtn .ctrl-short-icon,
+  .topbar-controls #settingsToggleBtn .ctrl-short-icon,
+  .topbar-controls #siteAudioBtn .ctrl-short-icon {
+    display: inline;
+    font-size: 1rem;
+    line-height: 1;
+  }
+  .primary-nav.is-open {
+    z-index: 1020;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  html[data-font-scale="150"] .site-topbar .topbar-inner {
+    flex-wrap: wrap;
+  }
+}
+/* === END V23 MOBILE 1-ROW TOPBAR & BRAND-TLD OVERRIDE === */
