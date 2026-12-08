@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "08-12-2026",
   "total_orgs": 79,
-  "total_records": 1078,
+  "total_records": 1081,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -41,7 +41,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "ec",
           "label": "Europese Commissie",
           "subtitle": "EU-verdragstoezicht & DG EMPL",
-          "record_count": 21,
+          "record_count": 22,
           "href": "feitenregister.html#ec"
         },
         {
@@ -171,7 +171,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "gemeentesluis",
           "label": "Gemeente Sluis",
           "subtitle": "Zeeuws-Vlaamse gemeenteraad & griffie",
-          "record_count": 1,
+          "record_count": 2,
           "href": "feitenregister.html#gemeentesluis"
         },
         {
@@ -631,7 +631,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "onafhankelijkeexpertsnl",
           "label": "Onafhankelijke Experts (NL)",
           "subtitle": "Medische & functionele toetsing (NL)",
-          "record_count": 10,
+          "record_count": 11,
           "href": "feitenregister.html#onafhankelijkeexpertsnl"
         }
       ],
