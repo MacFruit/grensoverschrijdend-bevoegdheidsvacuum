@@ -5,6 +5,33 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "09-12-2026",
+      "org_key": "sabewazeeland",
+      "org_label": "Sabewa Zeeland",
+      "direction": "UIT",
+      "title": "Aanvulling AP-onderzoek 2026-044829 (code 9ff7-e4bb, zaaknr. 2026-047604)",
+      "href_from_root": "nl/feitenregister.html#sabewazeeland",
+      "href_from_nl": "feitenregister.html#sabewazeeland"
+    },
+    {
+      "date": "09-12-2026",
+      "org_key": "autoriteitpersoonsgegevens",
+      "org_label": "Autoriteit Persoonsgegevens",
+      "direction": "UIT",
+      "title": "Negendes AVG-klacht tegen essent Nederland b.v. / Energiedirect (code 4db8-a64b, zaaknr. 2026-047605)",
+      "href_from_root": "nl/feitenregister.html#autoriteitpersoonsgegevens",
+      "href_from_nl": "feitenregister.html#autoriteitpersoonsgegevens"
+    },
+    {
+      "date": "09-12-2026",
+      "org_key": "energiedirect",
+      "org_label": "Energiedirect",
+      "direction": "UIT",
+      "title": "AP-handhavingsklacht essent / Energiedirect (code 4db8-a64b, zaaknr. 2026-047605)",
+      "href_from_root": "nl/feitenregister.html#energiedirect",
+      "href_from_nl": "feitenregister.html#energiedirect"
+    },
+    {
+      "date": "09-12-2026",
       "org_key": "riziv",
       "org_label": "RIZIV",
       "direction": "UIT",
@@ -22,11 +49,20 @@ window.LATEST_UPDATES = {
       "href_from_nl": "feitenregister.html#cmchristelijkemutualiteit"
     },
     {
-      "date": "09-12-2026",
+      "date": "08-12-2026",
+      "org_key": "autoriteitpersoonsgegevens",
+      "org_label": "Autoriteit Persoonsgegevens",
+      "direction": "UIT",
+      "title": "Aanvullende klacht ING Nederland n.v. zaak 2026-047367 bij zaak 2026-046525",
+      "href_from_root": "nl/feitenregister.html#autoriteitpersoonsgegevens",
+      "href_from_nl": "feitenregister.html#autoriteitpersoonsgegevens"
+    },
+    {
+      "date": "08-12-2026",
       "org_key": "energiedirect",
       "org_label": "Energiedirect",
-      "direction": "UIT",
-      "title": "Formele factuur- en bestuursklacht en parallel AVG-verzoek (art. 15, 16, 18, 22 en 38 lid 4 AVG)",
+      "direction": "IN",
+      "title": "Directiereactie Energiedirect: Oktoberfactuur definitief tot 1 juli 2027, afwijzing december-uitstel...",
       "href_from_root": "nl/feitenregister.html#energiedirect",
       "href_from_nl": "feitenregister.html#energiedirect"
     },
@@ -56,42 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Kwijtschrift geneeskundige verstrekkingen logopedie via doccle (verplichte uitvoering op vervaldatum rappel)",
       "href_from_root": "nl/feitenregister.html#cmchristelijkemutualiteit",
       "href_from_nl": "feitenregister.html#cmchristelijkemutualiteit"
-    },
-    {
-      "date": "08-12-2026",
-      "org_key": "energiedirect",
-      "org_label": "Energiedirect",
-      "direction": "IN",
-      "title": "Directiereactie Energiedirect: Oktoberfactuur definitief tot 1 juli 2027, afwijzing december-uitstel...",
-      "href_from_root": "nl/feitenregister.html#energiedirect",
-      "href_from_nl": "feitenregister.html#energiedirect"
-    },
-    {
-      "date": "08-12-2026",
-      "org_key": "reizendoorzeeland",
-      "org_label": "Reizen door Zeeland",
-      "direction": "IN",
-      "title": "Antwoord Reizen door Zeeland UZA Edegem geen goedgekeurde puntbestemming",
-      "href_from_root": "nl/feitenregister.html#reizendoorzeeland",
-      "href_from_nl": "feitenregister.html#reizendoorzeeland"
-    },
-    {
-      "date": "08-12-2026",
-      "org_key": "mediapubliekeintellectuelen",
-      "org_label": "Media & Publiek Debat",
-      "direction": "UIT",
-      "title": "Redactiesignalen het financieele dagblad en avrotros radar over geautomatiseerde bankdruk (ING)",
-      "href_from_root": "nl/feitenregister.html#mediapubliekeintellectuelen",
-      "href_from_nl": "feitenregister.html#mediapubliekeintellectuelen"
-    },
-    {
-      "date": "08-12-2026",
-      "org_key": "ingnederland",
-      "org_label": "ING Nederland",
-      "direction": "UIT",
-      "title": "Governance- en toezichtssignalen ING group dpo, stichting BKR en dnb (creq:chv944mbq)",
-      "href_from_root": "nl/feitenregister.html#ingnederland",
-      "href_from_nl": "feitenregister.html#ingnederland"
     }
   ]
 };

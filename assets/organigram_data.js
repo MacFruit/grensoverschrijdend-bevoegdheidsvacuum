@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "09-12-2026",
   "total_orgs": 79,
-  "total_records": 1094,
+  "total_records": 1100,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -259,7 +259,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "autoriteitpersoonsgegevens",
           "label": "Autoriteit Persoonsgegevens",
           "subtitle": "Nederlandse AVG-toezichthouder",
-          "record_count": 8,
+          "record_count": 10,
           "href": "feitenregister.html#autoriteitpersoonsgegevens"
         },
         {
@@ -444,7 +444,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "sabewazeeland",
           "label": "Sabewa Zeeland",
           "subtitle": "Lokale belastingheffing & kwijtschelding",
-          "record_count": 11,
+          "record_count": 12,
           "href": "feitenregister.html#sabewazeeland"
         },
         {
@@ -486,7 +486,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "energiedirect",
           "label": "Energiedirect",
           "subtitle": "Energielevering & facturatiehuishouden",
-          "record_count": 20,
+          "record_count": 23,
           "href": "feitenregister.html#energiedirect"
         },
         {
