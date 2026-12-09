@@ -7,10 +7,19 @@ window.LATEST_UPDATES = {
       "date": "09-12-2026",
       "org_key": "energiedirect",
       "org_label": "Energiedirect",
-      "direction": "IN",
-      "title": "Klantportaal factuuroverzicht ontbrekende novemberfactuur en afwijkende factuurstatus",
+      "direction": "UIT",
+      "title": "Formele factuur- en bestuursklacht en parallel AVG-verzoek (art. 15, 16, 18, 22 en 38 lid 4 AVG)",
       "href_from_root": "nl/feitenregister.html#energiedirect",
       "href_from_nl": "feitenregister.html#energiedirect"
+    },
+    {
+      "date": "08-12-2026",
+      "org_key": "cmchristelijkemutualiteit",
+      "org_label": "CM Mutualiteit",
+      "direction": "IN",
+      "title": "Kwijtschrift geneeskundige verstrekkingen logopedie via doccle (verplichte uitvoering op vervaldatum rappel)",
+      "href_from_root": "nl/feitenregister.html#cmchristelijkemutualiteit",
+      "href_from_nl": "feitenregister.html#cmchristelijkemutualiteit"
     },
     {
       "date": "08-12-2026",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Reactie Lijst Babijn Sluis doorsturing naar Provincie Zeeland en Gemeente Sluis",
       "href_from_root": "nl/feitenregister.html#gemeentesluis",
       "href_from_nl": "feitenregister.html#gemeentesluis"
-    },
-    {
-      "date": "07-12-2026",
-      "org_key": "energiedirect",
-      "org_label": "Energiedirect",
-      "direction": "IN",
-      "title": "Geautomatiseerde reactie Energiedirect buiten gemachtigd kanaal: Sjabloon contractverlenging en interne...",
-      "href_from_root": "nl/feitenregister.html#energiedirect",
-      "href_from_nl": "feitenregister.html#energiedirect"
     }
   ]
 };
