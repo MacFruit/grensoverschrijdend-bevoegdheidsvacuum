@@ -5,21 +5,21 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "09-12-2026",
+      "org_key": "energiedirect",
+      "org_label": "Energiedirect",
+      "direction": "IN",
+      "title": "Reactie e.on se group data protection: Geen verantwoordelijke en aanbod doorsturen naar fg essent",
+      "href_from_root": "nl/feitenregister.html#energiedirect",
+      "href_from_nl": "feitenregister.html#energiedirect"
+    },
+    {
+      "date": "09-12-2026",
       "org_key": "uzgent",
       "org_label": "UZ Gent",
       "direction": "IN",
       "title": "Gedeeltelijke zivver-reactie ombudsdienst op verzoek 23 november",
       "href_from_root": "nl/feitenregister.html#uzgent",
       "href_from_nl": "feitenregister.html#uzgent"
-    },
-    {
-      "date": "09-12-2026",
-      "org_key": "energiedirect",
-      "org_label": "Energiedirect",
-      "direction": "UIT",
-      "title": "AP-handhavingsklacht essent / Energiedirect (code 4db8-a64b, zaaknr. 2026-047605)",
-      "href_from_root": "nl/feitenregister.html#energiedirect",
-      "href_from_nl": "feitenregister.html#energiedirect"
     },
     {
       "date": "09-12-2026",
@@ -59,6 +59,15 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "08-12-2026",
+      "org_key": "energiedirect",
+      "org_label": "Energiedirect",
+      "direction": "IN",
+      "title": "Directiereactie Energiedirect: Oktoberfactuur definitief tot 1 juli 2027, afwijzing december-uitstel...",
+      "href_from_root": "nl/feitenregister.html#energiedirect",
+      "href_from_nl": "feitenregister.html#energiedirect"
+    },
+    {
+      "date": "08-12-2026",
       "org_key": "uzgent",
       "org_label": "UZ Gent",
       "direction": "IN",
@@ -74,15 +83,6 @@ window.LATEST_UPDATES = {
       "title": "Geactualiseerd vitalink-sumehr en CoZo-documentlogging",
       "href_from_root": "nl/feitenregister.html#huisartsenpraktijktervierschaar",
       "href_from_nl": "feitenregister.html#huisartsenpraktijktervierschaar"
-    },
-    {
-      "date": "08-12-2026",
-      "org_key": "energiedirect",
-      "org_label": "Energiedirect",
-      "direction": "IN",
-      "title": "Directiereactie Energiedirect: Oktoberfactuur definitief tot 1 juli 2027, afwijzing december-uitstel...",
-      "href_from_root": "nl/feitenregister.html#energiedirect",
-      "href_from_nl": "feitenregister.html#energiedirect"
     },
     {
       "date": "08-12-2026",
