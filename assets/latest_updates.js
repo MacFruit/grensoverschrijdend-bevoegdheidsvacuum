@@ -1,16 +1,16 @@
 window.LATEST_UPDATES = {
-  "updated_iso": "2026-12-08",
-  "updated_nl": "08-12-2026",
-  "updated_en": "2026-12-08",
+  "updated_iso": "2026-12-09",
+  "updated_nl": "09-12-2026",
+  "updated_en": "2026-12-09",
   "items": [
     {
-      "date": "08-12-2026",
-      "org_key": "onafhankelijkeexpertsbe",
-      "org_label": "Onafhankelijke Experts (BE)",
-      "direction": "UIT",
-      "title": "Aanvraag eenmalig consult niet-behandelend arts medisch attest afsluitverbod",
-      "href_from_root": "nl/feitenregister.html#onafhankelijkeexpertsbe",
-      "href_from_nl": "feitenregister.html#onafhankelijkeexpertsbe"
+      "date": "09-12-2026",
+      "org_key": "energiedirect",
+      "org_label": "Energiedirect",
+      "direction": "IN",
+      "title": "Klantportaal factuuroverzicht ontbrekende novemberfactuur en afwijkende factuurstatus",
+      "href_from_root": "nl/feitenregister.html#energiedirect",
+      "href_from_nl": "feitenregister.html#energiedirect"
     },
     {
       "date": "08-12-2026",
@@ -20,6 +20,15 @@ window.LATEST_UPDATES = {
       "title": "Directiereactie Energiedirect: Oktoberfactuur definitief tot 1 juli 2027, afwijzing december-uitstel...",
       "href_from_root": "nl/feitenregister.html#energiedirect",
       "href_from_nl": "feitenregister.html#energiedirect"
+    },
+    {
+      "date": "08-12-2026",
+      "org_key": "onafhankelijkeexpertsbe",
+      "org_label": "Onafhankelijke Experts (BE)",
+      "direction": "UIT",
+      "title": "Aanvraag eenmalig consult niet-behandelend arts medisch attest afsluitverbod",
+      "href_from_root": "nl/feitenregister.html#onafhankelijkeexpertsbe",
+      "href_from_nl": "feitenregister.html#onafhankelijkeexpertsbe"
     },
     {
       "date": "08-12-2026",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Geautomatiseerde reactie Energiedirect buiten gemachtigd kanaal: Sjabloon contractverlenging en interne...",
       "href_from_root": "nl/feitenregister.html#energiedirect",
       "href_from_nl": "feitenregister.html#energiedirect"
-    },
-    {
-      "date": "07-12-2026",
-      "org_key": "reizendoorzeeland",
-      "org_label": "Reizen door Zeeland",
-      "direction": "UIT",
-      "title": "Verzoek overzicht goedgekeurde Belgische puntbestemmingen en continuiteit vanaf 13 december 2026 (EBS)",
-      "href_from_root": "nl/feitenregister.html#reizendoorzeeland",
-      "href_from_nl": "feitenregister.html#reizendoorzeeland"
     }
   ]
 };
