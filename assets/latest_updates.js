@@ -5,6 +5,24 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "09-12-2026",
+      "org_key": "riziv",
+      "org_label": "RIZIV",
+      "direction": "UIT",
+      "title": "2e herinnering bevoegde directies inzake kennisgeving 24 november 2026 en 1e herinnering 2 december 2026",
+      "href_from_root": "nl/feitenregister.html#riziv",
+      "href_from_nl": "feitenregister.html#riziv"
+    },
+    {
+      "date": "09-12-2026",
+      "org_key": "cmchristelijkemutualiteit",
+      "org_label": "CM Mutualiteit",
+      "direction": "IN",
+      "title": "Automatische ontvangstbevestiging CM-klachtendienst na 2e herinnering",
+      "href_from_root": "nl/feitenregister.html#cmchristelijkemutualiteit",
+      "href_from_nl": "feitenregister.html#cmchristelijkemutualiteit"
+    },
+    {
+      "date": "09-12-2026",
       "org_key": "energiedirect",
       "org_label": "Energiedirect",
       "direction": "UIT",
@@ -74,24 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Aanvullende klacht ING Nederland n.v. zaak 2026-047367 bij zaak 2026-046525",
       "href_from_root": "nl/feitenregister.html#autoriteitpersoonsgegevens",
       "href_from_nl": "feitenregister.html#autoriteitpersoonsgegevens"
-    },
-    {
-      "date": "08-12-2026",
-      "org_key": "onafhankelijkeexpertsnl",
-      "org_label": "Onafhankelijke Experts (NL)",
-      "direction": "IN",
-      "title": "Reactie koninklijke visio goes voorwaarden visueel functieonderzoek",
-      "href_from_root": "nl/feitenregister.html#onafhankelijkeexpertsnl",
-      "href_from_nl": "feitenregister.html#onafhankelijkeexpertsnl"
-    },
-    {
-      "date": "08-12-2026",
-      "org_key": "gemeentesluis",
-      "org_label": "Gemeente Sluis",
-      "direction": "IN",
-      "title": "Reactie Lijst Babijn Sluis doorsturing naar Provincie Zeeland en Gemeente Sluis",
-      "href_from_root": "nl/feitenregister.html#gemeentesluis",
-      "href_from_nl": "feitenregister.html#gemeentesluis"
     }
   ]
 };

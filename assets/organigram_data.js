@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "09-12-2026",
   "total_orgs": 79,
-  "total_records": 1092,
+  "total_records": 1095,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -304,7 +304,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "riziv",
           "label": "RIZIV",
           "subtitle": "Ziekte- en invaliditeitsverzekering (BE)",
-          "record_count": 16,
+          "record_count": 17,
           "href": "feitenregister.html#riziv"
         },
         {
@@ -400,7 +400,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "cmchristelijkemutualiteit",
           "label": "CM Mutualiteit",
           "subtitle": "Ziekenfonds & verdragsaansluiting (BE)",
-          "record_count": 71,
+          "record_count": 73,
           "href": "feitenregister.html#cmchristelijkemutualiteit"
         },
         {
