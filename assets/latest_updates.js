@@ -32,6 +32,24 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "08-12-2026",
+      "org_key": "onafhankelijkeexpertsnl",
+      "org_label": "Onafhankelijke Experts (NL)",
+      "direction": "IN",
+      "title": "Reactie koninklijke visio goes voorwaarden visueel functieonderzoek",
+      "href_from_root": "nl/feitenregister.html#onafhankelijkeexpertsnl",
+      "href_from_nl": "feitenregister.html#onafhankelijkeexpertsnl"
+    },
+    {
+      "date": "08-12-2026",
+      "org_key": "onafhankelijkeexpertsbe",
+      "org_label": "Onafhankelijke Experts (BE)",
+      "direction": "UIT",
+      "title": "Aanvraag eenmalig consult niet-behandelend arts medisch attest afsluitverbod",
+      "href_from_root": "nl/feitenregister.html#onafhankelijkeexpertsbe",
+      "href_from_nl": "feitenregister.html#onafhankelijkeexpertsbe"
+    },
+    {
+      "date": "08-12-2026",
       "org_key": "cmchristelijkemutualiteit",
       "org_label": "CM Mutualiteit",
       "direction": "IN",
@@ -47,15 +65,6 @@ window.LATEST_UPDATES = {
       "title": "Directiereactie Energiedirect: Oktoberfactuur definitief tot 1 juli 2027, afwijzing december-uitstel...",
       "href_from_root": "nl/feitenregister.html#energiedirect",
       "href_from_nl": "feitenregister.html#energiedirect"
-    },
-    {
-      "date": "08-12-2026",
-      "org_key": "onafhankelijkeexpertsbe",
-      "org_label": "Onafhankelijke Experts (BE)",
-      "direction": "UIT",
-      "title": "Aanvraag eenmalig consult niet-behandelend arts medisch attest afsluitverbod",
-      "href_from_root": "nl/feitenregister.html#onafhankelijkeexpertsbe",
-      "href_from_nl": "feitenregister.html#onafhankelijkeexpertsbe"
     },
     {
       "date": "08-12-2026",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Governance- en toezichtssignalen ING group dpo, stichting BKR en dnb (creq:chv944mbq)",
       "href_from_root": "nl/feitenregister.html#ingnederland",
       "href_from_nl": "feitenregister.html#ingnederland"
-    },
-    {
-      "date": "08-12-2026",
-      "org_key": "autoriteitpersoonsgegevens",
-      "org_label": "Autoriteit Persoonsgegevens",
-      "direction": "UIT",
-      "title": "Aanvullende klacht ING Nederland n.v. zaak 2026-047367 bij zaak 2026-046525",
-      "href_from_root": "nl/feitenregister.html#autoriteitpersoonsgegevens",
-      "href_from_nl": "feitenregister.html#autoriteitpersoonsgegevens"
     }
   ]
 };
