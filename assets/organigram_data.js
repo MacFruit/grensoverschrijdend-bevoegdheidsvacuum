@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "09-12-2026",
   "total_orgs": 79,
-  "total_records": 1100,
+  "total_records": 1104,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -566,7 +566,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "uzgent",
           "label": "UZ Gent",
           "subtitle": "Universitair ziekenhuis derdelijnszorg",
-          "record_count": 67,
+          "record_count": 70,
           "href": "feitenregister.html#uzgent"
         },
         {
@@ -580,7 +580,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "huisartsenpraktijktervierschaar",
           "label": "Huisartsen Ter Vierschaar",
           "subtitle": "Belgische huisartsenzorg eerste lijn",
-          "record_count": 14,
+          "record_count": 15,
           "href": "feitenregister.html#huisartsenpraktijktervierschaar"
         },
         {
