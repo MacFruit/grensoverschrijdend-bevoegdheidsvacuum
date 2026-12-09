@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "09-12-2026",
+      "org_key": "energiedirect",
+      "org_label": "Energiedirect",
+      "direction": "UIT",
+      "title": "AP-handhavingsklacht essent / Energiedirect (code 4db8-a64b, zaaknr. 2026-047605)",
+      "href_from_root": "nl/feitenregister.html#energiedirect",
+      "href_from_nl": "feitenregister.html#energiedirect"
+    },
+    {
+      "date": "09-12-2026",
       "org_key": "sabewazeeland",
       "org_label": "Sabewa Zeeland",
       "direction": "UIT",
@@ -20,15 +29,6 @@ window.LATEST_UPDATES = {
       "title": "Negendes AVG-klacht tegen essent Nederland b.v. / Energiedirect (code 4db8-a64b, zaaknr. 2026-047605)",
       "href_from_root": "nl/feitenregister.html#autoriteitpersoonsgegevens",
       "href_from_nl": "feitenregister.html#autoriteitpersoonsgegevens"
-    },
-    {
-      "date": "09-12-2026",
-      "org_key": "energiedirect",
-      "org_label": "Energiedirect",
-      "direction": "UIT",
-      "title": "AP-handhavingsklacht essent / Energiedirect (code 4db8-a64b, zaaknr. 2026-047605)",
-      "href_from_root": "nl/feitenregister.html#energiedirect",
-      "href_from_nl": "feitenregister.html#energiedirect"
     },
     {
       "date": "09-12-2026",
@@ -50,21 +50,21 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "08-12-2026",
-      "org_key": "autoriteitpersoonsgegevens",
-      "org_label": "Autoriteit Persoonsgegevens",
-      "direction": "UIT",
-      "title": "Aanvullende klacht ING Nederland n.v. zaak 2026-047367 bij zaak 2026-046525",
-      "href_from_root": "nl/feitenregister.html#autoriteitpersoonsgegevens",
-      "href_from_nl": "feitenregister.html#autoriteitpersoonsgegevens"
-    },
-    {
-      "date": "08-12-2026",
       "org_key": "energiedirect",
       "org_label": "Energiedirect",
       "direction": "IN",
       "title": "Directiereactie Energiedirect: Oktoberfactuur definitief tot 1 juli 2027, afwijzing december-uitstel...",
       "href_from_root": "nl/feitenregister.html#energiedirect",
       "href_from_nl": "feitenregister.html#energiedirect"
+    },
+    {
+      "date": "08-12-2026",
+      "org_key": "autoriteitpersoonsgegevens",
+      "org_label": "Autoriteit Persoonsgegevens",
+      "direction": "UIT",
+      "title": "Aanvullende klacht ING Nederland n.v. zaak 2026-047367 bij zaak 2026-046525",
+      "href_from_root": "nl/feitenregister.html#autoriteitpersoonsgegevens",
+      "href_from_nl": "feitenregister.html#autoriteitpersoonsgegevens"
     },
     {
       "date": "08-12-2026",
