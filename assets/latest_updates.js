@@ -5,21 +5,30 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "09-12-2026",
+      "org_key": "uzgent",
+      "org_label": "UZ Gent",
+      "direction": "UIT",
+      "title": "Vervolgreactie ombudsdienst en dpo over epd-hiaten en wilsverklaring",
+      "href_from_root": "nl/feitenregister.html#uzgent",
+      "href_from_nl": "feitenregister.html#uzgent"
+    },
+    {
+      "date": "09-12-2026",
+      "org_key": "provinciezeeland",
+      "org_label": "Provincie Zeeland",
+      "direction": "IN",
+      "title": "Bevestiging agendering commissievergadering economie 22 januari 2027",
+      "href_from_root": "nl/feitenregister.html#provinciezeeland",
+      "href_from_nl": "feitenregister.html#provinciezeeland"
+    },
+    {
+      "date": "09-12-2026",
       "org_key": "energiedirect",
       "org_label": "Energiedirect",
       "direction": "IN",
       "title": "Reactie e.on se group data protection: Geen verantwoordelijke en aanbod doorsturen naar fg essent",
       "href_from_root": "nl/feitenregister.html#energiedirect",
       "href_from_nl": "feitenregister.html#energiedirect"
-    },
-    {
-      "date": "09-12-2026",
-      "org_key": "uzgent",
-      "org_label": "UZ Gent",
-      "direction": "IN",
-      "title": "Gedeeltelijke zivver-reactie ombudsdienst op verzoek 23 november",
-      "href_from_root": "nl/feitenregister.html#uzgent",
-      "href_from_nl": "feitenregister.html#uzgent"
     },
     {
       "date": "09-12-2026",
@@ -59,15 +68,6 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "08-12-2026",
-      "org_key": "energiedirect",
-      "org_label": "Energiedirect",
-      "direction": "IN",
-      "title": "Directiereactie Energiedirect: Oktoberfactuur definitief tot 1 juli 2027, afwijzing december-uitstel...",
-      "href_from_root": "nl/feitenregister.html#energiedirect",
-      "href_from_nl": "feitenregister.html#energiedirect"
-    },
-    {
-      "date": "08-12-2026",
       "org_key": "uzgent",
       "org_label": "UZ Gent",
       "direction": "IN",
@@ -77,21 +77,21 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "08-12-2026",
+      "org_key": "energiedirect",
+      "org_label": "Energiedirect",
+      "direction": "IN",
+      "title": "Directiereactie Energiedirect: Oktoberfactuur definitief tot 1 juli 2027, afwijzing december-uitstel...",
+      "href_from_root": "nl/feitenregister.html#energiedirect",
+      "href_from_nl": "feitenregister.html#energiedirect"
+    },
+    {
+      "date": "08-12-2026",
       "org_key": "huisartsenpraktijktervierschaar",
       "org_label": "Huisartsen Ter Vierschaar",
       "direction": "IN",
       "title": "Geactualiseerd vitalink-sumehr en CoZo-documentlogging",
       "href_from_root": "nl/feitenregister.html#huisartsenpraktijktervierschaar",
       "href_from_nl": "feitenregister.html#huisartsenpraktijktervierschaar"
-    },
-    {
-      "date": "08-12-2026",
-      "org_key": "autoriteitpersoonsgegevens",
-      "org_label": "Autoriteit Persoonsgegevens",
-      "direction": "UIT",
-      "title": "Aanvullende klacht ING Nederland n.v. zaak 2026-047367 bij zaak 2026-046525",
-      "href_from_root": "nl/feitenregister.html#autoriteitpersoonsgegevens",
-      "href_from_nl": "feitenregister.html#autoriteitpersoonsgegevens"
     }
   ]
 };
