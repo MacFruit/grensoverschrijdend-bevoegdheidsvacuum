@@ -8,7 +8,7 @@ window.LATEST_UPDATES = {
       "org_key": "belastingdienst",
       "org_label": "Belastingdienst",
       "direction": "UIT",
-      "title": "Indiening bezwaarschriften AVG-besluit 970 systemen (avg00027-02) en afwijzing herziening/matiging...",
+      "title": "Digitale verzending bezwaarschrift en rectificatieverzoek AVG per e-mail (avg00027-02)",
       "href_from_root": "nl/feitenregister.html#belastingdienst",
       "href_from_nl": "feitenregister.html#belastingdienst"
     },

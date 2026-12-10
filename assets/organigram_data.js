@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "10-12-2026",
   "total_orgs": 79,
-  "total_records": 1117,
+  "total_records": 1118,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -369,7 +369,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "belastingdienst",
           "label": "Belastingdienst",
           "subtitle": "Rijksbelastingen & toeslagen (NL)",
-          "record_count": 35,
+          "record_count": 36,
           "href": "feitenregister.html#belastingdienst"
         },
         {
