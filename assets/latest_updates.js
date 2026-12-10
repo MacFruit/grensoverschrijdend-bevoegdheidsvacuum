@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "10-12-2026",
+      "org_key": "uwv",
+      "org_label": "UWV",
+      "direction": "UIT",
+      "title": "Digitale indiening arbeidsdeskundige vragenlijst deel 2 (aos 33-1411-01), loonbundel 2025 en dossierkoppeling",
+      "href_from_root": "nl/feitenregister.html#uwv",
+      "href_from_nl": "feitenregister.html#uwv"
+    },
+    {
+      "date": "10-12-2026",
       "org_key": "ingnederland",
       "org_label": "ING Nederland",
       "direction": "IN",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Negendes AVG-klacht tegen essent Nederland b.v. / Energiedirect (code 4db8-a64b, zaaknr. 2026-047605)",
       "href_from_root": "nl/feitenregister.html#autoriteitpersoonsgegevens",
       "href_from_nl": "feitenregister.html#autoriteitpersoonsgegevens"
-    },
-    {
-      "date": "09-12-2026",
-      "org_key": "riziv",
-      "org_label": "RIZIV",
-      "direction": "UIT",
-      "title": "2e herinnering bevoegde directies inzake kennisgeving 24 november 2026 en 1e herinnering 2 december 2026",
-      "href_from_root": "nl/feitenregister.html#riziv",
-      "href_from_nl": "feitenregister.html#riziv"
     }
   ]
 };
