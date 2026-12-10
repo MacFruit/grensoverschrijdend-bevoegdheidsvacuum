@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "10-12-2026",
+      "org_key": "strategischebelangenbehartiging",
+      "org_label": "Strategische Belangenbehartiging",
+      "direction": "IN",
+      "title": "Ontvangstbevestiging beleidscel op terreinobservaties grensarbeid en interoperabiliteit (2026-0791)",
+      "href_from_root": "nl/feitenregister.html#strategischebelangenbehartiging",
+      "href_from_nl": "feitenregister.html#strategischebelangenbehartiging"
+    },
+    {
+      "date": "10-12-2026",
       "org_key": "fodfinancien",
       "org_label": "FOD Financiën",
       "direction": "IN",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Aanvulling AP-onderzoek 2026-044829 (code 9ff7-e4bb, zaaknr. 2026-047604)",
       "href_from_root": "nl/feitenregister.html#sabewazeeland",
       "href_from_nl": "feitenregister.html#sabewazeeland"
-    },
-    {
-      "date": "09-12-2026",
-      "org_key": "autoriteitpersoonsgegevens",
-      "org_label": "Autoriteit Persoonsgegevens",
-      "direction": "UIT",
-      "title": "Negendes AVG-klacht tegen essent Nederland b.v. / Energiedirect (code 4db8-a64b, zaaknr. 2026-047605)",
-      "href_from_root": "nl/feitenregister.html#autoriteitpersoonsgegevens",
-      "href_from_nl": "feitenregister.html#autoriteitpersoonsgegevens"
     }
   ]
 };

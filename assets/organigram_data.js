@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "10-12-2026",
   "total_orgs": 79,
-  "total_records": 1120,
+  "total_records": 1121,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -537,7 +537,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "strategischebelangenbehartiging",
           "label": "Strategische Belangenbehartiging",
           "subtitle": "Juridische & maatschappelijke koepels",
-          "record_count": 22,
+          "record_count": 23,
           "href": "feitenregister.html#strategischebelangenbehartiging"
         },
         {
