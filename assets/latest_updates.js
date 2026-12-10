@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "10-12-2026",
+      "org_key": "belastingdienst",
+      "org_label": "Belastingdienst",
+      "direction": "UIT",
+      "title": "Indiening bezwaarschriften AVG-besluit 970 systemen (avg00027-02) en afwijzing herziening/matiging...",
+      "href_from_root": "nl/feitenregister.html#belastingdienst",
+      "href_from_nl": "feitenregister.html#belastingdienst"
+    },
+    {
+      "date": "10-12-2026",
       "org_key": "uwv",
       "org_label": "UWV",
       "direction": "UIT",
@@ -20,15 +29,6 @@ window.LATEST_UPDATES = {
       "title": "Analoge vooraankondiging BKR-registratie (dagtekening 03-12-2026, 7 dagen postvertraging)",
       "href_from_root": "nl/feitenregister.html#ingnederland",
       "href_from_nl": "feitenregister.html#ingnederland"
-    },
-    {
-      "date": "10-12-2026",
-      "org_key": "belastingdienst",
-      "org_label": "Belastingdienst",
-      "direction": "IN",
-      "title": "Afwijzing herzienings- en matigingsverzoek zorgtoeslag 2025 (kenmerk herz a)",
-      "href_from_root": "nl/feitenregister.html#belastingdienst",
-      "href_from_nl": "feitenregister.html#belastingdienst"
     },
     {
       "date": "10-12-2026",
