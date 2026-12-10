@@ -5,10 +5,28 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "10-12-2026",
+      "org_key": "zorgsaam",
+      "org_label": "ZorgSaam",
+      "direction": "UIT",
+      "title": "Aanvraag eenmalige ergotherapeutische belastbaarheidsbeoordeling aan huis",
+      "href_from_root": "nl/feitenregister.html#zorgsaam",
+      "href_from_nl": "feitenregister.html#zorgsaam"
+    },
+    {
+      "date": "10-12-2026",
+      "org_key": "ingnederland",
+      "org_label": "ING Nederland",
+      "direction": "IN",
+      "title": "Analoge vooraankondiging BKR-registratie (dagtekening 03-12-2026, 7 dagen postvertraging)",
+      "href_from_root": "nl/feitenregister.html#ingnederland",
+      "href_from_nl": "feitenregister.html#ingnederland"
+    },
+    {
+      "date": "10-12-2026",
       "org_key": "fodfinancien",
       "org_label": "FOD Financiën",
-      "direction": "UIT",
-      "title": "Laatste aanmaning AVG-inzageverzoek en dac-datastromen (overschrijding 3-maandengrens)",
+      "direction": "IN",
+      "title": "Ontvangstbevestiging formele klacht dienst klachtenbeheer (referentie complaints-164260)",
       "href_from_root": "nl/feitenregister.html#fodfinancien",
       "href_from_nl": "feitenregister.html#fodfinancien"
     },
@@ -74,24 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Automatische ontvangstbevestiging CM-klachtendienst na 2e herinnering",
       "href_from_root": "nl/feitenregister.html#cmchristelijkemutualiteit",
       "href_from_nl": "feitenregister.html#cmchristelijkemutualiteit"
-    },
-    {
-      "date": "08-12-2026",
-      "org_key": "uzgent",
-      "org_label": "UZ Gent",
-      "direction": "IN",
-      "title": "Achteraf opgemaakte brief laserbehandeling zonder verwikkelingsregistratie",
-      "href_from_root": "nl/feitenregister.html#uzgent",
-      "href_from_nl": "feitenregister.html#uzgent"
-    },
-    {
-      "date": "08-12-2026",
-      "org_key": "energiedirect",
-      "org_label": "Energiedirect",
-      "direction": "IN",
-      "title": "Directiereactie Energiedirect: Oktoberfactuur definitief tot 1 juli 2027, afwijzing december-uitstel...",
-      "href_from_root": "nl/feitenregister.html#energiedirect",
-      "href_from_nl": "feitenregister.html#energiedirect"
     }
   ]
 };
