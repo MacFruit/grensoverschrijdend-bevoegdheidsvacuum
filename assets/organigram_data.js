@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "10-12-2026",
   "total_orgs": 79,
-  "total_records": 1118,
+  "total_records": 1120,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -311,7 +311,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "fodfinancien",
           "label": "FOD Financiën",
           "subtitle": "Federale belastingdienst België",
-          "record_count": 15,
+          "record_count": 16,
           "href": "feitenregister.html#fodfinancien"
         },
         {
@@ -369,7 +369,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "belastingdienst",
           "label": "Belastingdienst",
           "subtitle": "Rijksbelastingen & toeslagen (NL)",
-          "record_count": 36,
+          "record_count": 37,
           "href": "feitenregister.html#belastingdienst"
         },
         {

@@ -5,10 +5,19 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "10-12-2026",
+      "org_key": "fodfinancien",
+      "org_label": "FOD Financiën",
+      "direction": "IN",
+      "title": "Onbevoegdverklaring klachtenbeheer en doorverwijzing naar dpo (compl/2026/02527)",
+      "href_from_root": "nl/feitenregister.html#fodfinancien",
+      "href_from_nl": "feitenregister.html#fodfinancien"
+    },
+    {
+      "date": "10-12-2026",
       "org_key": "belastingdienst",
       "org_label": "Belastingdienst",
-      "direction": "UIT",
-      "title": "Digitale verzending bezwaarschrift en rectificatieverzoek AVG per e-mail (avg00027-02)",
+      "direction": "IN",
+      "title": "Ontvangstbevestiging digitaal AVG-bezwaar en vastlegging binnenkomstdatum (avg00027-02)",
       "href_from_root": "nl/feitenregister.html#belastingdienst",
       "href_from_nl": "feitenregister.html#belastingdienst"
     },
@@ -38,15 +47,6 @@ window.LATEST_UPDATES = {
       "title": "Aanvraag eenmalige ergotherapeutische belastbaarheidsbeoordeling aan huis",
       "href_from_root": "nl/feitenregister.html#zorgsaam",
       "href_from_nl": "feitenregister.html#zorgsaam"
-    },
-    {
-      "date": "10-12-2026",
-      "org_key": "fodfinancien",
-      "org_label": "FOD Financiën",
-      "direction": "IN",
-      "title": "Ontvangstbevestiging formele klacht dienst klachtenbeheer (referentie complaints-164260)",
-      "href_from_root": "nl/feitenregister.html#fodfinancien",
-      "href_from_nl": "feitenregister.html#fodfinancien"
     },
     {
       "date": "09-12-2026",
