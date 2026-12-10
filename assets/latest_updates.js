@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "10-12-2026",
+      "org_key": "belastingdienst",
+      "org_label": "Belastingdienst",
+      "direction": "IN",
+      "title": "Afwijzing herzienings- en matigingsverzoek zorgtoeslag 2025 (kenmerk herz a)",
+      "href_from_root": "nl/feitenregister.html#belastingdienst",
+      "href_from_nl": "feitenregister.html#belastingdienst"
+    },
+    {
+      "date": "10-12-2026",
       "org_key": "zorgsaam",
       "org_label": "ZorgSaam",
       "direction": "UIT",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "2e herinnering bevoegde directies inzake kennisgeving 24 november 2026 en 1e herinnering 2 december 2026",
       "href_from_root": "nl/feitenregister.html#riziv",
       "href_from_nl": "feitenregister.html#riziv"
-    },
-    {
-      "date": "09-12-2026",
-      "org_key": "cmchristelijkemutualiteit",
-      "org_label": "CM Mutualiteit",
-      "direction": "IN",
-      "title": "Automatische ontvangstbevestiging CM-klachtendienst na 2e herinnering",
-      "href_from_root": "nl/feitenregister.html#cmchristelijkemutualiteit",
-      "href_from_nl": "feitenregister.html#cmchristelijkemutualiteit"
     }
   ]
 };
