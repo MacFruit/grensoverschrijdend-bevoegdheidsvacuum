@@ -1,8 +1,17 @@
 window.LATEST_UPDATES = {
-  "updated_iso": "2026-12-09",
-  "updated_nl": "09-12-2026",
-  "updated_en": "2026-12-09",
+  "updated_iso": "2026-12-10",
+  "updated_nl": "10-12-2026",
+  "updated_en": "2026-12-10",
   "items": [
+    {
+      "date": "10-12-2026",
+      "org_key": "fodfinancien",
+      "org_label": "FOD Financiën",
+      "direction": "UIT",
+      "title": "Laatste aanmaning AVG-inzageverzoek en dac-datastromen (overschrijding 3-maandengrens)",
+      "href_from_root": "nl/feitenregister.html#fodfinancien",
+      "href_from_nl": "feitenregister.html#fodfinancien"
+    },
     {
       "date": "09-12-2026",
       "org_key": "uzgent",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Directiereactie Energiedirect: Oktoberfactuur definitief tot 1 juli 2027, afwijzing december-uitstel...",
       "href_from_root": "nl/feitenregister.html#energiedirect",
       "href_from_nl": "feitenregister.html#energiedirect"
-    },
-    {
-      "date": "08-12-2026",
-      "org_key": "huisartsenpraktijktervierschaar",
-      "org_label": "Huisartsen Ter Vierschaar",
-      "direction": "IN",
-      "title": "Geactualiseerd vitalink-sumehr en CoZo-documentlogging",
-      "href_from_root": "nl/feitenregister.html#huisartsenpraktijktervierschaar",
-      "href_from_nl": "feitenregister.html#huisartsenpraktijktervierschaar"
     }
   ]
 };
