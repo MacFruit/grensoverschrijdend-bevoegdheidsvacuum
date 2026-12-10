@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "10-12-2026",
+      "org_key": "ingnederland",
+      "org_label": "ING Nederland",
+      "direction": "IN",
+      "title": "Analoge vooraankondiging BKR-registratie (dagtekening 03-12-2026, 7 dagen postvertraging)",
+      "href_from_root": "nl/feitenregister.html#ingnederland",
+      "href_from_nl": "feitenregister.html#ingnederland"
+    },
+    {
+      "date": "10-12-2026",
       "org_key": "belastingdienst",
       "org_label": "Belastingdienst",
       "direction": "IN",
@@ -20,15 +29,6 @@ window.LATEST_UPDATES = {
       "title": "Aanvraag eenmalige ergotherapeutische belastbaarheidsbeoordeling aan huis",
       "href_from_root": "nl/feitenregister.html#zorgsaam",
       "href_from_nl": "feitenregister.html#zorgsaam"
-    },
-    {
-      "date": "10-12-2026",
-      "org_key": "ingnederland",
-      "org_label": "ING Nederland",
-      "direction": "IN",
-      "title": "Analoge vooraankondiging BKR-registratie (dagtekening 03-12-2026, 7 dagen postvertraging)",
-      "href_from_root": "nl/feitenregister.html#ingnederland",
-      "href_from_nl": "feitenregister.html#ingnederland"
     },
     {
       "date": "10-12-2026",
