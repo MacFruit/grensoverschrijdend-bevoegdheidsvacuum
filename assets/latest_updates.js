@@ -1,8 +1,44 @@
 window.LATEST_UPDATES = {
-  "updated_iso": "2026-12-10",
-  "updated_nl": "10-12-2026",
-  "updated_en": "2026-12-10",
+  "updated_iso": "2026-12-12",
+  "updated_nl": "12-12-2026",
+  "updated_en": "2026-12-12",
   "items": [
+    {
+      "date": "12-12-2026",
+      "org_key": "evides",
+      "org_label": "Evides Waterbedrijf",
+      "direction": "IN",
+      "title": "Automatische melding mislukte incasso f332 buiten machtiging om (eur 32,00)",
+      "href_from_root": "nl/feitenregister.html#evides",
+      "href_from_nl": "feitenregister.html#evides"
+    },
+    {
+      "date": "11-12-2026",
+      "org_key": "energiedirect",
+      "org_label": "Energiedirect",
+      "direction": "IN",
+      "title": "F300-reactie klachtenafdeling en tegenstrijdige app-statussen",
+      "href_from_root": "nl/feitenregister.html#energiedirect",
+      "href_from_nl": "feitenregister.html#energiedirect"
+    },
+    {
+      "date": "11-12-2026",
+      "org_key": "zorgsaam",
+      "org_label": "ZorgSaam",
+      "direction": "IN",
+      "title": "Reactie ergotherapie: Huisartsverwijzing aan huis en wachttijd januari 2027",
+      "href_from_root": "nl/feitenregister.html#zorgsaam",
+      "href_from_nl": "feitenregister.html#zorgsaam"
+    },
+    {
+      "date": "10-12-2026",
+      "org_key": "zorgsaam",
+      "org_label": "ZorgSaam",
+      "direction": "UIT",
+      "title": "Aanvraag eenmalige ergotherapeutische belastbaarheidsbeoordeling aan huis",
+      "href_from_root": "nl/feitenregister.html#zorgsaam",
+      "href_from_nl": "feitenregister.html#zorgsaam"
+    },
     {
       "date": "10-12-2026",
       "org_key": "strategischebelangenbehartiging",
@@ -49,33 +85,6 @@ window.LATEST_UPDATES = {
       "href_from_nl": "feitenregister.html#ingnederland"
     },
     {
-      "date": "10-12-2026",
-      "org_key": "zorgsaam",
-      "org_label": "ZorgSaam",
-      "direction": "UIT",
-      "title": "Aanvraag eenmalige ergotherapeutische belastbaarheidsbeoordeling aan huis",
-      "href_from_root": "nl/feitenregister.html#zorgsaam",
-      "href_from_nl": "feitenregister.html#zorgsaam"
-    },
-    {
-      "date": "09-12-2026",
-      "org_key": "uzgent",
-      "org_label": "UZ Gent",
-      "direction": "UIT",
-      "title": "Vervolgreactie ombudsdienst en dpo over epd-hiaten en wilsverklaring",
-      "href_from_root": "nl/feitenregister.html#uzgent",
-      "href_from_nl": "feitenregister.html#uzgent"
-    },
-    {
-      "date": "09-12-2026",
-      "org_key": "provinciezeeland",
-      "org_label": "Provincie Zeeland",
-      "direction": "IN",
-      "title": "Bevestiging agendering commissievergadering economie 22 januari 2027",
-      "href_from_root": "nl/feitenregister.html#provinciezeeland",
-      "href_from_nl": "feitenregister.html#provinciezeeland"
-    },
-    {
       "date": "09-12-2026",
       "org_key": "energiedirect",
       "org_label": "Energiedirect",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Reactie e.on se group data protection: Geen verantwoordelijke en aanbod doorsturen naar fg essent",
       "href_from_root": "nl/feitenregister.html#energiedirect",
       "href_from_nl": "feitenregister.html#energiedirect"
-    },
-    {
-      "date": "09-12-2026",
-      "org_key": "sabewazeeland",
-      "org_label": "Sabewa Zeeland",
-      "direction": "UIT",
-      "title": "Aanvulling AP-onderzoek 2026-044829 (code 9ff7-e4bb, zaaknr. 2026-047604)",
-      "href_from_root": "nl/feitenregister.html#sabewazeeland",
-      "href_from_nl": "feitenregister.html#sabewazeeland"
     }
   ]
 };

@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
-  "generated_nl": "12-12-2026",
+  "generated_nl": "13-12-2026",
   "total_orgs": 79,
-  "total_records": 1121,
+  "total_records": 1124,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -486,7 +486,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "energiedirect",
           "label": "Energiedirect",
           "subtitle": "Energielevering & facturatiehuishouden",
-          "record_count": 24,
+          "record_count": 25,
           "href": "feitenregister.html#energiedirect"
         },
         {
@@ -500,7 +500,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "evides",
           "label": "Evides Waterbedrijf",
           "subtitle": "Drinkwatervoorziening Zeeland",
-          "record_count": 15,
+          "record_count": 16,
           "href": "feitenregister.html#evides"
         },
         {
@@ -617,7 +617,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "zorgsaam",
           "label": "ZorgSaam",
           "subtitle": "Regionaal ziekenhuis Zeeuws-Vlaanderen",
-          "record_count": 20,
+          "record_count": 21,
           "href": "feitenregister.html#zorgsaam"
         },
         {
