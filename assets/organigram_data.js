@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "14-12-2026",
   "total_orgs": 79,
-  "total_records": 1128,
+  "total_records": 1130,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -451,7 +451,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "reizendoorzeeland",
           "label": "Reizen door Zeeland",
           "subtitle": "Wmo-vervoer & doelgroepenvervoer",
-          "record_count": 28,
+          "record_count": 29,
           "href": "feitenregister.html#reizendoorzeeland"
         },
         {
@@ -566,7 +566,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "uzgent",
           "label": "UZ Gent",
           "subtitle": "Universitair ziekenhuis derdelijnszorg",
-          "record_count": 72,
+          "record_count": 73,
           "href": "feitenregister.html#uzgent"
         },
         {

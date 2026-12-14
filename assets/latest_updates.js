@@ -5,10 +5,19 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "14-12-2026",
+      "org_key": "reizendoorzeeland",
+      "org_label": "Reizen door Zeeland",
+      "direction": "UIT",
+      "title": "1e herinnering: Verzoek overzicht goedgekeurde Belgische puntbestemmingen bij EBS-overgang (Wmo-pas 238104022)",
+      "href_from_root": "nl/feitenregister.html#reizendoorzeeland",
+      "href_from_nl": "feitenregister.html#reizendoorzeeland"
+    },
+    {
+      "date": "14-12-2026",
       "org_key": "uzgent",
       "org_label": "UZ Gent",
-      "direction": "IN",
-      "title": "Afwijzende reactie functionaris voor gegevensbescherming op verzoek dossierverstrekking en AVG-punten",
+      "direction": "UIT",
+      "title": "Vervolgbericht aan fg en ombudsdienst UZ Gent over dossier poli oogheelkunde en gegevensverwerking",
       "href_from_root": "nl/feitenregister.html#uzgent",
       "href_from_nl": "feitenregister.html#uzgent"
     },
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Ontvangstbevestiging beleidscel op terreinobservaties grensarbeid en interoperabiliteit (2026-0791)",
       "href_from_root": "nl/feitenregister.html#strategischebelangenbehartiging",
       "href_from_nl": "feitenregister.html#strategischebelangenbehartiging"
-    },
-    {
-      "date": "10-12-2026",
-      "org_key": "fodfinancien",
-      "org_label": "FOD Financiën",
-      "direction": "IN",
-      "title": "Onbevoegdverklaring klachtenbeheer en doorverwijzing naar dpo (compl/2026/02527)",
-      "href_from_root": "nl/feitenregister.html#fodfinancien",
-      "href_from_nl": "feitenregister.html#fodfinancien"
     }
   ]
 };
