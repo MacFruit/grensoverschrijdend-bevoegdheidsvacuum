@@ -1,8 +1,26 @@
 window.LATEST_UPDATES = {
-  "updated_iso": "2026-12-12",
-  "updated_nl": "12-12-2026",
-  "updated_en": "2026-12-12",
+  "updated_iso": "2026-12-14",
+  "updated_nl": "14-12-2026",
+  "updated_en": "2026-12-14",
   "items": [
+    {
+      "date": "14-12-2026",
+      "org_key": "energiedirect",
+      "org_label": "Energiedirect",
+      "direction": "UIT",
+      "title": "Reactie op bericht 11-12-2026 inzake app-weergave en termijn medische verklaring",
+      "href_from_root": "nl/feitenregister.html#energiedirect",
+      "href_from_nl": "feitenregister.html#energiedirect"
+    },
+    {
+      "date": "14-12-2026",
+      "org_key": "ingnederland",
+      "org_label": "ING Nederland",
+      "direction": "IN",
+      "title": "Bevestiging doorgeleiding door ING België privacy office naar privacy-afdeling ING Nederland en...",
+      "href_from_root": "nl/feitenregister.html#ingnederland",
+      "href_from_nl": "feitenregister.html#ingnederland"
+    },
     {
       "date": "12-12-2026",
       "org_key": "evides",
@@ -29,6 +47,15 @@ window.LATEST_UPDATES = {
       "title": "Reactie ergotherapie: Huisartsverwijzing aan huis en wachttijd januari 2027",
       "href_from_root": "nl/feitenregister.html#zorgsaam",
       "href_from_nl": "feitenregister.html#zorgsaam"
+    },
+    {
+      "date": "10-12-2026",
+      "org_key": "ingnederland",
+      "org_label": "ING Nederland",
+      "direction": "IN",
+      "title": "Analoge vooraankondiging BKR-registratie (dagtekening 03-12-2026, 7 dagen postvertraging)",
+      "href_from_root": "nl/feitenregister.html#ingnederland",
+      "href_from_nl": "feitenregister.html#ingnederland"
     },
     {
       "date": "10-12-2026",
@@ -65,33 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Ontvangstbevestiging digitaal AVG-bezwaar en vastlegging binnenkomstdatum (avg00027-02)",
       "href_from_root": "nl/feitenregister.html#belastingdienst",
       "href_from_nl": "feitenregister.html#belastingdienst"
-    },
-    {
-      "date": "10-12-2026",
-      "org_key": "uwv",
-      "org_label": "UWV",
-      "direction": "UIT",
-      "title": "Digitale indiening arbeidsdeskundige vragenlijst deel 2 (aos 33-1411-01), loonbundel 2025 en dossierkoppeling",
-      "href_from_root": "nl/feitenregister.html#uwv",
-      "href_from_nl": "feitenregister.html#uwv"
-    },
-    {
-      "date": "10-12-2026",
-      "org_key": "ingnederland",
-      "org_label": "ING Nederland",
-      "direction": "IN",
-      "title": "Analoge vooraankondiging BKR-registratie (dagtekening 03-12-2026, 7 dagen postvertraging)",
-      "href_from_root": "nl/feitenregister.html#ingnederland",
-      "href_from_nl": "feitenregister.html#ingnederland"
-    },
-    {
-      "date": "09-12-2026",
-      "org_key": "energiedirect",
-      "org_label": "Energiedirect",
-      "direction": "IN",
-      "title": "Reactie e.on se group data protection: Geen verantwoordelijke en aanbod doorsturen naar fg essent",
-      "href_from_root": "nl/feitenregister.html#energiedirect",
-      "href_from_nl": "feitenregister.html#energiedirect"
     }
   ]
 };
