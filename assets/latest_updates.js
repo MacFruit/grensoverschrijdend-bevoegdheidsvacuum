@@ -5,21 +5,30 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "14-12-2026",
+      "org_key": "uzgent",
+      "org_label": "UZ Gent",
+      "direction": "IN",
+      "title": "Afwijzende reactie functionaris voor gegevensbescherming op verzoek dossierverstrekking en AVG-punten",
+      "href_from_root": "nl/feitenregister.html#uzgent",
+      "href_from_nl": "feitenregister.html#uzgent"
+    },
+    {
+      "date": "14-12-2026",
+      "org_key": "ingnederland",
+      "org_label": "ING Nederland",
+      "direction": "UIT",
+      "title": "Bevestiging doorgeleiding privacyverzoek naar ING Nederland en verzoek om registratiekenmerk",
+      "href_from_root": "nl/feitenregister.html#ingnederland",
+      "href_from_nl": "feitenregister.html#ingnederland"
+    },
+    {
+      "date": "14-12-2026",
       "org_key": "energiedirect",
       "org_label": "Energiedirect",
       "direction": "UIT",
       "title": "Reactie op bericht 11-12-2026 inzake app-weergave en termijn medische verklaring",
       "href_from_root": "nl/feitenregister.html#energiedirect",
       "href_from_nl": "feitenregister.html#energiedirect"
-    },
-    {
-      "date": "14-12-2026",
-      "org_key": "ingnederland",
-      "org_label": "ING Nederland",
-      "direction": "IN",
-      "title": "Bevestiging doorgeleiding door ING België privacy office naar privacy-afdeling ING Nederland en...",
-      "href_from_root": "nl/feitenregister.html#ingnederland",
-      "href_from_nl": "feitenregister.html#ingnederland"
     },
     {
       "date": "12-12-2026",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Onbevoegdverklaring klachtenbeheer en doorverwijzing naar dpo (compl/2026/02527)",
       "href_from_root": "nl/feitenregister.html#fodfinancien",
       "href_from_nl": "feitenregister.html#fodfinancien"
-    },
-    {
-      "date": "10-12-2026",
-      "org_key": "belastingdienst",
-      "org_label": "Belastingdienst",
-      "direction": "IN",
-      "title": "Ontvangstbevestiging digitaal AVG-bezwaar en vastlegging binnenkomstdatum (avg00027-02)",
-      "href_from_root": "nl/feitenregister.html#belastingdienst",
-      "href_from_nl": "feitenregister.html#belastingdienst"
     }
   ]
 };

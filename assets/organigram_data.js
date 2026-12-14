@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "14-12-2026",
   "total_orgs": 79,
-  "total_records": 1126,
+  "total_records": 1128,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -472,7 +472,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "ingnederland",
           "label": "ING Nederland",
           "subtitle": "Huisbank, krediet & BKR-registratie",
-          "record_count": 37,
+          "record_count": 38,
           "href": "feitenregister.html#ingnederland"
         },
         {
@@ -566,7 +566,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "uzgent",
           "label": "UZ Gent",
           "subtitle": "Universitair ziekenhuis derdelijnszorg",
-          "record_count": 71,
+          "record_count": 72,
           "href": "feitenregister.html#uzgent"
         },
         {
