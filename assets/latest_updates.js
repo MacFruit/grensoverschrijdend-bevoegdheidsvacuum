@@ -1,8 +1,35 @@
 window.LATEST_UPDATES = {
-  "updated_iso": "2026-12-14",
-  "updated_nl": "14-12-2026",
-  "updated_en": "2026-12-14",
+  "updated_iso": "2026-12-15",
+  "updated_nl": "15-12-2026",
+  "updated_en": "2026-12-15",
   "items": [
+    {
+      "date": "15-12-2026",
+      "org_key": "ingnederland",
+      "org_label": "ING Nederland",
+      "direction": "IN",
+      "title": "Bevestiging de nederlandsche bank (dnb): Doorgeleiding operationeel risicosignaal ING bank n.v. naar...",
+      "href_from_root": "nl/feitenregister.html#ingnederland",
+      "href_from_nl": "feitenregister.html#ingnederland"
+    },
+    {
+      "date": "15-12-2026",
+      "org_key": "gegevensbeschermingsautoriteit",
+      "org_label": "GBA (België)",
+      "direction": "IN",
+      "title": "Voorwaardelijke sepotwaarschuwing eerstelijnsdienst GBA wegens mogelijk nevengeschil & 7-dagentermijn...",
+      "href_from_root": "nl/feitenregister.html#gegevensbeschermingsautoriteit",
+      "href_from_nl": "feitenregister.html#gegevensbeschermingsautoriteit"
+    },
+    {
+      "date": "14-12-2026",
+      "org_key": "ingnederland",
+      "org_label": "ING Nederland",
+      "direction": "UIT",
+      "title": "Bevestiging doorgeleiding privacyverzoek naar ING Nederland en verzoek om registratiekenmerk",
+      "href_from_root": "nl/feitenregister.html#ingnederland",
+      "href_from_nl": "feitenregister.html#ingnederland"
+    },
     {
       "date": "14-12-2026",
       "org_key": "energiedirect",
@@ -29,15 +56,6 @@ window.LATEST_UPDATES = {
       "title": "Ontvangst factuur regiotaxi 2627978/7004083",
       "href_from_root": "nl/feitenregister.html#reizendoorzeeland",
       "href_from_nl": "feitenregister.html#reizendoorzeeland"
-    },
-    {
-      "date": "14-12-2026",
-      "org_key": "ingnederland",
-      "org_label": "ING Nederland",
-      "direction": "UIT",
-      "title": "Bevestiging doorgeleiding privacyverzoek naar ING Nederland en verzoek om registratiekenmerk",
-      "href_from_root": "nl/feitenregister.html#ingnederland",
-      "href_from_nl": "feitenregister.html#ingnederland"
     },
     {
       "date": "12-12-2026",
@@ -74,24 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Analoge vooraankondiging BKR-registratie (dagtekening 03-12-2026, 7 dagen postvertraging)",
       "href_from_root": "nl/feitenregister.html#ingnederland",
       "href_from_nl": "feitenregister.html#ingnederland"
-    },
-    {
-      "date": "10-12-2026",
-      "org_key": "zorgsaam",
-      "org_label": "ZorgSaam",
-      "direction": "UIT",
-      "title": "Aanvraag eenmalige ergotherapeutische belastbaarheidsbeoordeling aan huis",
-      "href_from_root": "nl/feitenregister.html#zorgsaam",
-      "href_from_nl": "feitenregister.html#zorgsaam"
-    },
-    {
-      "date": "10-12-2026",
-      "org_key": "strategischebelangenbehartiging",
-      "org_label": "Strategische Belangenbehartiging",
-      "direction": "IN",
-      "title": "Ontvangstbevestiging beleidscel op terreinobservaties grensarbeid en interoperabiliteit (2026-0791)",
-      "href_from_root": "nl/feitenregister.html#strategischebelangenbehartiging",
-      "href_from_nl": "feitenregister.html#strategischebelangenbehartiging"
     }
   ]
 };
