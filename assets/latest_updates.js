@@ -8,7 +8,7 @@ window.LATEST_UPDATES = {
       "org_key": "energiedirect",
       "org_label": "Energiedirect",
       "direction": "IN",
-      "title": "Automatische sms en f001-betalingsherinnering bij app-status wordt verwerkt",
+      "title": "Terugdraaiing betaalstatus decemberfactuur, sms-aanmaning en f001-incassodreiging tijdens lopende klacht",
       "href_from_root": "nl/feitenregister.html#energiedirect",
       "href_from_nl": "feitenregister.html#energiedirect"
     },
