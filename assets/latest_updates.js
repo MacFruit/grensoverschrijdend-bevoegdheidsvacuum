@@ -7,8 +7,8 @@ window.LATEST_UPDATES = {
       "date": "14-12-2026",
       "org_key": "reizendoorzeeland",
       "org_label": "Reizen door Zeeland",
-      "direction": "UIT",
-      "title": "1e herinnering: Verzoek overzicht goedgekeurde Belgische puntbestemmingen bij EBS-overgang (Wmo-pas 238104022)",
+      "direction": "IN",
+      "title": "Ontvangst factuur regiotaxi 2627978/7004083",
       "href_from_root": "nl/feitenregister.html#reizendoorzeeland",
       "href_from_nl": "feitenregister.html#reizendoorzeeland"
     },
@@ -16,8 +16,8 @@ window.LATEST_UPDATES = {
       "date": "14-12-2026",
       "org_key": "uzgent",
       "org_label": "UZ Gent",
-      "direction": "UIT",
-      "title": "Vervolgbericht aan fg en ombudsdienst UZ Gent over dossier poli oogheelkunde en gegevensverwerking",
+      "direction": "IN",
+      "title": "Herhaalde afwijzing dpo UZ Gent met verwijzing naar ombudsdienst en externe systemen",
       "href_from_root": "nl/feitenregister.html#uzgent",
       "href_from_nl": "feitenregister.html#uzgent"
     },
