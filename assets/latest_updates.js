@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "14-12-2026",
+      "org_key": "energiedirect",
+      "org_label": "Energiedirect",
+      "direction": "UIT",
+      "title": "Reactie op bericht 11-12-2026 inzake app-weergave en termijn medische verklaring",
+      "href_from_root": "nl/feitenregister.html#energiedirect",
+      "href_from_nl": "feitenregister.html#energiedirect"
+    },
+    {
+      "date": "14-12-2026",
       "org_key": "uzgent",
       "org_label": "UZ Gent",
       "direction": "IN",
@@ -29,15 +38,6 @@ window.LATEST_UPDATES = {
       "title": "Bevestiging doorgeleiding privacyverzoek naar ING Nederland en verzoek om registratiekenmerk",
       "href_from_root": "nl/feitenregister.html#ingnederland",
       "href_from_nl": "feitenregister.html#ingnederland"
-    },
-    {
-      "date": "14-12-2026",
-      "org_key": "energiedirect",
-      "org_label": "Energiedirect",
-      "direction": "UIT",
-      "title": "Reactie op bericht 11-12-2026 inzake app-weergave en termijn medische verklaring",
-      "href_from_root": "nl/feitenregister.html#energiedirect",
-      "href_from_nl": "feitenregister.html#energiedirect"
     },
     {
       "date": "12-12-2026",
