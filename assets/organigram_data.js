@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "15-12-2026",
   "total_orgs": 79,
-  "total_records": 1135,
+  "total_records": 1137,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -194,7 +194,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "gegevensbeschermingsautoriteit",
           "label": "GBA (België)",
           "subtitle": "Belgische privacytoezichthouder (AVG)",
-          "record_count": 6,
+          "record_count": 7,
           "href": "feitenregister.html#gegevensbeschermingsautoriteit"
         },
         {
@@ -486,7 +486,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "energiedirect",
           "label": "Energiedirect",
           "subtitle": "Energielevering & facturatiehuishouden",
-          "record_count": 27,
+          "record_count": 28,
           "href": "feitenregister.html#energiedirect"
         },
         {

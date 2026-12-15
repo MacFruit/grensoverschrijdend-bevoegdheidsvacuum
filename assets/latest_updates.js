@@ -5,10 +5,19 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "15-12-2026",
+      "org_key": "gegevensbeschermingsautoriteit",
+      "org_label": "GBA (België)",
+      "direction": "UIT",
+      "title": "Handhaving klacht com-2026-02546 inzake AVG-verzoeken FOD Sociale zekerheid",
+      "href_from_root": "nl/feitenregister.html#gegevensbeschermingsautoriteit",
+      "href_from_nl": "feitenregister.html#gegevensbeschermingsautoriteit"
+    },
+    {
+      "date": "15-12-2026",
       "org_key": "energiedirect",
       "org_label": "Energiedirect",
-      "direction": "IN",
-      "title": "Terugdraaiing betaalstatus decemberfactuur, sms-aanmaning en f001-incassodreiging tijdens lopende klacht",
+      "direction": "UIT",
+      "title": "Klacht over statuswijziging factuur 465785061500 en aanmaningen tijdens lopende klacht",
       "href_from_root": "nl/feitenregister.html#energiedirect",
       "href_from_nl": "feitenregister.html#energiedirect"
     },
@@ -20,15 +29,6 @@ window.LATEST_UPDATES = {
       "title": "Bevestiging de nederlandsche bank (dnb): Doorgeleiding operationeel risicosignaal ING bank n.v. naar...",
       "href_from_root": "nl/feitenregister.html#ingnederland",
       "href_from_nl": "feitenregister.html#ingnederland"
-    },
-    {
-      "date": "15-12-2026",
-      "org_key": "gegevensbeschermingsautoriteit",
-      "org_label": "GBA (België)",
-      "direction": "IN",
-      "title": "Voorwaardelijke sepotwaarschuwing eerstelijnsdienst GBA wegens mogelijk nevengeschil & 7-dagentermijn...",
-      "href_from_root": "nl/feitenregister.html#gegevensbeschermingsautoriteit",
-      "href_from_nl": "feitenregister.html#gegevensbeschermingsautoriteit"
     },
     {
       "date": "14-12-2026",
