@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "15-12-2026",
+      "org_key": "energiedirect",
+      "org_label": "Energiedirect",
+      "direction": "IN",
+      "title": "Automatische sms en f001-betalingsherinnering bij app-status wordt verwerkt",
+      "href_from_root": "nl/feitenregister.html#energiedirect",
+      "href_from_nl": "feitenregister.html#energiedirect"
+    },
+    {
+      "date": "15-12-2026",
       "org_key": "ingnederland",
       "org_label": "ING Nederland",
       "direction": "IN",
@@ -23,21 +32,21 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "14-12-2026",
-      "org_key": "ingnederland",
-      "org_label": "ING Nederland",
-      "direction": "UIT",
-      "title": "Bevestiging doorgeleiding privacyverzoek naar ING Nederland en verzoek om registratiekenmerk",
-      "href_from_root": "nl/feitenregister.html#ingnederland",
-      "href_from_nl": "feitenregister.html#ingnederland"
-    },
-    {
-      "date": "14-12-2026",
       "org_key": "energiedirect",
       "org_label": "Energiedirect",
       "direction": "UIT",
       "title": "Reactie op bericht 11-12-2026 inzake app-weergave en termijn medische verklaring",
       "href_from_root": "nl/feitenregister.html#energiedirect",
       "href_from_nl": "feitenregister.html#energiedirect"
+    },
+    {
+      "date": "14-12-2026",
+      "org_key": "ingnederland",
+      "org_label": "ING Nederland",
+      "direction": "UIT",
+      "title": "Bevestiging doorgeleiding privacyverzoek naar ING Nederland en verzoek om registratiekenmerk",
+      "href_from_root": "nl/feitenregister.html#ingnederland",
+      "href_from_nl": "feitenregister.html#ingnederland"
     },
     {
       "date": "14-12-2026",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Reactie ergotherapie: Huisartsverwijzing aan huis en wachttijd januari 2027",
       "href_from_root": "nl/feitenregister.html#zorgsaam",
       "href_from_nl": "feitenregister.html#zorgsaam"
-    },
-    {
-      "date": "10-12-2026",
-      "org_key": "ingnederland",
-      "org_label": "ING Nederland",
-      "direction": "IN",
-      "title": "Analoge vooraankondiging BKR-registratie (dagtekening 03-12-2026, 7 dagen postvertraging)",
-      "href_from_root": "nl/feitenregister.html#ingnederland",
-      "href_from_nl": "feitenregister.html#ingnederland"
     }
   ]
 };

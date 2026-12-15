@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "15-12-2026",
   "total_orgs": 79,
-  "total_records": 1134,
+  "total_records": 1135,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -486,7 +486,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "energiedirect",
           "label": "Energiedirect",
           "subtitle": "Energielevering & facturatiehuishouden",
-          "record_count": 26,
+          "record_count": 27,
           "href": "feitenregister.html#energiedirect"
         },
         {
