@@ -5,21 +5,21 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "14-12-2026",
-      "org_key": "reizendoorzeeland",
-      "org_label": "Reizen door Zeeland",
-      "direction": "IN",
-      "title": "Ontvangst factuur regiotaxi 2627978/7004083",
-      "href_from_root": "nl/feitenregister.html#reizendoorzeeland",
-      "href_from_nl": "feitenregister.html#reizendoorzeeland"
-    },
-    {
-      "date": "14-12-2026",
       "org_key": "uzgent",
       "org_label": "UZ Gent",
       "direction": "IN",
       "title": "Herhaalde afwijzing dpo UZ Gent met verwijzing naar ombudsdienst en externe systemen",
       "href_from_root": "nl/feitenregister.html#uzgent",
       "href_from_nl": "feitenregister.html#uzgent"
+    },
+    {
+      "date": "14-12-2026",
+      "org_key": "reizendoorzeeland",
+      "org_label": "Reizen door Zeeland",
+      "direction": "IN",
+      "title": "Ontvangst factuur regiotaxi 2627978/7004083",
+      "href_from_root": "nl/feitenregister.html#reizendoorzeeland",
+      "href_from_nl": "feitenregister.html#reizendoorzeeland"
     },
     {
       "date": "14-12-2026",
