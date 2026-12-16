@@ -7,8 +7,8 @@ window.LATEST_UPDATES = {
       "date": "16-12-2026",
       "org_key": "gemeentehulst",
       "org_label": "Gemeente Hulst",
-      "direction": "UIT",
-      "title": "Ingebrekestelling zaak 1064153 en portaalvaststelling zaaksysteem (1064153 en 1018777)",
+      "direction": "IN",
+      "title": "Portaalafschrift ontvangstbevestiging digid-verificatie AVG-inzageverzoek (zaak 1101271)",
       "href_from_root": "nl/feitenregister.html#gemeentehulst",
       "href_from_nl": "feitenregister.html#gemeentehulst"
     },
