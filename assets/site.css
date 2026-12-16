@@ -10444,7 +10444,7 @@ html[data-theme="hc"] .docc-svg-wrap svg.cyclus-flow-svg {
 
 @media (max-width: 767px) {
   .va-svg-scroll svg {
-    min-width: 720px;
+    min-width: 740px;
   }
 }
 
@@ -10493,7 +10493,7 @@ html[data-theme="hc"] .docc-svg-wrap svg.cyclus-flow-svg {
   position: fixed;
   inset: 0;
   z-index: 3000;
-  background-color: rgba(0, 0, 0, 0.82);
+  background-color: rgba(0, 0, 0, 0.84);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -10506,7 +10506,7 @@ html[data-theme="hc"] .docc-svg-wrap svg.cyclus-flow-svg {
 
 .va-lightbox-dialog {
   width: 96vw;
-  max-width: 1320px;
+  max-width: 1360px;
   height: 90vh;
   display: flex;
   flex-direction: column;
@@ -10561,7 +10561,7 @@ html[data-theme="hc"] .docc-svg-wrap svg.cyclus-flow-svg {
 .va-lightbox-stage svg {
   display: block;
   width: calc(100% * var(--va-zoom, 1));
-  min-width: calc(900px * var(--va-zoom, 1));
+  min-width: calc(920px * var(--va-zoom, 1));
   height: auto;
   filter: none !important;
   margin: 0 auto;

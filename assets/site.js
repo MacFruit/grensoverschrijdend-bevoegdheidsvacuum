@@ -3742,7 +3742,6 @@ if (resetBtn) {
 
     render();
   }
-
   /* === VA SVG LIGHTBOX === */
   function initVaLightbox() {
     var lang = (document.documentElement.lang || "nl").toLowerCase().slice(0, 2);
@@ -3798,7 +3797,7 @@ if (resetBtn) {
     function cloneSvgWithUniqueIds(origSvg) {
       var clone = origSvg.cloneNode(true);
       clone.removeAttribute("data-tts-skip");
-      var prefix = "va-lb-" + Math.random().toString(36).slice(2, 7) + "-";
+      var prefix = "lb-";
       var idMap = {};
       clone.querySelectorAll("[id]").forEach(function (node) {
         var oldId = node.getAttribute("id");
@@ -3857,11 +3856,9 @@ if (resetBtn) {
       });
     }
 
-    document.querySelectorAll(".va-figure, .docc-svg-wrap").forEach(function (box) {
+    document.querySelectorAll(".va-figure").forEach(function (box) {
       var svg = box.querySelector("svg");
       if (!svg) return;
-      var isDocc = box.classList.contains("docc-svg-wrap");
-      if (isDocc && box.querySelector(".va-figure-bar, .diagram-zoom-bar, .svg-zoom-btn, button")) return;
       if (!box.querySelector(".va-figure-bar")) {
         var bar = document.createElement("div");
         bar.className = "va-figure-bar";
