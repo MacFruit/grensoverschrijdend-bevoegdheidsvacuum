@@ -1,8 +1,17 @@
 window.LATEST_UPDATES = {
-  "updated_iso": "2026-12-15",
-  "updated_nl": "15-12-2026",
-  "updated_en": "2026-12-15",
+  "updated_iso": "2026-12-16",
+  "updated_nl": "16-12-2026",
+  "updated_en": "2026-12-16",
   "items": [
+    {
+      "date": "16-12-2026",
+      "org_key": "valys",
+      "org_label": "Valys",
+      "direction": "IN",
+      "title": "Tarieven 2027, feestdagenbeperkingen en erkende storingen mijn vita mobiliteit",
+      "href_from_root": "nl/feitenregister.html#valys",
+      "href_from_nl": "feitenregister.html#valys"
+    },
     {
       "date": "15-12-2026",
       "org_key": "gegevensbeschermingsautoriteit",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "F300-reactie klachtenafdeling en tegenstrijdige app-statussen",
       "href_from_root": "nl/feitenregister.html#energiedirect",
       "href_from_nl": "feitenregister.html#energiedirect"
-    },
-    {
-      "date": "11-12-2026",
-      "org_key": "zorgsaam",
-      "org_label": "ZorgSaam",
-      "direction": "IN",
-      "title": "Reactie ergotherapie: Huisartsverwijzing aan huis en wachttijd januari 2027",
-      "href_from_root": "nl/feitenregister.html#zorgsaam",
-      "href_from_nl": "feitenregister.html#zorgsaam"
     }
   ]
 };

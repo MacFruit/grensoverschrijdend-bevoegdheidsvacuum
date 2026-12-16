@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
-  "generated_nl": "15-12-2026",
+  "generated_nl": "16-12-2026",
   "total_orgs": 79,
-  "total_records": 1137,
+  "total_records": 1138,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -458,7 +458,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "valys",
           "label": "Valys",
           "subtitle": "Bovenregionaal sociaal vervoer (NL)",
-          "record_count": 3,
+          "record_count": 4,
           "href": "feitenregister.html#valys"
         },
         {
