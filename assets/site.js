@@ -3743,9 +3743,159 @@ if (resetBtn) {
     render();
   }
 
+  /* === VA SVG LIGHTBOX === */
+  function initVaLightbox() {
+    var lang = (document.documentElement.lang || "nl").toLowerCase().slice(0, 2);
+    var isNl = lang === "nl";
+    var lblBtn = isNl ? "Vergroot" : "Enlarge";
+    var lblHint = isNl
+      ? "Tik op het schema om te vergroten of veeg opzij"
+      : "Tap diagram to enlarge or swipe horizontally";
+    var lblClose = isNl ? "Sluit (Esc)" : "Close (Esc)";
+
+    var backdrop = document.getElementById("vaLightboxBackdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "vaLightboxBackdrop";
+      backdrop.className = "va-lightbox-backdrop";
+      backdrop.setAttribute("role", "dialog");
+      backdrop.setAttribute("aria-modal", "true");
+      backdrop.setAttribute("data-tts-skip", "true");
+      backdrop.hidden = true;
+      backdrop.innerHTML =
+        '<div class="va-lightbox-dialog">' +
+        '  <div class="va-lightbox-head">' +
+        '    <h3 class="va-lightbox-title" id="vaLightboxTitle"></h3>' +
+        '    <div class="va-lightbox-controls">' +
+        '      <button type="button" class="pill-btn va-lb-out" aria-label="Zoom uit">&minus;</button>' +
+        '      <button type="button" class="pill-btn va-lb-reset">100%</button>' +
+        '      <button type="button" class="pill-btn va-lb-in" aria-label="Zoom in">+</button>' +
+        '      <span class="va-lightbox-pct" id="vaLightboxPct">100%</span>' +
+        '      <button type="button" class="pill-btn va-lb-close">' + lblClose + '</button>' +
+        '    </div>' +
+        '  </div>' +
+        '  <div class="va-lightbox-stage" id="vaLightboxStage"></div>' +
+        '</div>';
+      document.body.appendChild(backdrop);
+    }
+
+    var stage = document.getElementById("vaLightboxStage");
+    var titleEl = document.getElementById("vaLightboxTitle");
+    var pctEl = document.getElementById("vaLightboxPct");
+    var btnOut = backdrop.querySelector(".va-lb-out");
+    var btnReset = backdrop.querySelector(".va-lb-reset");
+    var btnIn = backdrop.querySelector(".va-lb-in");
+    var btnClose = backdrop.querySelector(".va-lb-close");
+    var currentZoom = 1;
+    var lastTrigger = null;
+
+    function setZoom(val) {
+      currentZoom = Math.max(0.75, Math.min(3.0, Math.round(val * 100) / 100));
+      stage.style.setProperty("--va-zoom", String(currentZoom));
+      pctEl.textContent = Math.round(currentZoom * 100) + "%";
+    }
+
+    function cloneSvgWithUniqueIds(origSvg) {
+      var clone = origSvg.cloneNode(true);
+      clone.removeAttribute("data-tts-skip");
+      var prefix = "va-lb-" + Math.random().toString(36).slice(2, 7) + "-";
+      var idMap = {};
+      clone.querySelectorAll("[id]").forEach(function (node) {
+        var oldId = node.getAttribute("id");
+        if (oldId) {
+          var newId = prefix + oldId;
+          idMap[oldId] = newId;
+          node.setAttribute("id", newId);
+        }
+      });
+      clone.querySelectorAll("[marker-end], [marker-start], [marker-mid], [aria-labelledby]").forEach(function (node) {
+        ["marker-end", "marker-start", "marker-mid"].forEach(function (attr) {
+          var v = node.getAttribute(attr);
+          if (v) {
+            var m = v.match(/url\(#([^)]+)\)/);
+            if (m && idMap[m[1]]) node.setAttribute(attr, "url(#" + idMap[m[1]] + ")");
+          }
+        });
+        var alb = node.getAttribute("aria-labelledby");
+        if (alb) {
+          node.setAttribute("aria-labelledby", alb.split(/\s+/).map(function (tok) { return idMap[tok] || tok; }).join(" "));
+        }
+      });
+      return clone;
+    }
+
+    function openLightbox(svg, titleTxt, triggerEl) {
+      lastTrigger = triggerEl || document.activeElement;
+      titleEl.textContent = titleTxt || (isNl ? "Schemaweergave" : "Diagram View");
+      stage.innerHTML = "";
+      stage.appendChild(cloneSvgWithUniqueIds(svg));
+      setZoom(window.innerWidth < 768 ? 1.5 : 1.0);
+      backdrop.hidden = false;
+      document.body.style.overflow = "hidden";
+      btnClose.focus();
+    }
+
+    function closeLightbox() {
+      if (backdrop.hidden) return;
+      backdrop.hidden = true;
+      stage.innerHTML = "";
+      document.body.style.overflow = "";
+      if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+    }
+
+    if (!backdrop.dataset.bound) {
+      backdrop.dataset.bound = "1";
+      btnOut.addEventListener("click", function () { setZoom(currentZoom - 0.25); });
+      btnReset.addEventListener("click", function () { setZoom(1.0); });
+      btnIn.addEventListener("click", function () { setZoom(currentZoom + 0.25); });
+      btnClose.addEventListener("click", closeLightbox);
+      backdrop.addEventListener("click", function (ev) {
+        if (ev.target === backdrop) closeLightbox();
+      });
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && !backdrop.hidden) closeLightbox();
+      });
+    }
+
+    document.querySelectorAll(".va-figure, .docc-svg-wrap").forEach(function (box) {
+      var svg = box.querySelector("svg");
+      if (!svg) return;
+      var isDocc = box.classList.contains("docc-svg-wrap");
+      if (isDocc && box.querySelector(".va-figure-bar, .diagram-zoom-bar, .svg-zoom-btn, button")) return;
+      if (!box.querySelector(".va-figure-bar")) {
+        var bar = document.createElement("div");
+        bar.className = "va-figure-bar";
+        bar.setAttribute("data-tts-skip", "true");
+        bar.innerHTML = '<span class="va-figure-hint">' + lblHint + '</span>' +
+          '<button type="button" class="pill-btn va-zoom-btn">' + lblBtn + '</button>';
+        var scroller = box.querySelector(".va-svg-scroll");
+        box.insertBefore(bar, scroller || svg);
+      }
+      var btn = box.querySelector(".va-zoom-btn");
+      var cap = box.querySelector(".va-caption");
+      var titleNode = svg.querySelector("title");
+      var titleTxt = (titleNode && titleNode.textContent) || (cap && cap.textContent) || "";
+      if (btn && !btn.dataset.vaBound) {
+        btn.dataset.vaBound = "1";
+        btn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          openLightbox(svg, titleTxt, btn);
+        });
+      }
+      var clickTarget = box.querySelector(".va-svg-scroll") || svg;
+      if (clickTarget && !clickTarget.dataset.vaBound) {
+        clickTarget.dataset.vaBound = "1";
+        clickTarget.addEventListener("click", function () {
+          openLightbox(svg, titleTxt, btn || clickTarget);
+        });
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     setupGlobalSearch();
     setupStaticDiagramLightbox();
+    initVaLightbox();
     initV6FlagBlocksAndMobile();
     renderLatestUpdatesBanner();
     renderOrganigramPage();

@@ -10392,12 +10392,60 @@ html[data-theme="hc"] .docc-svg-wrap svg.cyclus-flow-svg {
   margin: 0;
 }
 
-.va-figure svg {
+.va-figure-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+
+.va-figure-hint {
+  font-size: 0.82rem;
+  color: var(--au-text-muted);
+}
+
+.va-zoom-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--au-accent);
+  background-color: var(--au-surface-alt);
+  color: var(--au-accent-strong);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.va-zoom-btn:hover,
+.va-zoom-btn:focus-visible {
+  background-color: var(--au-accent);
+  color: var(--au-btn-text);
+}
+
+.va-svg-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 8px;
+  cursor: zoom-in;
+}
+
+.va-figure svg,
+.va-svg-scroll svg {
   width: 100%;
   height: auto;
   display: block;
   filter: none !important;
   font-family: inherit;
+}
+
+@media (max-width: 767px) {
+  .va-svg-scroll svg {
+    min-width: 720px;
+  }
 }
 
 .va-caption {
@@ -10439,4 +10487,82 @@ html[data-theme="hc"] .docc-svg-wrap svg.cyclus-flow-svg {
   .va-phase-strip {
     grid-template-columns: 1fr;
   }
+}
+
+.va-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background-color: rgba(0, 0, 0, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+}
+
+.va-lightbox-backdrop[hidden] {
+  display: none;
+}
+
+.va-lightbox-dialog {
+  width: 96vw;
+  max-width: 1320px;
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--au-surface);
+  border: 1px solid var(--au-accent);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.va-lightbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.7rem 1rem;
+  background-color: var(--au-surface-alt);
+  border-bottom: 1px solid var(--au-border);
+}
+
+.va-lightbox-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--au-text);
+}
+
+.va-lightbox-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.va-lightbox-pct {
+  min-width: 3.4rem;
+  text-align: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--au-accent-strong);
+}
+
+.va-lightbox-stage {
+  flex: 1 1 auto;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y pinch-zoom;
+  background-color: var(--au-bg);
+  padding: 1rem;
+}
+
+.va-lightbox-stage svg {
+  display: block;
+  width: calc(100% * var(--va-zoom, 1));
+  min-width: calc(900px * var(--va-zoom, 1));
+  height: auto;
+  filter: none !important;
+  margin: 0 auto;
 }
