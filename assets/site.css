@@ -10010,7 +10010,13 @@ html[data-theme="hc"] {
 html[data-theme="dark"] .docc-svg-wrap svg.schema7-flow-svg,
 html[data-theme="dark"] .babel-modal-svg-scroll svg.schema7-flow-svg,
 html[data-theme="hc"] .docc-svg-wrap svg.schema7-flow-svg,
-html[data-theme="hc"] .babel-modal-svg-scroll svg.schema7-flow-svg {
+html[data-theme="hc"] .babel-modal-svg-scroll svg.schema7-flow-svg,
+.docc-svg-wrap svg.au-theme-svg,
+.babel-modal-svg-scroll svg.au-theme-svg,
+html[data-theme="dark"] .docc-svg-wrap svg.au-theme-svg,
+html[data-theme="dark"] .babel-modal-svg-scroll svg.au-theme-svg,
+html[data-theme="hc"] .docc-svg-wrap svg.au-theme-svg,
+html[data-theme="hc"] .babel-modal-svg-scroll svg.au-theme-svg {
   filter: none !important;
 }
 

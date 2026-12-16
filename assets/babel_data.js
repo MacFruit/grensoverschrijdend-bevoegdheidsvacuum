@@ -1245,77 +1245,9 @@ window.BABEL_DATA = {
           "mirror_body": "Automated systems used by businesses and public agencies generate a first formal reminder in the file immediately after a payment or submission deadline expires. This audit applies the exact same procedural standard in reverse: when a contacted institution lets the stated 7-day response deadline pass without a substantive answer, a first reminder is factually logged in the dossier on day 1 past due, followed by a second reminder upon repeated non-compliance.",
           "time_label": "Unequal Processing Time and Broken Reciprocity:",
           "time_body": "In ordinary market services, reciprocity applies: a customer can inspect a product, return it, or exit when the provider fails to deliver. Mandatory social insurance removes that exit while inverting processing time: a citizen who misses a short deadline loses rights immediately, whereas public agencies can take months or years without legal consequence. The entire operational risk is thus shifted unilaterally onto the person who compulsorily funds the system.",
-          "deadline_table": {
-            "title": "Statutory and Standard Deadlines: Paying Citizen vs. Institution",
-            "col_sector": "Sector",
-            "col_citizen": "Deadline & Consequence for Citizen",
-            "col_institution": "Deadline & Consequence for Institution",
-            "rows": [
-              {
-                "sector": "Healthcare (NL, e.g. neurology)",
-                "citizen": "Cancelling an appointment less than 24 to 48 hours in advance triggers a no-show invoice at the patient's own expense.",
-                "institution": "The Treeknorm for a first outpatient visit is max 4 weeks (non-binding guideline); actual neurology waiting times average around 60 days per NZa figures and reach up to 380 days without compensation."
-              },
-              {
-                "sector": "Privacy / GDPR and DPO (EU / NL)",
-                "citizen": "After a refusal by a public authority, max 6 weeks to object; the citizen must gather evidence, send reminders, and issue a formal notice of default (2 weeks).",
-                "institution": "The organisation or DPO gets 1 month, extendable to 3 months. A complaint to the Dutch DPA (AP) takes an average of 6 months with no individual compensation."
-              },
-              {
-                "sector": "Social security (NL, UWV / Awb)",
-                "citizen": "Strict statutory objection deadline of 6 weeks (only 2 weeks for specific Sickness Benefits Act decisions).",
-                "institution": "Awb art. 7:10 grants 6 to 12 weeks plus 6 weeks adjournment; UWV applies 13 to 17 weeks after the objection period expires, plus 6 extra weeks backlog on medical decisions."
-              },
-              {
-                "sector": "Social security (BE, CM / RIZIV)",
-                "citizen": "Late declaration of incapacity for work triggers an immediate 10% benefit reduction per day of delay.",
-                "institution": "The Charter of the Socially Insured (art. 10) grants institutions 4 months to decide, extendable to 8 months."
-              },
-              {
-                "sector": "Tax Authority (NL)",
-                "citizen": "Once a short payment deadline expires, automated reminders, a writ of execution, and attachment of income or property follow immediately.",
-                "institution": "Additional assessment period of 5 years (12 years for foreign income or assets) and an extendable 5-year attachment period."
-              },
-              {
-                "sector": "Energy and water (NL)",
-                "citizen": "At least 14 days per payment reminder; after 3 reminders, debt collection or threat of disconnection follows.",
-                "institution": "In case of wrongful disconnection or dispute, the citizen must independently send a registered formal notice or file with a disputes board."
-              },
-              {
-                "sector": "Healthcare (BE) and medical aids",
-                "citizen": "Cancelling an appointment less than 24 to 48 hours ahead leads to a no-show invoice; when reimbursement is refused, the citizen must pay upfront or appeal to the labour court within 3 months.",
-                "institution": "Specialist waiting times and approval of medical aids via health funds take weeks to months with no automatic compensation or sanction."
-              },
-              {
-                "sector": "Banks and financial sector (NL, BE, EU)",
-                "citizen": "One missed instalment or payment arrear triggers immediate default interest, collection fees, account blocking, or BKR/CKP credit registration.",
-                "institution": "Internal complaints and PSD2/GDPR requests take 15 working days to 3 months; dispute proceedings at Kifid or Ombudsfin typically take 6 to 12 months with no automatic fine for the bank."
-              },
-              {
-                "sector": "Municipalities, WMO, special transport and civil registry",
-                "citizen": "Short payment deadlines for local levies with immediate reminders and writs of execution; for special transport, immediate fines or sanctions for late cancellation; 6-week objection deadline.",
-                "institution": "Under the Wmo 2015, 6 weeks of assessment plus 2 weeks for a decision (8 weeks) and 6 to 18 weeks on objection apply; for cancelled or delayed rides, the passenger receives no automatic compensation."
-              },
-              {
-                "sector": "Telecom, internet and infrastructure (NL, EU)",
-                "citizen": "After a 14-day payment reminder, collection fees, disconnection, or service blocking follow immediately.",
-                "institution": "In case of outage, failure, or delayed fibre connection, the customer must complain independently, wait through processing times, and potentially litigate for months before a disputes board."
-              },
-              {
-                "sector": "Education, labour market and trade union (NL, BE)",
-                "citizen": "Strict enrolment, notification, contribution, and compulsory-schooling deadlines with immediate consequences for parent or worker.",
-                "institution": "Administrative disputes, file transfers, and mediation carry no binding statutory sanction deadline upon delay."
-              },
-              {
-                "sector": "Ombudsman offices, courts, EU oversight and politics",
-                "citizen": "Strict statutory appeal deadlines for the citizen: 6 weeks at the Dutch administrative court, 3 months at the Belgian labour court, and 4 months at the ECtHR.",
-                "institution": "Turnaround times of 10 weeks (SOLVIT), 6 to 18 months (ombudsmen and courts) up to several years (European Commission and ECtHR), often yielding non-binding opinions; parliaments and political bodies have no statutory duty to give a substantive reply."
-              }
-            ]
-          },
           "banking_contradiction": {
-            "title": "Documented 19-Hour Institutional Contradiction in Banking (2-3 December 2026)",
-            "body": "On 2 December 2026 (14:01), following a formal duty-of-care request (art. 4:25 Wft and art. 22 GDPR), the household bank granted a written provisional payment and interest pause until 1 February 2027. Less than 19 hours later (3 December 2026, 08:43), the exact same department issued a formal BKR credit-registry pre-notification with a 2-week deadline alleging an unauthorised payment arrear, even though every originally agreed monthly instalment of € 286.55 has been and continues to be paid punctually under protest. The formal BKR notice of 3 December 2026 (signed by the same management that confirmed the € 286.55 monthly repayment plan on 21 April 2026) inaccurately claims no replenishment took place and no plan exists. Bank statements document that € 2,855.75 has already been repaid (€ 563.35 ahead of schedule; balance reduced from € 6,709.33 to € 3,887.03)."
+            "title": "Dutch–Belgian Cross-Sector Empirical Case (12 Sectors & Banking Record)",
+            "body": "The household dossier documents this same deadline asymmetry across 12 Dutch and Belgian sectors, including a documented 19-hour banking contradiction despite punctual instalments ahead of schedule. See the Dutch overview page (nl/overzicht.html) for the complete 12-sector table and full timeline."
           },
           "eu_deadline_table": {
             "title": "European Cross-Sector Pattern: EU, EEA, EFTA, and UK",
