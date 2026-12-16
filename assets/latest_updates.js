@@ -5,21 +5,48 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "16-12-2026",
+      "org_key": "autoriteitpersoonsgegevens",
+      "org_label": "Autoriteit Persoonsgegevens",
+      "direction": "UIT",
+      "title": "Indiening two AP-aanvullingen ING Nederland (2026-047367, code 6bbf-42dd) en essent/energiedirect...",
+      "href_from_root": "nl/feitenregister.html#autoriteitpersoonsgegevens",
+      "href_from_nl": "feitenregister.html#autoriteitpersoonsgegevens"
+    },
+    {
+      "date": "16-12-2026",
+      "org_key": "ingnederland",
+      "org_label": "ING Nederland",
+      "direction": "UIT",
+      "title": "Betwisting ongevraagde betalingsregeling eur 280,00 en voortzetting regeling 21-04-2026 onder protest...",
+      "href_from_root": "nl/feitenregister.html#ingnederland",
+      "href_from_nl": "feitenregister.html#ingnederland"
+    },
+    {
+      "date": "16-12-2026",
+      "org_key": "evides",
+      "org_label": "Evides Waterbedrijf",
+      "direction": "UIT",
+      "title": "Opvolging ticket 22708185: Uitblijven reactie fg/dpo, juridische Zaken en communicatieroute machtiging",
+      "href_from_root": "nl/feitenregister.html#evides",
+      "href_from_nl": "feitenregister.html#evides"
+    },
+    {
+      "date": "16-12-2026",
+      "org_key": "riziv",
+      "org_label": "RIZIV",
+      "direction": "UIT",
+      "title": "Opvolging dossier 139770 (ad-ckp/cpr/116870): Uitblijven reactie en artikel 87 verordening 987/2009",
+      "href_from_root": "nl/feitenregister.html#riziv",
+      "href_from_nl": "feitenregister.html#riziv"
+    },
+    {
+      "date": "16-12-2026",
       "org_key": "energiedirect",
       "org_label": "Energiedirect",
       "direction": "IN",
       "title": "Afsluitende klachtreactie Energiedirect code f300 (klantnummer 0133241523)",
       "href_from_root": "nl/feitenregister.html#energiedirect",
       "href_from_nl": "feitenregister.html#energiedirect"
-    },
-    {
-      "date": "16-12-2026",
-      "org_key": "ingnederland",
-      "org_label": "ING Nederland",
-      "direction": "IN",
-      "title": "Afsluiting AVG-verzoeken privacy loket zonder zelfstandige toetsing (creq:chv944mbq)",
-      "href_from_root": "nl/feitenregister.html#ingnederland",
-      "href_from_nl": "feitenregister.html#ingnederland"
     },
     {
       "date": "16-12-2026",
@@ -50,15 +77,6 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "15-12-2026",
-      "org_key": "energiedirect",
-      "org_label": "Energiedirect",
-      "direction": "UIT",
-      "title": "Klacht over statuswijziging factuur 465785061500 en aanmaningen tijdens lopende klacht",
-      "href_from_root": "nl/feitenregister.html#energiedirect",
-      "href_from_nl": "feitenregister.html#energiedirect"
-    },
-    {
-      "date": "15-12-2026",
       "org_key": "ingnederland",
       "org_label": "ING Nederland",
       "direction": "IN",
@@ -68,30 +86,12 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "15-12-2026",
-      "org_key": "gegevensbeschermingsautoriteit",
-      "org_label": "GBA (België)",
-      "direction": "UIT",
-      "title": "Handhaving klacht com-2026-02546 inzake AVG-verzoeken FOD Sociale zekerheid",
-      "href_from_root": "nl/feitenregister.html#gegevensbeschermingsautoriteit",
-      "href_from_nl": "feitenregister.html#gegevensbeschermingsautoriteit"
-    },
-    {
-      "date": "14-12-2026",
       "org_key": "energiedirect",
       "org_label": "Energiedirect",
       "direction": "UIT",
-      "title": "Reactie op bericht 11-12-2026 inzake app-weergave en termijn medische verklaring",
+      "title": "Klacht over statuswijziging factuur 465785061500 en aanmaningen tijdens lopende klacht",
       "href_from_root": "nl/feitenregister.html#energiedirect",
       "href_from_nl": "feitenregister.html#energiedirect"
-    },
-    {
-      "date": "14-12-2026",
-      "org_key": "ingnederland",
-      "org_label": "ING Nederland",
-      "direction": "UIT",
-      "title": "Bevestiging doorgeleiding privacyverzoek naar ING Nederland en verzoek om registratiekenmerk",
-      "href_from_root": "nl/feitenregister.html#ingnederland",
-      "href_from_nl": "feitenregister.html#ingnederland"
     }
   ]
 };

@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "16-12-2026",
   "total_orgs": 79,
-  "total_records": 1152,
+  "total_records": 1156,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -259,7 +259,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "autoriteitpersoonsgegevens",
           "label": "Autoriteit Persoonsgegevens",
           "subtitle": "Nederlandse AVG-toezichthouder",
-          "record_count": 10,
+          "record_count": 11,
           "href": "feitenregister.html#autoriteitpersoonsgegevens"
         },
         {
@@ -304,7 +304,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "riziv",
           "label": "RIZIV",
           "subtitle": "Ziekte- en invaliditeitsverzekering (BE)",
-          "record_count": 17,
+          "record_count": 18,
           "href": "feitenregister.html#riziv"
         },
         {
@@ -472,7 +472,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "ingnederland",
           "label": "ING Nederland",
           "subtitle": "Huisbank, krediet & BKR-registratie",
-          "record_count": 42,
+          "record_count": 43,
           "href": "feitenregister.html#ingnederland"
         },
         {
@@ -500,7 +500,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "evides",
           "label": "Evides Waterbedrijf",
           "subtitle": "Drinkwatervoorziening Zeeland",
-          "record_count": 16,
+          "record_count": 17,
           "href": "feitenregister.html#evides"
         },
         {
