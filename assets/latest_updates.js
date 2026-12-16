@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "16-12-2026",
+      "org_key": "gemeentehulst",
+      "org_label": "Gemeente Hulst",
+      "direction": "UIT",
+      "title": "Ingebrekestelling zaak 1064153 en portaalvaststelling zaaksysteem (1064153 en 1018777)",
+      "href_from_root": "nl/feitenregister.html#gemeentehulst",
+      "href_from_nl": "feitenregister.html#gemeentehulst"
+    },
+    {
+      "date": "16-12-2026",
       "org_key": "valys",
       "org_label": "Valys",
       "direction": "IN",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Automatische melding mislukte incasso f332 buiten machtiging om (eur 32,00)",
       "href_from_root": "nl/feitenregister.html#evides",
       "href_from_nl": "feitenregister.html#evides"
-    },
-    {
-      "date": "11-12-2026",
-      "org_key": "energiedirect",
-      "org_label": "Energiedirect",
-      "direction": "IN",
-      "title": "F300-reactie klachtenafdeling en tegenstrijdige app-statussen",
-      "href_from_root": "nl/feitenregister.html#energiedirect",
-      "href_from_nl": "feitenregister.html#energiedirect"
     }
   ]
 };
