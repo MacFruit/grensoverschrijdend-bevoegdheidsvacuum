@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "16-12-2026",
   "total_orgs": 79,
-  "total_records": 1145,
+  "total_records": 1148,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -164,7 +164,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "gemeentehulst",
           "label": "Gemeente Hulst",
           "subtitle": "Wmo, bijzondere bijstand & raad",
-          "record_count": 43,
+          "record_count": 44,
           "href": "feitenregister.html#gemeentehulst"
         },
         {
@@ -400,7 +400,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "cmchristelijkemutualiteit",
           "label": "CM Mutualiteit",
           "subtitle": "Ziekenfonds & verdragsaansluiting (BE)",
-          "record_count": 73,
+          "record_count": 74,
           "href": "feitenregister.html#cmchristelijkemutualiteit"
         },
         {
@@ -472,7 +472,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "ingnederland",
           "label": "ING Nederland",
           "subtitle": "Huisbank, krediet & BKR-registratie",
-          "record_count": 39,
+          "record_count": 40,
           "href": "feitenregister.html#ingnederland"
         },
         {

@@ -5,12 +5,30 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "16-12-2026",
+      "org_key": "cmchristelijkemutualiteit",
+      "org_label": "CM Mutualiteit",
+      "direction": "IN",
+      "title": "Antwoord klachtencoördinator CM (1-bwpzpn6): Notering afwezigheid 23-12-2026, toevoeging formulier 601n en...",
+      "href_from_root": "nl/feitenregister.html#cmchristelijkemutualiteit",
+      "href_from_nl": "feitenregister.html#cmchristelijkemutualiteit"
+    },
+    {
+      "date": "16-12-2026",
       "org_key": "gemeentehulst",
       "org_label": "Gemeente Hulst",
-      "direction": "IN",
-      "title": "Portaalafschrift ontvangstbevestiging digid-verificatie AVG-inzageverzoek (zaak 1101271)",
+      "direction": "UIT",
+      "title": "Formele klacht (hoofdstuk 9 awb) wegens niet tijdig beslissen op bezwaar (zaak 1064153)",
       "href_from_root": "nl/feitenregister.html#gemeentehulst",
       "href_from_nl": "feitenregister.html#gemeentehulst"
+    },
+    {
+      "date": "16-12-2026",
+      "org_key": "ingnederland",
+      "org_label": "ING Nederland",
+      "direction": "IN",
+      "title": "Verzoek ING België privacy office om geboortedatum voor eventuele systeemcontrole zonder doorstuurkenmerk...",
+      "href_from_root": "nl/feitenregister.html#ingnederland",
+      "href_from_nl": "feitenregister.html#ingnederland"
     },
     {
       "date": "16-12-2026",
@@ -20,6 +38,15 @@ window.LATEST_UPDATES = {
       "title": "Tarieven 2027, feestdagenbeperkingen en erkende storingen mijn vita mobiliteit",
       "href_from_root": "nl/feitenregister.html#valys",
       "href_from_nl": "feitenregister.html#valys"
+    },
+    {
+      "date": "15-12-2026",
+      "org_key": "ingnederland",
+      "org_label": "ING Nederland",
+      "direction": "IN",
+      "title": "Bevestiging de nederlandsche bank (dnb): Doorgeleiding operationeel risicosignaal ING bank n.v. naar...",
+      "href_from_root": "nl/feitenregister.html#ingnederland",
+      "href_from_nl": "feitenregister.html#ingnederland"
     },
     {
       "date": "15-12-2026",
@@ -40,11 +67,11 @@ window.LATEST_UPDATES = {
       "href_from_nl": "feitenregister.html#energiedirect"
     },
     {
-      "date": "15-12-2026",
+      "date": "14-12-2026",
       "org_key": "ingnederland",
       "org_label": "ING Nederland",
-      "direction": "IN",
-      "title": "Bevestiging de nederlandsche bank (dnb): Doorgeleiding operationeel risicosignaal ING bank n.v. naar...",
+      "direction": "UIT",
+      "title": "Bevestiging doorgeleiding privacyverzoek naar ING Nederland en verzoek om registratiekenmerk",
       "href_from_root": "nl/feitenregister.html#ingnederland",
       "href_from_nl": "feitenregister.html#ingnederland"
     },
@@ -59,39 +86,12 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "14-12-2026",
-      "org_key": "ingnederland",
-      "org_label": "ING Nederland",
-      "direction": "UIT",
-      "title": "Bevestiging doorgeleiding privacyverzoek naar ING Nederland en verzoek om registratiekenmerk",
-      "href_from_root": "nl/feitenregister.html#ingnederland",
-      "href_from_nl": "feitenregister.html#ingnederland"
-    },
-    {
-      "date": "14-12-2026",
       "org_key": "uzgent",
       "org_label": "UZ Gent",
       "direction": "IN",
       "title": "Herhaalde afwijzing dpo UZ Gent met verwijzing naar ombudsdienst en externe systemen",
       "href_from_root": "nl/feitenregister.html#uzgent",
       "href_from_nl": "feitenregister.html#uzgent"
-    },
-    {
-      "date": "14-12-2026",
-      "org_key": "reizendoorzeeland",
-      "org_label": "Reizen door Zeeland",
-      "direction": "IN",
-      "title": "Ontvangst factuur regiotaxi 2627978/7004083",
-      "href_from_root": "nl/feitenregister.html#reizendoorzeeland",
-      "href_from_nl": "feitenregister.html#reizendoorzeeland"
-    },
-    {
-      "date": "12-12-2026",
-      "org_key": "evides",
-      "org_label": "Evides Waterbedrijf",
-      "direction": "IN",
-      "title": "Automatische melding mislukte incasso f332 buiten machtiging om (eur 32,00)",
-      "href_from_root": "nl/feitenregister.html#evides",
-      "href_from_nl": "feitenregister.html#evides"
     }
   ]
 };
