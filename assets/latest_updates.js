@@ -5,6 +5,24 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "16-12-2026",
+      "org_key": "energiedirect",
+      "org_label": "Energiedirect",
+      "direction": "IN",
+      "title": "Afsluitende klachtreactie Energiedirect code f300 (klantnummer 0133241523)",
+      "href_from_root": "nl/feitenregister.html#energiedirect",
+      "href_from_nl": "feitenregister.html#energiedirect"
+    },
+    {
+      "date": "16-12-2026",
+      "org_key": "ingnederland",
+      "org_label": "ING Nederland",
+      "direction": "IN",
+      "title": "Afsluiting AVG-verzoeken privacy loket zonder zelfstandige toetsing (creq:chv944mbq)",
+      "href_from_root": "nl/feitenregister.html#ingnederland",
+      "href_from_nl": "feitenregister.html#ingnederland"
+    },
+    {
+      "date": "16-12-2026",
       "org_key": "cmchristelijkemutualiteit",
       "org_label": "CM Mutualiteit",
       "direction": "IN",
@@ -23,15 +41,6 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "16-12-2026",
-      "org_key": "ingnederland",
-      "org_label": "ING Nederland",
-      "direction": "IN",
-      "title": "Verzoek ING België privacy office om geboortedatum voor eventuele systeemcontrole zonder doorstuurkenmerk...",
-      "href_from_root": "nl/feitenregister.html#ingnederland",
-      "href_from_nl": "feitenregister.html#ingnederland"
-    },
-    {
-      "date": "16-12-2026",
       "org_key": "valys",
       "org_label": "Valys",
       "direction": "IN",
@@ -41,10 +50,19 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "15-12-2026",
+      "org_key": "energiedirect",
+      "org_label": "Energiedirect",
+      "direction": "UIT",
+      "title": "Klacht over statuswijziging factuur 465785061500 en aanmaningen tijdens lopende klacht",
+      "href_from_root": "nl/feitenregister.html#energiedirect",
+      "href_from_nl": "feitenregister.html#energiedirect"
+    },
+    {
+      "date": "15-12-2026",
       "org_key": "ingnederland",
       "org_label": "ING Nederland",
       "direction": "IN",
-      "title": "Bevestiging de nederlandsche bank (dnb): Doorgeleiding operationeel risicosignaal ING bank n.v. naar...",
+      "title": "Ongevraagde bevestiging nieuwe betalingsregeling eur 280,00 per 01-01-2027 (creq:chv944mbq)",
       "href_from_root": "nl/feitenregister.html#ingnederland",
       "href_from_nl": "feitenregister.html#ingnederland"
     },
@@ -58,11 +76,11 @@ window.LATEST_UPDATES = {
       "href_from_nl": "feitenregister.html#gegevensbeschermingsautoriteit"
     },
     {
-      "date": "15-12-2026",
+      "date": "14-12-2026",
       "org_key": "energiedirect",
       "org_label": "Energiedirect",
       "direction": "UIT",
-      "title": "Klacht over statuswijziging factuur 465785061500 en aanmaningen tijdens lopende klacht",
+      "title": "Reactie op bericht 11-12-2026 inzake app-weergave en termijn medische verklaring",
       "href_from_root": "nl/feitenregister.html#energiedirect",
       "href_from_nl": "feitenregister.html#energiedirect"
     },
@@ -74,24 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Bevestiging doorgeleiding privacyverzoek naar ING Nederland en verzoek om registratiekenmerk",
       "href_from_root": "nl/feitenregister.html#ingnederland",
       "href_from_nl": "feitenregister.html#ingnederland"
-    },
-    {
-      "date": "14-12-2026",
-      "org_key": "energiedirect",
-      "org_label": "Energiedirect",
-      "direction": "UIT",
-      "title": "Reactie op bericht 11-12-2026 inzake app-weergave en termijn medische verklaring",
-      "href_from_root": "nl/feitenregister.html#energiedirect",
-      "href_from_nl": "feitenregister.html#energiedirect"
-    },
-    {
-      "date": "14-12-2026",
-      "org_key": "uzgent",
-      "org_label": "UZ Gent",
-      "direction": "IN",
-      "title": "Herhaalde afwijzing dpo UZ Gent met verwijzing naar ombudsdienst en externe systemen",
-      "href_from_root": "nl/feitenregister.html#uzgent",
-      "href_from_nl": "feitenregister.html#uzgent"
     }
   ]
 };

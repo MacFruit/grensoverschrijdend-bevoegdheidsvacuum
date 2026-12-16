@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "16-12-2026",
   "total_orgs": 79,
-  "total_records": 1148,
+  "total_records": 1152,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -472,7 +472,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "ingnederland",
           "label": "ING Nederland",
           "subtitle": "Huisbank, krediet & BKR-registratie",
-          "record_count": 40,
+          "record_count": 42,
           "href": "feitenregister.html#ingnederland"
         },
         {
@@ -486,7 +486,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "energiedirect",
           "label": "Energiedirect",
           "subtitle": "Energielevering & facturatiehuishouden",
-          "record_count": 28,
+          "record_count": 30,
           "href": "feitenregister.html#energiedirect"
         },
         {
