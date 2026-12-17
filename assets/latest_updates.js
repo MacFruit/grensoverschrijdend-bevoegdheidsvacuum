@@ -1,8 +1,35 @@
 window.LATEST_UPDATES = {
-  "updated_iso": "2026-12-16",
-  "updated_nl": "16-12-2026",
-  "updated_en": "2026-12-16",
+  "updated_iso": "2026-12-17",
+  "updated_nl": "17-12-2026",
+  "updated_en": "2026-12-17",
   "items": [
+    {
+      "date": "17-12-2026",
+      "org_key": "academischeobservatielaag",
+      "org_label": "Academisch Observatienetwerk",
+      "direction": "UIT",
+      "title": "Methodologische klankbordronde academische en Europese grensonderzoekers",
+      "href_from_root": "nl/feitenregister.html#academischeobservatielaag",
+      "href_from_nl": "feitenregister.html#academischeobservatielaag"
+    },
+    {
+      "date": "17-12-2026",
+      "org_key": "strategischebelangenbehartiging",
+      "org_label": "Strategische Belangenbehartiging",
+      "direction": "UIT",
+      "title": "Methodologische klankbordronde maatschappelijke waarborgen en burgerverenigingen",
+      "href_from_root": "nl/feitenregister.html#strategischebelangenbehartiging",
+      "href_from_nl": "feitenregister.html#strategischebelangenbehartiging"
+    },
+    {
+      "date": "17-12-2026",
+      "org_key": "beneluxunie",
+      "org_label": "Benelux Unie",
+      "direction": "UIT",
+      "title": "Methodologische klankbordnotitie omgekeerde escalatie en uitvoeringsfrictie",
+      "href_from_root": "nl/feitenregister.html#beneluxunie",
+      "href_from_nl": "feitenregister.html#beneluxunie"
+    },
     {
       "date": "16-12-2026",
       "org_key": "autoriteitpersoonsgegevens",
@@ -65,33 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Formele klacht (hoofdstuk 9 awb) wegens niet tijdig beslissen op bezwaar (zaak 1064153)",
       "href_from_root": "nl/feitenregister.html#gemeentehulst",
       "href_from_nl": "feitenregister.html#gemeentehulst"
-    },
-    {
-      "date": "16-12-2026",
-      "org_key": "valys",
-      "org_label": "Valys",
-      "direction": "IN",
-      "title": "Tarieven 2027, feestdagenbeperkingen en erkende storingen mijn vita mobiliteit",
-      "href_from_root": "nl/feitenregister.html#valys",
-      "href_from_nl": "feitenregister.html#valys"
-    },
-    {
-      "date": "15-12-2026",
-      "org_key": "ingnederland",
-      "org_label": "ING Nederland",
-      "direction": "IN",
-      "title": "Ongevraagde bevestiging nieuwe betalingsregeling eur 280,00 per 01-01-2027 (creq:chv944mbq)",
-      "href_from_root": "nl/feitenregister.html#ingnederland",
-      "href_from_nl": "feitenregister.html#ingnederland"
-    },
-    {
-      "date": "15-12-2026",
-      "org_key": "energiedirect",
-      "org_label": "Energiedirect",
-      "direction": "UIT",
-      "title": "Klacht over statuswijziging factuur 465785061500 en aanmaningen tijdens lopende klacht",
-      "href_from_root": "nl/feitenregister.html#energiedirect",
-      "href_from_nl": "feitenregister.html#energiedirect"
     }
   ]
 };

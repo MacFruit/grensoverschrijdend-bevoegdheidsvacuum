@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
-  "generated_nl": "16-12-2026",
+  "generated_nl": "17-12-2026",
   "total_orgs": 79,
-  "total_records": 1156,
+  "total_records": 1159,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -89,7 +89,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "beneluxunie",
           "label": "Benelux Unie",
           "subtitle": "Bilateraal verdragssecretariaat",
-          "record_count": 3,
+          "record_count": 4,
           "href": "feitenregister.html#beneluxunie"
         }
       ]
@@ -537,14 +537,14 @@ window.ORGANIGRAM_DATA = {
           "org_key": "strategischebelangenbehartiging",
           "label": "Strategische Belangenbehartiging",
           "subtitle": "Juridische & maatschappelijke koepels",
-          "record_count": 23,
+          "record_count": 24,
           "href": "feitenregister.html#strategischebelangenbehartiging"
         },
         {
           "org_key": "academischeobservatielaag",
           "label": "Academisch Observatienetwerk",
           "subtitle": "Wetenschappelijk onderzoek & reflectie",
-          "record_count": 48,
+          "record_count": 49,
           "href": "feitenregister.html#academischeobservatielaag"
         }
       ]
