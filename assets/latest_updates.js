@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "17-12-2026",
+      "org_key": "ingnederland",
+      "org_label": "ING Nederland",
+      "direction": "IN",
+      "title": "Intragroep-ketentest ING België: Schriftelijke bevestiging interne doorsturing naar privacyloket ING...",
+      "href_from_root": "nl/feitenregister.html#ingnederland",
+      "href_from_nl": "feitenregister.html#ingnederland"
+    },
+    {
+      "date": "17-12-2026",
       "org_key": "strategischebelangenbehartiging",
       "org_label": "Strategische Belangenbehartiging",
       "direction": "IN",
@@ -32,6 +41,15 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "16-12-2026",
+      "org_key": "ingnederland",
+      "org_label": "ING Nederland",
+      "direction": "UIT",
+      "title": "Verzoek aan ING België privacy office om intern doorstuurkenmerk naar privacy-afdeling ING Nederland...",
+      "href_from_root": "nl/feitenregister.html#ingnederland",
+      "href_from_nl": "feitenregister.html#ingnederland"
+    },
+    {
+      "date": "16-12-2026",
       "org_key": "riziv",
       "org_label": "RIZIV",
       "direction": "IN",
@@ -47,15 +65,6 @@ window.LATEST_UPDATES = {
       "title": "Indiening two AP-aanvullingen ING Nederland (2026-047367, code 6bbf-42dd) en essent/energiedirect...",
       "href_from_root": "nl/feitenregister.html#autoriteitpersoonsgegevens",
       "href_from_nl": "feitenregister.html#autoriteitpersoonsgegevens"
-    },
-    {
-      "date": "16-12-2026",
-      "org_key": "ingnederland",
-      "org_label": "ING Nederland",
-      "direction": "UIT",
-      "title": "Betwisting ongevraagde betalingsregeling eur 280,00 en voortzetting regeling 21-04-2026 onder protest...",
-      "href_from_root": "nl/feitenregister.html#ingnederland",
-      "href_from_nl": "feitenregister.html#ingnederland"
     },
     {
       "date": "16-12-2026",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Antwoord klachtencoördinator CM (1-bwpzpn6): Notering afwezigheid 23-12-2026, toevoeging formulier 601n en...",
       "href_from_root": "nl/feitenregister.html#cmchristelijkemutualiteit",
       "href_from_nl": "feitenregister.html#cmchristelijkemutualiteit"
-    },
-    {
-      "date": "16-12-2026",
-      "org_key": "gemeentehulst",
-      "org_label": "Gemeente Hulst",
-      "direction": "UIT",
-      "title": "Formele klacht (hoofdstuk 9 awb) wegens niet tijdig beslissen op bezwaar (zaak 1064153)",
-      "href_from_root": "nl/feitenregister.html#gemeentehulst",
-      "href_from_nl": "feitenregister.html#gemeentehulst"
     }
   ]
 };
