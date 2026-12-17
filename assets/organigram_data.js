@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "17-12-2026",
   "total_orgs": 79,
-  "total_records": 1164,
+  "total_records": 1167,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -400,7 +400,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "cmchristelijkemutualiteit",
           "label": "CM Mutualiteit",
           "subtitle": "Ziekenfonds & verdragsaansluiting (BE)",
-          "record_count": 74,
+          "record_count": 75,
           "href": "feitenregister.html#cmchristelijkemutualiteit"
         },
         {
@@ -472,7 +472,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "ingnederland",
           "label": "ING Nederland",
           "subtitle": "Huisbank, krediet & BKR-registratie",
-          "record_count": 45,
+          "record_count": 46,
           "href": "feitenregister.html#ingnederland"
         },
         {
@@ -486,7 +486,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "energiedirect",
           "label": "Energiedirect",
           "subtitle": "Energielevering & facturatiehuishouden",
-          "record_count": 30,
+          "record_count": 31,
           "href": "feitenregister.html#energiedirect"
         },
         {

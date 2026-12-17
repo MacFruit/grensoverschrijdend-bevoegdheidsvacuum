@@ -41,10 +41,28 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "16-12-2026",
+      "org_key": "energiedirect",
+      "org_label": "Energiedirect",
+      "direction": "IN",
+      "title": "Aanvullende klachtreactie Energiedirect buiten gemachtigd kanaal (klantnummer 0133241523)",
+      "href_from_root": "nl/feitenregister.html#energiedirect",
+      "href_from_nl": "feitenregister.html#energiedirect"
+    },
+    {
+      "date": "16-12-2026",
+      "org_key": "cmchristelijkemutualiteit",
+      "org_label": "CM Mutualiteit",
+      "direction": "UIT",
+      "title": "Verzoek aan CM om toepassing artikel 87 lid 1 vo. 987/2009 voor medisch onderzoek via woonplaatsorgaan...",
+      "href_from_root": "nl/feitenregister.html#cmchristelijkemutualiteit",
+      "href_from_nl": "feitenregister.html#cmchristelijkemutualiteit"
+    },
+    {
+      "date": "16-12-2026",
       "org_key": "ingnederland",
       "org_label": "ING Nederland",
-      "direction": "UIT",
-      "title": "Verzoek aan ING België privacy office om intern doorstuurkenmerk naar privacy-afdeling ING Nederland...",
+      "direction": "IN",
+      "title": "Afsluiting AVG-verzoeken privacy loket ING Nederland zonder zelfstandige toetsing (creq:chv944mbq)",
       "href_from_root": "nl/feitenregister.html#ingnederland",
       "href_from_nl": "feitenregister.html#ingnederland"
     },
@@ -74,24 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Opvolging ticket 22708185: Uitblijven reactie fg/dpo, juridische Zaken en communicatieroute machtiging",
       "href_from_root": "nl/feitenregister.html#evides",
       "href_from_nl": "feitenregister.html#evides"
-    },
-    {
-      "date": "16-12-2026",
-      "org_key": "energiedirect",
-      "org_label": "Energiedirect",
-      "direction": "IN",
-      "title": "Afsluitende klachtreactie Energiedirect code f300 (klantnummer 0133241523)",
-      "href_from_root": "nl/feitenregister.html#energiedirect",
-      "href_from_nl": "feitenregister.html#energiedirect"
-    },
-    {
-      "date": "16-12-2026",
-      "org_key": "cmchristelijkemutualiteit",
-      "org_label": "CM Mutualiteit",
-      "direction": "IN",
-      "title": "Antwoord klachtencoördinator CM (1-bwpzpn6): Notering afwezigheid 23-12-2026, toevoeging formulier 601n en...",
-      "href_from_root": "nl/feitenregister.html#cmchristelijkemutualiteit",
-      "href_from_nl": "feitenregister.html#cmchristelijkemutualiteit"
     }
   ]
 };
