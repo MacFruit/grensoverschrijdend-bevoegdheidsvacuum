@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "17-12-2026",
   "total_orgs": 79,
-  "total_records": 1159,
+  "total_records": 1162,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -304,7 +304,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "riziv",
           "label": "RIZIV",
           "subtitle": "Ziekte- en invaliditeitsverzekering (BE)",
-          "record_count": 18,
+          "record_count": 19,
           "href": "feitenregister.html#riziv"
         },
         {
@@ -537,7 +537,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "strategischebelangenbehartiging",
           "label": "Strategische Belangenbehartiging",
           "subtitle": "Juridische & maatschappelijke koepels",
-          "record_count": 24,
+          "record_count": 26,
           "href": "feitenregister.html#strategischebelangenbehartiging"
         },
         {

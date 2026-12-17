@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "17-12-2026",
+      "org_key": "strategischebelangenbehartiging",
+      "org_label": "Strategische Belangenbehartiging",
+      "direction": "IN",
+      "title": "Automatische ontvangstbevestiging bits of freedom",
+      "href_from_root": "nl/feitenregister.html#strategischebelangenbehartiging",
+      "href_from_nl": "feitenregister.html#strategischebelangenbehartiging"
+    },
+    {
+      "date": "17-12-2026",
       "org_key": "academischeobservatielaag",
       "org_label": "Academisch Observatienetwerk",
       "direction": "UIT",
@@ -14,21 +23,21 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "17-12-2026",
-      "org_key": "strategischebelangenbehartiging",
-      "org_label": "Strategische Belangenbehartiging",
-      "direction": "UIT",
-      "title": "Methodologische klankbordronde maatschappelijke waarborgen en burgerverenigingen",
-      "href_from_root": "nl/feitenregister.html#strategischebelangenbehartiging",
-      "href_from_nl": "feitenregister.html#strategischebelangenbehartiging"
-    },
-    {
-      "date": "17-12-2026",
       "org_key": "beneluxunie",
       "org_label": "Benelux Unie",
       "direction": "UIT",
       "title": "Methodologische klankbordnotitie omgekeerde escalatie en uitvoeringsfrictie",
       "href_from_root": "nl/feitenregister.html#beneluxunie",
       "href_from_nl": "feitenregister.html#beneluxunie"
+    },
+    {
+      "date": "16-12-2026",
+      "org_key": "riziv",
+      "org_label": "RIZIV",
+      "direction": "IN",
+      "title": "Ontvangstbevestiging RIZIV (diaf) op rappel kennisgeving 24-11-2026 en oproeping 23-12-2026",
+      "href_from_root": "nl/feitenregister.html#riziv",
+      "href_from_nl": "feitenregister.html#riziv"
     },
     {
       "date": "16-12-2026",
@@ -56,15 +65,6 @@ window.LATEST_UPDATES = {
       "title": "Opvolging ticket 22708185: Uitblijven reactie fg/dpo, juridische Zaken en communicatieroute machtiging",
       "href_from_root": "nl/feitenregister.html#evides",
       "href_from_nl": "feitenregister.html#evides"
-    },
-    {
-      "date": "16-12-2026",
-      "org_key": "riziv",
-      "org_label": "RIZIV",
-      "direction": "UIT",
-      "title": "Opvolging dossier 139770 (ad-ckp/cpr/116870): Uitblijven reactie en artikel 87 verordening 987/2009",
-      "href_from_root": "nl/feitenregister.html#riziv",
-      "href_from_nl": "feitenregister.html#riziv"
     },
     {
       "date": "16-12-2026",
