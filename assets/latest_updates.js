@@ -1,8 +1,17 @@
 window.LATEST_UPDATES = {
-  "updated_iso": "2026-12-17",
-  "updated_nl": "17-12-2026",
-  "updated_en": "2026-12-17",
+  "updated_iso": "2026-12-18",
+  "updated_nl": "18-12-2026",
+  "updated_en": "2026-12-18",
   "items": [
+    {
+      "date": "18-12-2026",
+      "org_key": "uzgent",
+      "org_label": "UZ Gent",
+      "direction": "IN",
+      "title": "Achteraf opgemaakt verslag laserbehandeling oogheelkunde (scan)",
+      "href_from_root": "nl/feitenregister.html#uzgent",
+      "href_from_nl": "feitenregister.html#uzgent"
+    },
     {
       "date": "17-12-2026",
       "org_key": "huisartsenpraktijktervierschaar",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Ontvangstbevestiging RIZIV (diaf) op rappel kennisgeving 24-11-2026 en oproeping 23-12-2026",
       "href_from_root": "nl/feitenregister.html#riziv",
       "href_from_nl": "feitenregister.html#riziv"
-    },
-    {
-      "date": "16-12-2026",
-      "org_key": "autoriteitpersoonsgegevens",
-      "org_label": "Autoriteit Persoonsgegevens",
-      "direction": "UIT",
-      "title": "Indiening two AP-aanvullingen ING Nederland (2026-047367, code 6bbf-42dd) en essent/energiedirect...",
-      "href_from_root": "nl/feitenregister.html#autoriteitpersoonsgegevens",
-      "href_from_nl": "feitenregister.html#autoriteitpersoonsgegevens"
     }
   ]
 };

@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "18-12-2026",
   "total_orgs": 79,
-  "total_records": 1168,
+  "total_records": 1169,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -566,7 +566,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "uzgent",
           "label": "UZ Gent",
           "subtitle": "Universitair ziekenhuis derdelijnszorg",
-          "record_count": 74,
+          "record_count": 75,
           "href": "feitenregister.html#uzgent"
         },
         {
