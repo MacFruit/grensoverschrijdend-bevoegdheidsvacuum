@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "17-12-2026",
+      "org_key": "huisartsenpraktijktervierschaar",
+      "org_label": "Huisartsen Ter Vierschaar",
+      "direction": "IN",
+      "title": "Afspraakherinnering en voorbereiding grensoverschrijdende verwijsbrieven en attest",
+      "href_from_root": "nl/feitenregister.html#huisartsenpraktijktervierschaar",
+      "href_from_nl": "feitenregister.html#huisartsenpraktijktervierschaar"
+    },
+    {
+      "date": "17-12-2026",
       "org_key": "ingnederland",
       "org_label": "ING Nederland",
       "direction": "IN",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Indiening two AP-aanvullingen ING Nederland (2026-047367, code 6bbf-42dd) en essent/energiedirect...",
       "href_from_root": "nl/feitenregister.html#autoriteitpersoonsgegevens",
       "href_from_nl": "feitenregister.html#autoriteitpersoonsgegevens"
-    },
-    {
-      "date": "16-12-2026",
-      "org_key": "evides",
-      "org_label": "Evides Waterbedrijf",
-      "direction": "UIT",
-      "title": "Opvolging ticket 22708185: Uitblijven reactie fg/dpo, juridische Zaken en communicatieroute machtiging",
-      "href_from_root": "nl/feitenregister.html#evides",
-      "href_from_nl": "feitenregister.html#evides"
     }
   ]
 };

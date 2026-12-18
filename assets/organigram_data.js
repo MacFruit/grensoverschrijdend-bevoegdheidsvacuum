@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
-  "generated_nl": "17-12-2026",
+  "generated_nl": "18-12-2026",
   "total_orgs": 79,
-  "total_records": 1167,
+  "total_records": 1168,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -580,7 +580,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "huisartsenpraktijktervierschaar",
           "label": "Huisartsen Ter Vierschaar",
           "subtitle": "Belgische huisartsenzorg eerste lijn",
-          "record_count": 15,
+          "record_count": 16,
           "href": "feitenregister.html#huisartsenpraktijktervierschaar"
         },
         {
