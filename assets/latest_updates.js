@@ -8,9 +8,36 @@ window.LATEST_UPDATES = {
       "org_key": "uzgent",
       "org_label": "UZ Gent",
       "direction": "IN",
-      "title": "Achteraf opgemaakt verslag laserbehandeling oogheelkunde (scan)",
+      "title": "Bevestiging ontbrekende dossieroverdracht oogheelkunde via huisartsuitdraai",
       "href_from_root": "nl/feitenregister.html#uzgent",
       "href_from_nl": "feitenregister.html#uzgent"
+    },
+    {
+      "date": "18-12-2026",
+      "org_key": "zorgsaam",
+      "org_label": "ZorgSaam",
+      "direction": "IN",
+      "title": "Ondertekende huisartsverwijzing ergotherapie aan huis",
+      "href_from_root": "nl/feitenregister.html#zorgsaam",
+      "href_from_nl": "feitenregister.html#zorgsaam"
+    },
+    {
+      "date": "18-12-2026",
+      "org_key": "huisartsenpraktijktervierschaar",
+      "org_label": "Huisartsen Ter Vierschaar",
+      "direction": "IN",
+      "title": "Afgifte verwijsbrieven ergotherapie en visio plus uitdraai oogverslagen huisartsdossier",
+      "href_from_root": "nl/feitenregister.html#huisartsenpraktijktervierschaar",
+      "href_from_nl": "feitenregister.html#huisartsenpraktijktervierschaar"
+    },
+    {
+      "date": "18-12-2026",
+      "org_key": "onafhankelijkeexpertsnl",
+      "org_label": "Onafhankelijke Experts (NL)",
+      "direction": "IN",
+      "title": "Ondertekende verwijsbrief koninklijke visio goes met specialistische oogverslagen",
+      "href_from_root": "nl/feitenregister.html#onafhankelijkeexpertsnl",
+      "href_from_nl": "feitenregister.html#onafhankelijkeexpertsnl"
     },
     {
       "date": "17-12-2026",
@@ -65,33 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Aanvullende klachtreactie Energiedirect buiten gemachtigd kanaal (klantnummer 0133241523)",
       "href_from_root": "nl/feitenregister.html#energiedirect",
       "href_from_nl": "feitenregister.html#energiedirect"
-    },
-    {
-      "date": "16-12-2026",
-      "org_key": "cmchristelijkemutualiteit",
-      "org_label": "CM Mutualiteit",
-      "direction": "UIT",
-      "title": "Verzoek aan CM om toepassing artikel 87 lid 1 vo. 987/2009 voor medisch onderzoek via woonplaatsorgaan...",
-      "href_from_root": "nl/feitenregister.html#cmchristelijkemutualiteit",
-      "href_from_nl": "feitenregister.html#cmchristelijkemutualiteit"
-    },
-    {
-      "date": "16-12-2026",
-      "org_key": "ingnederland",
-      "org_label": "ING Nederland",
-      "direction": "IN",
-      "title": "Afsluiting AVG-verzoeken privacy loket ING Nederland zonder zelfstandige toetsing (creq:chv944mbq)",
-      "href_from_root": "nl/feitenregister.html#ingnederland",
-      "href_from_nl": "feitenregister.html#ingnederland"
-    },
-    {
-      "date": "16-12-2026",
-      "org_key": "riziv",
-      "org_label": "RIZIV",
-      "direction": "IN",
-      "title": "Ontvangstbevestiging RIZIV (diaf) op rappel kennisgeving 24-11-2026 en oproeping 23-12-2026",
-      "href_from_root": "nl/feitenregister.html#riziv",
-      "href_from_nl": "feitenregister.html#riziv"
     }
   ]
 };

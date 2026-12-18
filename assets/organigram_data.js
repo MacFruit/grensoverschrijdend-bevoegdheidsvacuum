@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "18-12-2026",
   "total_orgs": 79,
-  "total_records": 1169,
+  "total_records": 1173,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -566,7 +566,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "uzgent",
           "label": "UZ Gent",
           "subtitle": "Universitair ziekenhuis derdelijnszorg",
-          "record_count": 75,
+          "record_count": 76,
           "href": "feitenregister.html#uzgent"
         },
         {
@@ -580,7 +580,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "huisartsenpraktijktervierschaar",
           "label": "Huisartsen Ter Vierschaar",
           "subtitle": "Belgische huisartsenzorg eerste lijn",
-          "record_count": 16,
+          "record_count": 17,
           "href": "feitenregister.html#huisartsenpraktijktervierschaar"
         },
         {
@@ -617,7 +617,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "zorgsaam",
           "label": "ZorgSaam",
           "subtitle": "Regionaal ziekenhuis Zeeuws-Vlaanderen",
-          "record_count": 21,
+          "record_count": 22,
           "href": "feitenregister.html#zorgsaam"
         },
         {
@@ -631,7 +631,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "onafhankelijkeexpertsnl",
           "label": "Onafhankelijke Experts (NL)",
           "subtitle": "Medische & functionele toetsing (NL)",
-          "record_count": 11,
+          "record_count": 12,
           "href": "feitenregister.html#onafhankelijkeexpertsnl"
         }
       ],
