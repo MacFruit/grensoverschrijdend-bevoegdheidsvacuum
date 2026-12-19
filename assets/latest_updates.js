@@ -8,18 +8,36 @@ window.LATEST_UPDATES = {
       "org_key": "uzgent",
       "org_label": "UZ Gent",
       "direction": "IN",
-      "title": "Bevestiging ontbrekende dossieroverdracht oogheelkunde via huisartsuitdraai",
+      "title": "Order klinische biologie (labo-routine 1p8 voor 14-04-2027)",
       "href_from_root": "nl/feitenregister.html#uzgent",
       "href_from_nl": "feitenregister.html#uzgent"
     },
     {
       "date": "18-12-2026",
+      "org_key": "onafhankelijkeexpertsnl",
+      "org_label": "Onafhankelijke Experts (NL)",
+      "direction": "UIT",
+      "title": "Aanmelding visueel functieonderzoek koninklijke visio goes met verwijsbrief en oogverslagen",
+      "href_from_root": "nl/feitenregister.html#onafhankelijkeexpertsnl",
+      "href_from_nl": "feitenregister.html#onafhankelijkeexpertsnl"
+    },
+    {
+      "date": "18-12-2026",
       "org_key": "zorgsaam",
       "org_label": "ZorgSaam",
-      "direction": "IN",
-      "title": "Ondertekende huisartsverwijzing ergotherapie aan huis",
+      "direction": "UIT",
+      "title": "Toezending verwijsbrief ergotherapie aan huis en verzoek afspraak januari 2027",
       "href_from_root": "nl/feitenregister.html#zorgsaam",
       "href_from_nl": "feitenregister.html#zorgsaam"
+    },
+    {
+      "date": "18-12-2026",
+      "org_key": "energiedirect",
+      "org_label": "Energiedirect",
+      "direction": "UIT",
+      "title": "Update verklaring Belgische niet-behandelend arts art. 2.46 Energieregeling (klantnummer 0133241523)",
+      "href_from_root": "nl/feitenregister.html#energiedirect",
+      "href_from_nl": "feitenregister.html#energiedirect"
     },
     {
       "date": "18-12-2026",
@@ -29,15 +47,6 @@ window.LATEST_UPDATES = {
       "title": "Afgifte verwijsbrieven ergotherapie en visio plus uitdraai oogverslagen huisartsdossier",
       "href_from_root": "nl/feitenregister.html#huisartsenpraktijktervierschaar",
       "href_from_nl": "feitenregister.html#huisartsenpraktijktervierschaar"
-    },
-    {
-      "date": "18-12-2026",
-      "org_key": "onafhankelijkeexpertsnl",
-      "org_label": "Onafhankelijke Experts (NL)",
-      "direction": "IN",
-      "title": "Ondertekende verwijsbrief koninklijke visio goes met specialistische oogverslagen",
-      "href_from_root": "nl/feitenregister.html#onafhankelijkeexpertsnl",
-      "href_from_nl": "feitenregister.html#onafhankelijkeexpertsnl"
     },
     {
       "date": "17-12-2026",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Methodologische klankbordnotitie omgekeerde escalatie en uitvoeringsfrictie",
       "href_from_root": "nl/feitenregister.html#beneluxunie",
       "href_from_nl": "feitenregister.html#beneluxunie"
-    },
-    {
-      "date": "16-12-2026",
-      "org_key": "energiedirect",
-      "org_label": "Energiedirect",
-      "direction": "IN",
-      "title": "Aanvullende klachtreactie Energiedirect buiten gemachtigd kanaal (klantnummer 0133241523)",
-      "href_from_root": "nl/feitenregister.html#energiedirect",
-      "href_from_nl": "feitenregister.html#energiedirect"
     }
   ]
 };

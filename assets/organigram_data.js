@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
-  "generated_nl": "18-12-2026",
+  "generated_nl": "19-12-2026",
   "total_orgs": 79,
-  "total_records": 1173,
+  "total_records": 1177,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -486,7 +486,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "energiedirect",
           "label": "Energiedirect",
           "subtitle": "Energielevering & facturatiehuishouden",
-          "record_count": 31,
+          "record_count": 32,
           "href": "feitenregister.html#energiedirect"
         },
         {
@@ -566,7 +566,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "uzgent",
           "label": "UZ Gent",
           "subtitle": "Universitair ziekenhuis derdelijnszorg",
-          "record_count": 76,
+          "record_count": 77,
           "href": "feitenregister.html#uzgent"
         },
         {
@@ -617,7 +617,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "zorgsaam",
           "label": "ZorgSaam",
           "subtitle": "Regionaal ziekenhuis Zeeuws-Vlaanderen",
-          "record_count": 22,
+          "record_count": 23,
           "href": "feitenregister.html#zorgsaam"
         },
         {
@@ -631,7 +631,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "onafhankelijkeexpertsnl",
           "label": "Onafhankelijke Experts (NL)",
           "subtitle": "Medische & functionele toetsing (NL)",
-          "record_count": 12,
+          "record_count": 13,
           "href": "feitenregister.html#onafhankelijkeexpertsnl"
         }
       ],
