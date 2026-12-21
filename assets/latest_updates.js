@@ -1,8 +1,17 @@
 window.LATEST_UPDATES = {
-  "updated_iso": "2026-12-18",
-  "updated_nl": "18-12-2026",
-  "updated_en": "2026-12-18",
+  "updated_iso": "2026-12-21",
+  "updated_nl": "21-12-2026",
+  "updated_en": "2026-12-21",
   "items": [
+    {
+      "date": "21-12-2026",
+      "org_key": "ingnederland",
+      "org_label": "ING Nederland",
+      "direction": "IN",
+      "title": "Reactie stichting BKR op datakwaliteitssignaal cki: Terugverwijzing naar kredietverstrekker ING bank n.v....",
+      "href_from_root": "nl/feitenregister.html#ingnederland",
+      "href_from_nl": "feitenregister.html#ingnederland"
+    },
     {
       "date": "18-12-2026",
       "org_key": "uzgent",
@@ -50,21 +59,21 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "17-12-2026",
-      "org_key": "huisartsenpraktijktervierschaar",
-      "org_label": "Huisartsen Ter Vierschaar",
-      "direction": "IN",
-      "title": "Afspraakherinnering en voorbereiding grensoverschrijdende verwijsbrieven en attest",
-      "href_from_root": "nl/feitenregister.html#huisartsenpraktijktervierschaar",
-      "href_from_nl": "feitenregister.html#huisartsenpraktijktervierschaar"
-    },
-    {
-      "date": "17-12-2026",
       "org_key": "ingnederland",
       "org_label": "ING Nederland",
       "direction": "IN",
       "title": "Intragroep-ketentest ING België: Schriftelijke bevestiging interne doorsturing naar privacyloket ING...",
       "href_from_root": "nl/feitenregister.html#ingnederland",
       "href_from_nl": "feitenregister.html#ingnederland"
+    },
+    {
+      "date": "17-12-2026",
+      "org_key": "huisartsenpraktijktervierschaar",
+      "org_label": "Huisartsen Ter Vierschaar",
+      "direction": "IN",
+      "title": "Afspraakherinnering en voorbereiding grensoverschrijdende verwijsbrieven en attest",
+      "href_from_root": "nl/feitenregister.html#huisartsenpraktijktervierschaar",
+      "href_from_nl": "feitenregister.html#huisartsenpraktijktervierschaar"
     },
     {
       "date": "17-12-2026",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Methodologische klankbordronde academische en Europese grensonderzoekers",
       "href_from_root": "nl/feitenregister.html#academischeobservatielaag",
       "href_from_nl": "feitenregister.html#academischeobservatielaag"
-    },
-    {
-      "date": "17-12-2026",
-      "org_key": "beneluxunie",
-      "org_label": "Benelux Unie",
-      "direction": "UIT",
-      "title": "Methodologische klankbordnotitie omgekeerde escalatie en uitvoeringsfrictie",
-      "href_from_root": "nl/feitenregister.html#beneluxunie",
-      "href_from_nl": "feitenregister.html#beneluxunie"
     }
   ]
 };
