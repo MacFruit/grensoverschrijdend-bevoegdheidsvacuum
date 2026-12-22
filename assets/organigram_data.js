@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "22-12-2026",
   "total_orgs": 79,
-  "total_records": 1178,
+  "total_records": 1180,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -385,7 +385,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "gip",
           "label": "GrensInfoPunt (GIP)",
           "subtitle": "Bilateraal informatieloket grensarbeid",
-          "record_count": 18,
+          "record_count": 19,
           "href": "feitenregister.html#gip"
         }
       ]
@@ -617,7 +617,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "zorgsaam",
           "label": "ZorgSaam",
           "subtitle": "Regionaal ziekenhuis Zeeuws-Vlaanderen",
-          "record_count": 23,
+          "record_count": 24,
           "href": "feitenregister.html#zorgsaam"
         },
         {
