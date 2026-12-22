@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "22-12-2026",
   "total_orgs": 79,
-  "total_records": 1183,
+  "total_records": 1186,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -341,7 +341,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "uwv",
           "label": "UWV",
           "subtitle": "Uitkeringen & arbeidsongeschiktheid (NL)",
-          "record_count": 36,
+          "record_count": 38,
           "href": "feitenregister.html#uwv"
         },
         {
@@ -444,7 +444,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "sabewazeeland",
           "label": "Sabewa Zeeland",
           "subtitle": "Lokale belastingheffing & kwijtschelding",
-          "record_count": 12,
+          "record_count": 13,
           "href": "feitenregister.html#sabewazeeland"
         },
         {

@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "22-12-2026",
+      "org_key": "uwv",
+      "org_label": "UWV",
+      "direction": "UIT",
+      "title": "Bevestiging spreekuur breda (04-01-2027) en vraag over duur voor valys-terugrit",
+      "href_from_root": "nl/feitenregister.html#uwv",
+      "href_from_nl": "feitenregister.html#uwv"
+    },
+    {
+      "date": "22-12-2026",
       "org_key": "uzgent",
       "org_label": "UZ Gent",
       "direction": "UIT",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Aanmelding visueel functieonderzoek koninklijke visio goes met verwijsbrief en oogverslagen",
       "href_from_root": "nl/feitenregister.html#onafhankelijkeexpertsnl",
       "href_from_nl": "feitenregister.html#onafhankelijkeexpertsnl"
-    },
-    {
-      "date": "18-12-2026",
-      "org_key": "energiedirect",
-      "org_label": "Energiedirect",
-      "direction": "UIT",
-      "title": "Update verklaring Belgische niet-behandelend arts art. 2.46 Energieregeling (klantnummer 0133241523)",
-      "href_from_root": "nl/feitenregister.html#energiedirect",
-      "href_from_nl": "feitenregister.html#energiedirect"
     }
   ]
 };
