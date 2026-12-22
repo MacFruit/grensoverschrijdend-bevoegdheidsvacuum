@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "22-12-2026",
+      "org_key": "uzgent",
+      "org_label": "UZ Gent",
+      "direction": "UIT",
+      "title": "Fotodocumentatie wondzorg nieuwe voetwonden (bundel voor mijn UZ Gent)",
+      "href_from_root": "nl/feitenregister.html#uzgent",
+      "href_from_nl": "feitenregister.html#uzgent"
+    },
+    {
+      "date": "22-12-2026",
       "org_key": "denationaleombudsman",
       "org_label": "Nationale Ombudsman",
       "direction": "IN",
@@ -50,21 +59,21 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "18-12-2026",
-      "org_key": "zorgsaam",
-      "org_label": "ZorgSaam",
-      "direction": "UIT",
-      "title": "Toezending verwijsbrief ergotherapie aan huis en verzoek afspraak januari 2027",
-      "href_from_root": "nl/feitenregister.html#zorgsaam",
-      "href_from_nl": "feitenregister.html#zorgsaam"
-    },
-    {
-      "date": "18-12-2026",
       "org_key": "uzgent",
       "org_label": "UZ Gent",
       "direction": "IN",
       "title": "Order klinische biologie (labo-routine 1p8 voor 14-04-2027)",
       "href_from_root": "nl/feitenregister.html#uzgent",
       "href_from_nl": "feitenregister.html#uzgent"
+    },
+    {
+      "date": "18-12-2026",
+      "org_key": "zorgsaam",
+      "org_label": "ZorgSaam",
+      "direction": "UIT",
+      "title": "Toezending verwijsbrief ergotherapie aan huis en verzoek afspraak januari 2027",
+      "href_from_root": "nl/feitenregister.html#zorgsaam",
+      "href_from_nl": "feitenregister.html#zorgsaam"
     },
     {
       "date": "18-12-2026",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Update verklaring Belgische niet-behandelend arts art. 2.46 Energieregeling (klantnummer 0133241523)",
       "href_from_root": "nl/feitenregister.html#energiedirect",
       "href_from_nl": "feitenregister.html#energiedirect"
-    },
-    {
-      "date": "18-12-2026",
-      "org_key": "huisartsenpraktijktervierschaar",
-      "org_label": "Huisartsen Ter Vierschaar",
-      "direction": "IN",
-      "title": "Afgifte verwijsbrieven ergotherapie en visio plus uitdraai oogverslagen huisartsdossier",
-      "href_from_root": "nl/feitenregister.html#huisartsenpraktijktervierschaar",
-      "href_from_nl": "feitenregister.html#huisartsenpraktijktervierschaar"
     }
   ]
 };
