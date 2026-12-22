@@ -5,6 +5,24 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "22-12-2026",
+      "org_key": "denationaleombudsman",
+      "org_label": "Nationale Ombudsman",
+      "direction": "IN",
+      "title": "Herinnering onderzoek Nationale Ombudsman",
+      "href_from_root": "nl/feitenregister.html#denationaleombudsman",
+      "href_from_nl": "feitenregister.html#denationaleombudsman"
+    },
+    {
+      "date": "22-12-2026",
+      "org_key": "riziv",
+      "org_label": "RIZIV",
+      "direction": "IN",
+      "title": "Reactie administrateur-generaal RIZIV op basis van achterhaalde status primaire arbeidsongeschiktheid en...",
+      "href_from_root": "nl/feitenregister.html#riziv",
+      "href_from_nl": "feitenregister.html#riziv"
+    },
+    {
+      "date": "22-12-2026",
       "org_key": "zorgsaam",
       "org_label": "ZorgSaam",
       "direction": "UIT",
@@ -72,24 +90,6 @@ window.LATEST_UPDATES = {
       "org_label": "Huisartsen Ter Vierschaar",
       "direction": "IN",
       "title": "Afgifte verwijsbrieven ergotherapie en visio plus uitdraai oogverslagen huisartsdossier",
-      "href_from_root": "nl/feitenregister.html#huisartsenpraktijktervierschaar",
-      "href_from_nl": "feitenregister.html#huisartsenpraktijktervierschaar"
-    },
-    {
-      "date": "17-12-2026",
-      "org_key": "ingnederland",
-      "org_label": "ING Nederland",
-      "direction": "IN",
-      "title": "Intragroep-ketentest ING België: Schriftelijke bevestiging interne doorsturing naar privacyloket ING...",
-      "href_from_root": "nl/feitenregister.html#ingnederland",
-      "href_from_nl": "feitenregister.html#ingnederland"
-    },
-    {
-      "date": "17-12-2026",
-      "org_key": "huisartsenpraktijktervierschaar",
-      "org_label": "Huisartsen Ter Vierschaar",
-      "direction": "IN",
-      "title": "Afspraakherinnering en voorbereiding grensoverschrijdende verwijsbrieven en attest",
       "href_from_root": "nl/feitenregister.html#huisartsenpraktijktervierschaar",
       "href_from_nl": "feitenregister.html#huisartsenpraktijktervierschaar"
     }
