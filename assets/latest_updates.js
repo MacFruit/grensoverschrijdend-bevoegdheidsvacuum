@@ -5,21 +5,30 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "23-12-2026",
+      "org_key": "uwv",
+      "org_label": "UWV",
+      "direction": "UIT",
+      "title": "Vervoers- en kostenbelasting verplicht spreekuur breda (04-01-2027): 49,37 euro voorschot en 164 km...",
+      "href_from_root": "nl/feitenregister.html#uwv",
+      "href_from_nl": "feitenregister.html#uwv"
+    },
+    {
+      "date": "23-12-2026",
+      "org_key": "valys",
+      "org_label": "Valys",
+      "direction": "IN",
+      "title": "Boeking valys-ritten 12470733 en 12470739 voor verplicht UWV-spreekuur breda (04-01-2027) en kosten- en...",
+      "href_from_root": "nl/feitenregister.html#valys",
+      "href_from_nl": "feitenregister.html#valys"
+    },
+    {
+      "date": "23-12-2026",
       "org_key": "cmchristelijkemutualiteit",
       "org_label": "CM Mutualiteit",
       "direction": "IN",
       "title": "Annulatiebrief consultatie adviserend arts 23-12-2026 wegens onvoorziene omstandigheden (vvi/svdv/335946105)",
       "href_from_root": "nl/feitenregister.html#cmchristelijkemutualiteit",
       "href_from_nl": "feitenregister.html#cmchristelijkemutualiteit"
-    },
-    {
-      "date": "23-12-2026",
-      "org_key": "uwv",
-      "org_label": "UWV",
-      "direction": "IN",
-      "title": "Ontvangst formele uitnodigingsbrief spreekuur verzekeringsarts breda (04-01-2027)",
-      "href_from_root": "nl/feitenregister.html#uwv",
-      "href_from_nl": "feitenregister.html#uwv"
     },
     {
       "date": "23-12-2026",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Administratieve dossierafsluiting grensinfopunt aken-eurode (casus #34569)",
       "href_from_root": "nl/feitenregister.html#gip",
       "href_from_nl": "feitenregister.html#gip"
-    },
-    {
-      "date": "21-12-2026",
-      "org_key": "ingnederland",
-      "org_label": "ING Nederland",
-      "direction": "IN",
-      "title": "Reactie stichting BKR op datakwaliteitssignaal cki: Terugverwijzing naar kredietverstrekker ING bank n.v....",
-      "href_from_root": "nl/feitenregister.html#ingnederland",
-      "href_from_nl": "feitenregister.html#ingnederland"
     }
   ]
 };

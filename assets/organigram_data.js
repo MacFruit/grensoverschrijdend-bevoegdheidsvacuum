@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "23-12-2026",
   "total_orgs": 79,
-  "total_records": 1190,
+  "total_records": 1192,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -341,7 +341,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "uwv",
           "label": "UWV",
           "subtitle": "Uitkeringen & arbeidsongeschiktheid (NL)",
-          "record_count": 40,
+          "record_count": 41,
           "href": "feitenregister.html#uwv"
         },
         {
@@ -458,7 +458,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "valys",
           "label": "Valys",
           "subtitle": "Bovenregionaal sociaal vervoer (NL)",
-          "record_count": 4,
+          "record_count": 5,
           "href": "feitenregister.html#valys"
         },
         {
