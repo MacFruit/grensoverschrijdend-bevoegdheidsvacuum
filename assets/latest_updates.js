@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "23-12-2026",
+      "org_key": "uwv",
+      "org_label": "UWV",
+      "direction": "IN",
+      "title": "Bevestiging duur spreekuur verzekeringsarts breda (04-01-2027) en toezegging uitnodigingsbrief per e-mail",
+      "href_from_root": "nl/feitenregister.html#uwv",
+      "href_from_nl": "feitenregister.html#uwv"
+    },
+    {
+      "date": "23-12-2026",
       "org_key": "ingnederland",
       "org_label": "ING Nederland",
       "direction": "IN",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Order klinische biologie (labo-routine 1p8 voor 14-04-2027)",
       "href_from_root": "nl/feitenregister.html#uzgent",
       "href_from_nl": "feitenregister.html#uzgent"
-    },
-    {
-      "date": "18-12-2026",
-      "org_key": "zorgsaam",
-      "org_label": "ZorgSaam",
-      "direction": "UIT",
-      "title": "Toezending verwijsbrief ergotherapie aan huis en verzoek afspraak januari 2027",
-      "href_from_root": "nl/feitenregister.html#zorgsaam",
-      "href_from_nl": "feitenregister.html#zorgsaam"
     }
   ]
 };
