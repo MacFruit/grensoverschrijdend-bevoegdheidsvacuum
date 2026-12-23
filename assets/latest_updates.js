@@ -1,8 +1,17 @@
 window.LATEST_UPDATES = {
-  "updated_iso": "2026-12-22",
-  "updated_nl": "22-12-2026",
-  "updated_en": "2026-12-22",
+  "updated_iso": "2026-12-23",
+  "updated_nl": "23-12-2026",
+  "updated_en": "2026-12-23",
   "items": [
+    {
+      "date": "23-12-2026",
+      "org_key": "ingnederland",
+      "org_label": "ING Nederland",
+      "direction": "IN",
+      "title": "Geautomatiseerde herstelbevestiging betalingsregeling eur 286,55 per 01-01-2027 na betwisting ongevraagde...",
+      "href_from_root": "nl/feitenregister.html#ingnederland",
+      "href_from_nl": "feitenregister.html#ingnederland"
+    },
     {
       "date": "22-12-2026",
       "org_key": "uwv",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Toezending verwijsbrief ergotherapie aan huis en verzoek afspraak januari 2027",
       "href_from_root": "nl/feitenregister.html#zorgsaam",
       "href_from_nl": "feitenregister.html#zorgsaam"
-    },
-    {
-      "date": "18-12-2026",
-      "org_key": "onafhankelijkeexpertsnl",
-      "org_label": "Onafhankelijke Experts (NL)",
-      "direction": "UIT",
-      "title": "Aanmelding visueel functieonderzoek koninklijke visio goes met verwijsbrief en oogverslagen",
-      "href_from_root": "nl/feitenregister.html#onafhankelijkeexpertsnl",
-      "href_from_nl": "feitenregister.html#onafhankelijkeexpertsnl"
     }
   ]
 };
