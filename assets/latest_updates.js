@@ -5,10 +5,19 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "23-12-2026",
+      "org_key": "cmchristelijkemutualiteit",
+      "org_label": "CM Mutualiteit",
+      "direction": "IN",
+      "title": "Annulatiebrief consultatie adviserend arts 23-12-2026 wegens onvoorziene omstandigheden (vvi/svdv/335946105)",
+      "href_from_root": "nl/feitenregister.html#cmchristelijkemutualiteit",
+      "href_from_nl": "feitenregister.html#cmchristelijkemutualiteit"
+    },
+    {
+      "date": "23-12-2026",
       "org_key": "uwv",
       "org_label": "UWV",
       "direction": "IN",
-      "title": "Bevestiging duur spreekuur verzekeringsarts breda (04-01-2027) en toezegging uitnodigingsbrief per e-mail",
+      "title": "Ontvangst formele uitnodigingsbrief spreekuur verzekeringsarts breda (04-01-2027)",
       "href_from_root": "nl/feitenregister.html#uwv",
       "href_from_nl": "feitenregister.html#uwv"
     },
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Reactie stichting BKR op datakwaliteitssignaal cki: Terugverwijzing naar kredietverstrekker ING bank n.v....",
       "href_from_root": "nl/feitenregister.html#ingnederland",
       "href_from_nl": "feitenregister.html#ingnederland"
-    },
-    {
-      "date": "18-12-2026",
-      "org_key": "uzgent",
-      "org_label": "UZ Gent",
-      "direction": "IN",
-      "title": "Order klinische biologie (labo-routine 1p8 voor 14-04-2027)",
-      "href_from_root": "nl/feitenregister.html#uzgent",
-      "href_from_nl": "feitenregister.html#uzgent"
     }
   ]
 };
