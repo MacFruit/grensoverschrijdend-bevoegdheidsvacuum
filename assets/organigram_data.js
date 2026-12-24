@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
-  "generated_nl": "23-12-2026",
+  "generated_nl": "24-12-2026",
   "total_orgs": 79,
-  "total_records": 1192,
+  "total_records": 1193,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -297,7 +297,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "fodsocialezekerheiddghan",
           "label": "FOD SZ (DG HAN)",
           "subtitle": "Tegemoetkomingen handicap & EDC (BE)",
-          "record_count": 50,
+          "record_count": 51,
           "href": "feitenregister.html#fodsocialezekerheiddghan"
         },
         {

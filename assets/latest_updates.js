@@ -1,8 +1,17 @@
 window.LATEST_UPDATES = {
-  "updated_iso": "2026-12-23",
-  "updated_nl": "23-12-2026",
-  "updated_en": "2026-12-23",
+  "updated_iso": "2026-12-24",
+  "updated_nl": "24-12-2026",
+  "updated_en": "2026-12-24",
   "items": [
+    {
+      "date": "24-12-2026",
+      "org_key": "fodsocialezekerheiddghan",
+      "org_label": "FOD SZ (DG HAN)",
+      "direction": "IN",
+      "title": "Melding verwijdering belnet fedsender-transfer 368359 door FOD Sociale zekerheid",
+      "href_from_root": "nl/feitenregister.html#fodsocialezekerheiddghan",
+      "href_from_nl": "feitenregister.html#fodsocialezekerheiddghan"
+    },
     {
       "date": "23-12-2026",
       "org_key": "uwv",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Bevestiging afspraak ergotherapeutische belastbaarheidsbeoordeling aan huis (30-12-2026)",
       "href_from_root": "nl/feitenregister.html#zorgsaam",
       "href_from_nl": "feitenregister.html#zorgsaam"
-    },
-    {
-      "date": "22-12-2026",
-      "org_key": "gip",
-      "org_label": "GrensInfoPunt (GIP)",
-      "direction": "IN",
-      "title": "Administratieve dossierafsluiting grensinfopunt aken-eurode (casus #34569)",
-      "href_from_root": "nl/feitenregister.html#gip",
-      "href_from_nl": "feitenregister.html#gip"
     }
   ]
 };
