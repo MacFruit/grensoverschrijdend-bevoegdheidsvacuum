@@ -17,7 +17,7 @@ window.LATEST_UPDATES = {
       "org_key": "uwv",
       "org_label": "UWV",
       "direction": "UIT",
-      "title": "Vervoers- en kostenbelasting verplicht spreekuur breda (04-01-2027): 49,37 euro voorschot en 164 km...",
+      "title": "Voorafgaande melding valys-vervoer en verzoek aangepaste reiskostenvergoeding spreekuur 04-01-2027",
       "href_from_root": "nl/feitenregister.html#uwv",
       "href_from_nl": "feitenregister.html#uwv"
     },
