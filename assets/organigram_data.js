@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
-  "generated_nl": "24-12-2026",
+  "generated_nl": "25-12-2026",
   "total_orgs": 79,
-  "total_records": 1194,
+  "total_records": 1196,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -164,7 +164,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "gemeentehulst",
           "label": "Gemeente Hulst",
           "subtitle": "Wmo, bijzondere bijstand & raad",
-          "record_count": 44,
+          "record_count": 45,
           "href": "feitenregister.html#gemeentehulst"
         },
         {
@@ -297,7 +297,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "fodsocialezekerheiddghan",
           "label": "FOD SZ (DG HAN)",
           "subtitle": "Tegemoetkomingen handicap & EDC (BE)",
-          "record_count": 51,
+          "record_count": 52,
           "href": "feitenregister.html#fodsocialezekerheiddghan"
         },
         {

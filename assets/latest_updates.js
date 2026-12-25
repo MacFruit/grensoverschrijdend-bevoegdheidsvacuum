@@ -8,7 +8,7 @@ window.LATEST_UPDATES = {
       "org_key": "fodsocialezekerheiddghan",
       "org_label": "FOD SZ (DG HAN)",
       "direction": "IN",
-      "title": "Melding verwijdering belnet fedsender-transfer 368359 door FOD Sociale zekerheid",
+      "title": "Antwoordbrief openbaarheid van bestuur (22-12-2026) en aflevering dossierstukken en interne...",
       "href_from_root": "nl/feitenregister.html#fodsocialezekerheiddghan",
       "href_from_nl": "feitenregister.html#fodsocialezekerheiddghan"
     },
