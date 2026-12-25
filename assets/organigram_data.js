@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "25-12-2026",
   "total_orgs": 79,
-  "total_records": 1197,
+  "total_records": 1199,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -311,7 +311,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "fodfinancien",
           "label": "FOD Financiën",
           "subtitle": "Federale belastingdienst België",
-          "record_count": 16,
+          "record_count": 17,
           "href": "feitenregister.html#fodfinancien"
         },
         {
@@ -472,7 +472,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "ingnederland",
           "label": "ING Nederland",
           "subtitle": "Huisbank, krediet & BKR-registratie",
-          "record_count": 49,
+          "record_count": 50,
           "href": "feitenregister.html#ingnederland"
         },
         {

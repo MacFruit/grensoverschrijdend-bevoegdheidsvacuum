@@ -1,8 +1,26 @@
 window.LATEST_UPDATES = {
-  "updated_iso": "2026-12-24",
-  "updated_nl": "24-12-2026",
-  "updated_en": "2026-12-24",
+  "updated_iso": "2026-12-25",
+  "updated_nl": "25-12-2026",
+  "updated_en": "2026-12-25",
   "items": [
+    {
+      "date": "25-12-2026",
+      "org_key": "ingnederland",
+      "org_label": "ING Nederland",
+      "direction": "IN",
+      "title": "Zivver-kopie met digitale herstelbijlage betalingsregeling eur 286,55 BKR desk ING op [iban...",
+      "href_from_root": "nl/feitenregister.html#ingnederland",
+      "href_from_nl": "feitenregister.html#ingnederland"
+    },
+    {
+      "date": "24-12-2026",
+      "org_key": "fodfinancien",
+      "org_label": "FOD Financiën",
+      "direction": "UIT",
+      "title": "Herinnering aanmaning AVG-inzageverzoek 02-09-2026 en dac-logs (complaints-164260)",
+      "href_from_root": "nl/feitenregister.html#fodfinancien",
+      "href_from_nl": "feitenregister.html#fodfinancien"
+    },
     {
       "date": "24-12-2026",
       "org_key": "fodsocialezekerheiddghan",
@@ -74,24 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Herinnering onderzoek Nationale Ombudsman",
       "href_from_root": "nl/feitenregister.html#denationaleombudsman",
       "href_from_nl": "feitenregister.html#denationaleombudsman"
-    },
-    {
-      "date": "22-12-2026",
-      "org_key": "riziv",
-      "org_label": "RIZIV",
-      "direction": "IN",
-      "title": "Reactie administrateur-generaal RIZIV op basis van achterhaalde status primaire arbeidsongeschiktheid en...",
-      "href_from_root": "nl/feitenregister.html#riziv",
-      "href_from_nl": "feitenregister.html#riziv"
-    },
-    {
-      "date": "22-12-2026",
-      "org_key": "zorgsaam",
-      "org_label": "ZorgSaam",
-      "direction": "UIT",
-      "title": "Bevestiging afspraak ergotherapeutische belastbaarheidsbeoordeling aan huis (30-12-2026)",
-      "href_from_root": "nl/feitenregister.html#zorgsaam",
-      "href_from_nl": "feitenregister.html#zorgsaam"
     }
   ]
 };
