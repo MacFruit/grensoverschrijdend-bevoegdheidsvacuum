@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "25-12-2026",
   "total_orgs": 79,
-  "total_records": 1199,
+  "total_records": 1200,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -164,7 +164,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "gemeentehulst",
           "label": "Gemeente Hulst",
           "subtitle": "Wmo, bijzondere bijstand & raad",
-          "record_count": 45,
+          "record_count": 46,
           "href": "feitenregister.html#gemeentehulst"
         },
         {
