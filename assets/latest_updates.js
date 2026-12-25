@@ -14,6 +14,15 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "23-12-2026",
+      "org_key": "ingnederland",
+      "org_label": "ING Nederland",
+      "direction": "IN",
+      "title": "Geautomatiseerde herstelbevestiging betalingsregeling eur 286,55 per 01-01-2027 na betwisting ongevraagde...",
+      "href_from_root": "nl/feitenregister.html#ingnederland",
+      "href_from_nl": "feitenregister.html#ingnederland"
+    },
+    {
+      "date": "23-12-2026",
       "org_key": "uwv",
       "org_label": "UWV",
       "direction": "UIT",
@@ -38,15 +47,6 @@ window.LATEST_UPDATES = {
       "title": "Annulatiebrief consultatie adviserend arts 23-12-2026 wegens onvoorziene omstandigheden (vvi/svdv/335946105)",
       "href_from_root": "nl/feitenregister.html#cmchristelijkemutualiteit",
       "href_from_nl": "feitenregister.html#cmchristelijkemutualiteit"
-    },
-    {
-      "date": "23-12-2026",
-      "org_key": "ingnederland",
-      "org_label": "ING Nederland",
-      "direction": "IN",
-      "title": "Geautomatiseerde herstelbevestiging betalingsregeling eur 286,55 per 01-01-2027 na betwisting ongevraagde...",
-      "href_from_root": "nl/feitenregister.html#ingnederland",
-      "href_from_nl": "feitenregister.html#ingnederland"
     },
     {
       "date": "22-12-2026",
