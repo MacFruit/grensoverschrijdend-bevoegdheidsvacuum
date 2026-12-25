@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "25-12-2026",
   "total_orgs": 79,
-  "total_records": 1202,
+  "total_records": 1204,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -594,7 +594,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "orthovano",
           "label": "Orthovano",
           "subtitle": "Orthopedische schoentechniek",
-          "record_count": 2,
+          "record_count": 3,
           "href": "feitenregister.html#orthovano"
         },
         {
@@ -631,7 +631,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "onafhankelijkeexpertsnl",
           "label": "Onafhankelijke Experts (NL)",
           "subtitle": "Medische & functionele toetsing (NL)",
-          "record_count": 13,
+          "record_count": 14,
           "href": "feitenregister.html#onafhankelijkeexpertsnl"
         }
       ],

@@ -5,6 +5,24 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "25-12-2026",
+      "org_key": "onafhankelijkeexpertsnl",
+      "org_label": "Onafhankelijke Experts (NL)",
+      "direction": "UIT",
+      "title": "Verzoek om schriftelijke afstemming intake visueel functieonderzoek na telefonische contactpogingen",
+      "href_from_root": "nl/feitenregister.html#onafhankelijkeexpertsnl",
+      "href_from_nl": "feitenregister.html#onafhankelijkeexpertsnl"
+    },
+    {
+      "date": "25-12-2026",
+      "org_key": "orthovano",
+      "org_label": "Orthovano",
+      "direction": "UIT",
+      "title": "Verzoek om schriftelijke opvolging en combinatieafspraak orthopedische schoenen",
+      "href_from_root": "nl/feitenregister.html#orthovano",
+      "href_from_nl": "feitenregister.html#orthovano"
+    },
+    {
+      "date": "25-12-2026",
       "org_key": "uzgent",
       "org_label": "UZ Gent",
       "direction": "UIT",
@@ -74,24 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Boeking valys-ritten 12470733 en 12470739 voor verplicht UWV-spreekuur breda (04-01-2027) en kosten- en...",
       "href_from_root": "nl/feitenregister.html#valys",
       "href_from_nl": "feitenregister.html#valys"
-    },
-    {
-      "date": "23-12-2026",
-      "org_key": "uwv",
-      "org_label": "UWV",
-      "direction": "UIT",
-      "title": "Voorafgaande melding valys-vervoer en verzoek aangepaste reiskostenvergoeding spreekuur 04-01-2027",
-      "href_from_root": "nl/feitenregister.html#uwv",
-      "href_from_nl": "feitenregister.html#uwv"
-    },
-    {
-      "date": "22-12-2026",
-      "org_key": "uzgent",
-      "org_label": "UZ Gent",
-      "direction": "UIT",
-      "title": "Fotodocumentatie wondzorg nieuwe voetwonden (bundel voor mijn UZ Gent)",
-      "href_from_root": "nl/feitenregister.html#uzgent",
-      "href_from_nl": "feitenregister.html#uzgent"
     }
   ]
 };
