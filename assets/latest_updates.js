@@ -5,6 +5,33 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "29-12-2026",
+      "org_key": "gemeentehulst",
+      "org_label": "Gemeente Hulst",
+      "direction": "IN",
+      "title": "Kennisgeving gratis warmtescan en isolatie-advies (kenmerk 983326)",
+      "href_from_root": "nl/feitenregister.html#gemeentehulst",
+      "href_from_nl": "feitenregister.html#gemeentehulst"
+    },
+    {
+      "date": "29-12-2026",
+      "org_key": "uwv",
+      "org_label": "UWV",
+      "direction": "IN",
+      "title": "Fysieke ontvangstbevestiging aanvraag wia-uitkering (formulier aiai02-005)",
+      "href_from_root": "nl/feitenregister.html#uwv",
+      "href_from_nl": "feitenregister.html#uwv"
+    },
+    {
+      "date": "29-12-2026",
+      "org_key": "onafhankelijkeexpertsnl",
+      "org_label": "Onafhankelijke Experts (NL)",
+      "direction": "IN",
+      "title": "Telefoongesprek koninklijke visio rotterdam over terugbelverzoek intake goes",
+      "href_from_root": "nl/feitenregister.html#onafhankelijkeexpertsnl",
+      "href_from_nl": "feitenregister.html#onafhankelijkeexpertsnl"
+    },
+    {
+      "date": "29-12-2026",
       "org_key": "glasdraad",
       "org_label": "GlasDraad & Delta Fiber",
       "direction": "UIT",
@@ -31,22 +58,13 @@ window.LATEST_UPDATES = {
       "href_from_nl": "feitenregister.html#evides"
     },
     {
-      "date": "29-12-2026",
-      "org_key": "uwv",
-      "org_label": "UWV",
-      "direction": "IN",
-      "title": "Portaalafwijkingen mijn UWV: Bevroren bezwaarstatus, onbeantwoord bericht en ontbrekend besluit 08-12-2026",
-      "href_from_root": "nl/feitenregister.html#uwv",
-      "href_from_nl": "feitenregister.html#uwv"
-    },
-    {
       "date": "25-12-2026",
-      "org_key": "orthovano",
-      "org_label": "Orthovano",
+      "org_key": "gemeentehulst",
+      "org_label": "Gemeente Hulst",
       "direction": "UIT",
-      "title": "Verzoek om schriftelijke opvolging en combinatieafspraak orthopedische schoenen",
-      "href_from_root": "nl/feitenregister.html#orthovano",
-      "href_from_nl": "feitenregister.html#orthovano"
+      "title": "Tijdige indiening herstelverzoek hoofdstuk 9 awb-klacht via webformulier (zaaknummer 1148298, gekoppeld...",
+      "href_from_root": "nl/feitenregister.html#gemeentehulst",
+      "href_from_nl": "feitenregister.html#gemeentehulst"
     },
     {
       "date": "25-12-2026",
@@ -59,39 +77,21 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "25-12-2026",
+      "org_key": "orthovano",
+      "org_label": "Orthovano",
+      "direction": "UIT",
+      "title": "Verzoek om schriftelijke opvolging en combinatieafspraak orthopedische schoenen",
+      "href_from_root": "nl/feitenregister.html#orthovano",
+      "href_from_nl": "feitenregister.html#orthovano"
+    },
+    {
+      "date": "25-12-2026",
       "org_key": "uzgent",
       "org_label": "UZ Gent",
       "direction": "UIT",
       "title": "Herinnering en verzoek om schriftelijke reactie binnen 14 dagen op openstaande AVG- en wpr-dossierpunten...",
       "href_from_root": "nl/feitenregister.html#uzgent",
       "href_from_nl": "feitenregister.html#uzgent"
-    },
-    {
-      "date": "25-12-2026",
-      "org_key": "ingnederland",
-      "org_label": "ING Nederland",
-      "direction": "UIT",
-      "title": "Verzoek om schriftelijke verduidelijking betaalpauze en betalingsvoorsprong [iban saneringsrekening]...",
-      "href_from_root": "nl/feitenregister.html#ingnederland",
-      "href_from_nl": "feitenregister.html#ingnederland"
-    },
-    {
-      "date": "25-12-2026",
-      "org_key": "gemeentehulst",
-      "org_label": "Gemeente Hulst",
-      "direction": "UIT",
-      "title": "Tijdige indiening herstelverzoek hoofdstuk 9 awb-klacht via webformulier (zaaknummer 1148298, gekoppeld...",
-      "href_from_root": "nl/feitenregister.html#gemeentehulst",
-      "href_from_nl": "feitenregister.html#gemeentehulst"
-    },
-    {
-      "date": "24-12-2026",
-      "org_key": "fodfinancien",
-      "org_label": "FOD Financiën",
-      "direction": "UIT",
-      "title": "Herinnering aanmaning AVG-inzageverzoek 02-09-2026 en dac-logs (complaints-164260)",
-      "href_from_root": "nl/feitenregister.html#fodfinancien",
-      "href_from_nl": "feitenregister.html#fodfinancien"
     }
   ]
 };

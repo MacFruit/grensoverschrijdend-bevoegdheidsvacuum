@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "29-12-2026",
   "total_orgs": 79,
-  "total_records": 1209,
+  "total_records": 1212,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -164,7 +164,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "gemeentehulst",
           "label": "Gemeente Hulst",
           "subtitle": "Wmo, bijzondere bijstand & raad",
-          "record_count": 46,
+          "record_count": 47,
           "href": "feitenregister.html#gemeentehulst"
         },
         {
@@ -341,7 +341,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "uwv",
           "label": "UWV",
           "subtitle": "Uitkeringen & arbeidsongeschiktheid (NL)",
-          "record_count": 44,
+          "record_count": 45,
           "href": "feitenregister.html#uwv"
         },
         {
@@ -631,7 +631,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "onafhankelijkeexpertsnl",
           "label": "Onafhankelijke Experts (NL)",
           "subtitle": "Medische & functionele toetsing (NL)",
-          "record_count": 14,
+          "record_count": 15,
           "href": "feitenregister.html#onafhankelijkeexpertsnl"
         }
       ],
