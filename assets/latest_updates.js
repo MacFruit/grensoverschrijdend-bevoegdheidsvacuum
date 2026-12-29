@@ -1,8 +1,17 @@
 window.LATEST_UPDATES = {
-  "updated_iso": "2026-12-25",
-  "updated_nl": "25-12-2026",
-  "updated_en": "2026-12-25",
+  "updated_iso": "2026-12-29",
+  "updated_nl": "29-12-2026",
+  "updated_en": "2026-12-29",
   "items": [
+    {
+      "date": "29-12-2026",
+      "org_key": "uwv",
+      "org_label": "UWV",
+      "direction": "IN",
+      "title": "Portaalafwijkingen mijn UWV: Bevroren bezwaarstatus, onbeantwoord bericht en ontbrekend besluit 08-12-2026",
+      "href_from_root": "nl/feitenregister.html#uwv",
+      "href_from_nl": "feitenregister.html#uwv"
+    },
     {
       "date": "25-12-2026",
       "org_key": "onafhankelijkeexpertsnl",
@@ -68,30 +77,21 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "23-12-2026",
+      "org_key": "uwv",
+      "org_label": "UWV",
+      "direction": "UIT",
+      "title": "Voorafgaande melding valys-vervoer en verzoek aangepaste reiskostenvergoeding spreekuur 04-01-2027",
+      "href_from_root": "nl/feitenregister.html#uwv",
+      "href_from_nl": "feitenregister.html#uwv"
+    },
+    {
+      "date": "23-12-2026",
       "org_key": "ingnederland",
       "org_label": "ING Nederland",
       "direction": "IN",
       "title": "Geautomatiseerde herstelbevestiging betalingsregeling eur 286,55 per 01-01-2027 na betwisting ongevraagde...",
       "href_from_root": "nl/feitenregister.html#ingnederland",
       "href_from_nl": "feitenregister.html#ingnederland"
-    },
-    {
-      "date": "23-12-2026",
-      "org_key": "cmchristelijkemutualiteit",
-      "org_label": "CM Mutualiteit",
-      "direction": "IN",
-      "title": "Annulatiebrief consultatie adviserend arts 23-12-2026 wegens onvoorziene omstandigheden (vvi/svdv/335946105)",
-      "href_from_root": "nl/feitenregister.html#cmchristelijkemutualiteit",
-      "href_from_nl": "feitenregister.html#cmchristelijkemutualiteit"
-    },
-    {
-      "date": "23-12-2026",
-      "org_key": "valys",
-      "org_label": "Valys",
-      "direction": "IN",
-      "title": "Boeking valys-ritten 12470733 en 12470739 voor verplicht UWV-spreekuur breda (04-01-2027) en kosten- en...",
-      "href_from_root": "nl/feitenregister.html#valys",
-      "href_from_nl": "feitenregister.html#valys"
     }
   ]
 };

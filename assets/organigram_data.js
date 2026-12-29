@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
-  "generated_nl": "28-12-2026",
+  "generated_nl": "29-12-2026",
   "total_orgs": 79,
-  "total_records": 1204,
+  "total_records": 1206,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -341,7 +341,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "uwv",
           "label": "UWV",
           "subtitle": "Uitkeringen & arbeidsongeschiktheid (NL)",
-          "record_count": 42,
+          "record_count": 44,
           "href": "feitenregister.html#uwv"
         },
         {
