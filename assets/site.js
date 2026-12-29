@@ -1210,7 +1210,12 @@ if (resetBtn) {
       BKR: 1, ING: 1, AVG: 1, WIA: 1, WMO: 1, GGD: 1, ACM: 1, AP: 1,
       VAT: 1, GDP: 1, ISO: 1, PDF: 1, CC: 1, BY: 1, PETI: 1, EC: 1,
       EESSI: 1, DAC: 1, CRS: 1, RIZIV: 1, RSZ: 1, ICD: 1, ICF: 1,
-      GIP: 1, EURES: 1, KIFID: 1, AFM: 1, CPLT: 1, BSN: 1, GDPR: 1
+      GIP: 1, EURES: 1, KIFID: 1, AFM: 1, CPLT: 1, BSN: 1, GDPR: 1,
+      KSZ: 1, FOD: 1, CAK: 1, CZ: 1, RVA: 1, GBA: 1, BZ: 1, UZ: 1,
+      VN: 1, WHO: 1, SOLVIT: 1, ELA: 1, ESSPASS: 1, EHDS: 1, EHIC: 1,
+      EFTA: 1, EEA: 1, OECD: 1, OHCHR: 1, TEU: 1, TFEU: 1, VWEU: 1,
+      TSI: 1, CBS: 1, EUR: 1, FR: 1, FSO: 1, HIVA: 1, ITEM: 1, KU: 1,
+      NUTS: 1, EEG: 1, DG: 1, HAN: 1, RBVZ: 1, ZVW: 1, ASEAN: 1, BRIO: 1
     };
 
     var LOCALE_MAP = {
@@ -1490,9 +1495,18 @@ if (resetBtn) {
       var dotWord = langBase === "nl" ? "punt" : (langBase === "de" ? "Punkt" : "dot");
       s = s.replace(/grensarbeid\.org/gi, "grensarbeid " + dotWord + " org");
 
+      var andWord = langBase === "nl" ? "en" : (langBase === "de" ? "und" : "and");
+      var ofWord = langBase === "nl" ? "van" : (langBase === "de" ? "aus" : "of");
+      var toWord = langBase === "nl" ? "tot" : (langBase === "de" ? "bis" : "to");
+      s = s.replace(/\bDAC\s*\/\s*CRS\b/g, "DAC " + andWord + " CRS");
+      s = s.replace(/\bPETI\s+(\d+)\/(\d{4})\b/g, "PETI $1 " + ofWord + " $2");
+      s = s.replace(/\bCPLT\((\d{4})\)(\d+)\b/g, "CPLT $1 $2");
+      s = s.replace(/_/g, " ");
       s = s.replace(/[\u2190-\u21FF\u25A0-\u25FF\u2900-\u297F\u2022\u00B7|│▪▫◆◇★☆✓✔✕✖]/g, " ");
       s = s.replace(/\s*[\u2014]\s*/g, ", ");
       s = s.replace(/\s+[\u2013\-]\s+/g, ", ");
+      s = s.replace(/(\d)\u2013(\d)/g, "$1 " + toWord + " $2");
+      s = s.replace(/\u2013/g, ", ");
 
       s = s.replace(/\b([A-Z\u00C0-\u00D6\u00D8-\u00DE]{2,})\b/g, function (word) {
         if (ACRONYM_ALLOW[word]) return word;

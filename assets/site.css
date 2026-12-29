@@ -10572,3 +10572,104 @@ html[data-theme="hc"] .docc-svg-wrap svg.cyclus-flow-svg {
   filter: none !important;
   margin: 0 auto;
 }
+/* === REVERSED DATA FLOW (OMGEKEERDE DATASTROOM) === */
+:root,
+html[data-theme="light"] {
+  --rd-outer-bg: #f8fafc;
+  --rd-outer-stroke: #334155;
+  --rd-card-bg: #ffffff;
+  --rd-reg-bg: #f1f5f9;
+  --rd-reg-stroke: #475569;
+  --rd-title: #0f172a;
+  --rd-body: #1e293b;
+  --rd-muted: #475569;
+  --rd-be-stroke: #8b1e1e;
+  --rd-be-head: #8b1e1e;
+  --rd-be-head-text: #ffffff;
+  --rd-be-tint: #fef2f2;
+  --rd-be-badge-bg: #fee2e2;
+  --rd-nl-stroke: #1a3c6e;
+  --rd-nl-head: #1a3c6e;
+  --rd-nl-head-text: #ffffff;
+  --rd-nl-tint: #eff6ff;
+  --rd-nl-badge-bg: #dbeafe;
+  --rd-down-arrow: #64748b;
+  --rd-eu-bg: #e2e8f0;
+  --rd-eu-stroke: #334155;
+}
+html[data-theme="dark"] {
+  --rd-outer-bg: #141922;
+  --rd-outer-stroke: #475569;
+  --rd-card-bg: #1b2230;
+  --rd-reg-bg: #232c3d;
+  --rd-reg-stroke: #64748b;
+  --rd-title: #f8fafc;
+  --rd-body: #e2e8f0;
+  --rd-muted: #cbd5e1;
+  --rd-be-stroke: #f87171;
+  --rd-be-head: #991b1b;
+  --rd-be-head-text: #ffffff;
+  --rd-be-tint: #2a181c;
+  --rd-be-badge-bg: #451a1f;
+  --rd-nl-stroke: #60a5fa;
+  --rd-nl-head: #1e40af;
+  --rd-nl-head-text: #ffffff;
+  --rd-nl-tint: #152238;
+  --rd-nl-badge-bg: #1e3354;
+  --rd-down-arrow: #94a3b8;
+  --rd-eu-bg: #1e293b;
+  --rd-eu-stroke: #94a3b8;
+}
+html[data-theme="hc"] {
+  --rd-outer-bg: #000000;
+  --rd-outer-stroke: #ffffff;
+  --rd-card-bg: #000000;
+  --rd-reg-bg: #0a0a0a;
+  --rd-reg-stroke: #ffffff;
+  --rd-title: #ffffff;
+  --rd-body: #ffffff;
+  --rd-muted: #ffff80;
+  --rd-be-stroke: #ff7b7b;
+  --rd-be-head: #7f0000;
+  --rd-be-head-text: #ffffff;
+  --rd-be-tint: #140000;
+  --rd-be-badge-bg: #290000;
+  --rd-nl-stroke: #00e5ff;
+  --rd-nl-head: #003b6f;
+  --rd-nl-head-text: #ffffff;
+  --rd-nl-tint: #001020;
+  --rd-nl-badge-bg: #002040;
+  --rd-down-arrow: #ffff80;
+  --rd-eu-bg: #0a0a0a;
+  --rd-eu-stroke: #ffff80;
+}
+.rd-bubbles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.25rem 0;
+}
+.rd-bubble-card {
+  border: 1px solid var(--au-border);
+  border-radius: 10px;
+  background: var(--au-surface-alt);
+  padding: 1rem 1.15rem;
+}
+.rd-bubble-card.is-be {
+  border-left: 4px solid var(--rd-be-stroke);
+}
+.rd-bubble-card.is-nl {
+  border-left: 4px solid var(--rd-nl-stroke);
+}
+.rd-bubble-card h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.05rem;
+  color: var(--au-text);
+}
+.rd-bubble-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--au-text);
+}
+/* === END REVERSED DATA FLOW === */
