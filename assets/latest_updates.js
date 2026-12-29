@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "29-12-2026",
+      "org_key": "evides",
+      "org_label": "Evides Waterbedrijf",
+      "direction": "IN",
+      "title": "Tweede automatische melding mislukte incasso f332 en directe betaalsommatie (klantnr. 2011151954, eur 32,00)",
+      "href_from_root": "nl/feitenregister.html#evides",
+      "href_from_nl": "feitenregister.html#evides"
+    },
+    {
+      "date": "29-12-2026",
       "org_key": "uwv",
       "org_label": "UWV",
       "direction": "IN",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Voorafgaande melding valys-vervoer en verzoek aangepaste reiskostenvergoeding spreekuur 04-01-2027",
       "href_from_root": "nl/feitenregister.html#uwv",
       "href_from_nl": "feitenregister.html#uwv"
-    },
-    {
-      "date": "23-12-2026",
-      "org_key": "ingnederland",
-      "org_label": "ING Nederland",
-      "direction": "IN",
-      "title": "Geautomatiseerde herstelbevestiging betalingsregeling eur 286,55 per 01-01-2027 na betwisting ongevraagde...",
-      "href_from_root": "nl/feitenregister.html#ingnederland",
-      "href_from_nl": "feitenregister.html#ingnederland"
     }
   ]
 };

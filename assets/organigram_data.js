@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "29-12-2026",
   "total_orgs": 79,
-  "total_records": 1206,
+  "total_records": 1207,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -500,7 +500,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "evides",
           "label": "Evides Waterbedrijf",
           "subtitle": "Drinkwatervoorziening Zeeland",
-          "record_count": 17,
+          "record_count": 18,
           "href": "feitenregister.html#evides"
         },
         {
