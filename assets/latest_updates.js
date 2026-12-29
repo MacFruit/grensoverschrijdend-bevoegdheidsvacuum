@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "29-12-2026",
+      "org_key": "onafhankelijkeexpertsnl",
+      "org_label": "Onafhankelijke Experts (NL)",
+      "direction": "UIT",
+      "title": "Telefonische contactpoging koninklijke visio goes (gesloten tot 4 januari 2027)",
+      "href_from_root": "nl/feitenregister.html#onafhankelijkeexpertsnl",
+      "href_from_nl": "feitenregister.html#onafhankelijkeexpertsnl"
+    },
+    {
+      "date": "29-12-2026",
       "org_key": "gemeentehulst",
       "org_label": "Gemeente Hulst",
       "direction": "IN",
@@ -20,15 +29,6 @@ window.LATEST_UPDATES = {
       "title": "Fysieke ontvangstbevestiging aanvraag wia-uitkering (formulier aiai02-005)",
       "href_from_root": "nl/feitenregister.html#uwv",
       "href_from_nl": "feitenregister.html#uwv"
-    },
-    {
-      "date": "29-12-2026",
-      "org_key": "onafhankelijkeexpertsnl",
-      "org_label": "Onafhankelijke Experts (NL)",
-      "direction": "IN",
-      "title": "Telefoongesprek koninklijke visio rotterdam over terugbelverzoek intake goes",
-      "href_from_root": "nl/feitenregister.html#onafhankelijkeexpertsnl",
-      "href_from_nl": "feitenregister.html#onafhankelijkeexpertsnl"
     },
     {
       "date": "29-12-2026",
@@ -59,21 +59,21 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "25-12-2026",
-      "org_key": "gemeentehulst",
-      "org_label": "Gemeente Hulst",
-      "direction": "UIT",
-      "title": "Tijdige indiening herstelverzoek hoofdstuk 9 awb-klacht via webformulier (zaaknummer 1148298, gekoppeld...",
-      "href_from_root": "nl/feitenregister.html#gemeentehulst",
-      "href_from_nl": "feitenregister.html#gemeentehulst"
-    },
-    {
-      "date": "25-12-2026",
       "org_key": "onafhankelijkeexpertsnl",
       "org_label": "Onafhankelijke Experts (NL)",
       "direction": "UIT",
       "title": "Verzoek om schriftelijke afstemming intake visueel functieonderzoek na telefonische contactpogingen",
       "href_from_root": "nl/feitenregister.html#onafhankelijkeexpertsnl",
       "href_from_nl": "feitenregister.html#onafhankelijkeexpertsnl"
+    },
+    {
+      "date": "25-12-2026",
+      "org_key": "gemeentehulst",
+      "org_label": "Gemeente Hulst",
+      "direction": "UIT",
+      "title": "Tijdige indiening herstelverzoek hoofdstuk 9 awb-klacht via webformulier (zaaknummer 1148298, gekoppeld...",
+      "href_from_root": "nl/feitenregister.html#gemeentehulst",
+      "href_from_nl": "feitenregister.html#gemeentehulst"
     },
     {
       "date": "25-12-2026",
