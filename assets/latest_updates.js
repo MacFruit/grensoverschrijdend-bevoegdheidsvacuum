@@ -5,6 +5,24 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "29-12-2026",
+      "org_key": "glasdraad",
+      "org_label": "GlasDraad & Delta Fiber",
+      "direction": "UIT",
+      "title": "Telefonisch contact aannemer circet en voicemail terugbelverzoek glasvezelaansluiting",
+      "href_from_root": "nl/feitenregister.html#glasdraad",
+      "href_from_nl": "feitenregister.html#glasdraad"
+    },
+    {
+      "date": "29-12-2026",
+      "org_key": "orthovano",
+      "org_label": "Orthovano",
+      "direction": "UIT",
+      "title": "Telefonisch contact orthovano over gemiste oproep orthopedische schoenen (gesloten tot 4 januari)",
+      "href_from_root": "nl/feitenregister.html#orthovano",
+      "href_from_nl": "feitenregister.html#orthovano"
+    },
+    {
+      "date": "29-12-2026",
       "org_key": "evides",
       "org_label": "Evides Waterbedrijf",
       "direction": "IN",
@@ -23,21 +41,21 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "25-12-2026",
-      "org_key": "onafhankelijkeexpertsnl",
-      "org_label": "Onafhankelijke Experts (NL)",
-      "direction": "UIT",
-      "title": "Verzoek om schriftelijke afstemming intake visueel functieonderzoek na telefonische contactpogingen",
-      "href_from_root": "nl/feitenregister.html#onafhankelijkeexpertsnl",
-      "href_from_nl": "feitenregister.html#onafhankelijkeexpertsnl"
-    },
-    {
-      "date": "25-12-2026",
       "org_key": "orthovano",
       "org_label": "Orthovano",
       "direction": "UIT",
       "title": "Verzoek om schriftelijke opvolging en combinatieafspraak orthopedische schoenen",
       "href_from_root": "nl/feitenregister.html#orthovano",
       "href_from_nl": "feitenregister.html#orthovano"
+    },
+    {
+      "date": "25-12-2026",
+      "org_key": "onafhankelijkeexpertsnl",
+      "org_label": "Onafhankelijke Experts (NL)",
+      "direction": "UIT",
+      "title": "Verzoek om schriftelijke afstemming intake visueel functieonderzoek na telefonische contactpogingen",
+      "href_from_root": "nl/feitenregister.html#onafhankelijkeexpertsnl",
+      "href_from_nl": "feitenregister.html#onafhankelijkeexpertsnl"
     },
     {
       "date": "25-12-2026",
@@ -74,24 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Herinnering aanmaning AVG-inzageverzoek 02-09-2026 en dac-logs (complaints-164260)",
       "href_from_root": "nl/feitenregister.html#fodfinancien",
       "href_from_nl": "feitenregister.html#fodfinancien"
-    },
-    {
-      "date": "24-12-2026",
-      "org_key": "fodsocialezekerheiddghan",
-      "org_label": "FOD SZ (DG HAN)",
-      "direction": "IN",
-      "title": "Antwoordbrief openbaarheid van bestuur (22-12-2026) en aflevering dossierstukken en interne...",
-      "href_from_root": "nl/feitenregister.html#fodsocialezekerheiddghan",
-      "href_from_nl": "feitenregister.html#fodsocialezekerheiddghan"
-    },
-    {
-      "date": "23-12-2026",
-      "org_key": "uwv",
-      "org_label": "UWV",
-      "direction": "UIT",
-      "title": "Voorafgaande melding valys-vervoer en verzoek aangepaste reiskostenvergoeding spreekuur 04-01-2027",
-      "href_from_root": "nl/feitenregister.html#uwv",
-      "href_from_nl": "feitenregister.html#uwv"
     }
   ]
 };

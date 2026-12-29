@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "29-12-2026",
   "total_orgs": 79,
-  "total_records": 1207,
+  "total_records": 1209,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -507,7 +507,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "glasdraad",
           "label": "GlasDraad & Delta Fiber",
           "subtitle": "Glasvezelinfrastructuur buitengebied",
-          "record_count": 22,
+          "record_count": 23,
           "href": "feitenregister.html#glasdraad"
         },
         {
@@ -594,7 +594,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "orthovano",
           "label": "Orthovano",
           "subtitle": "Orthopedische schoentechniek",
-          "record_count": 3,
+          "record_count": 4,
           "href": "feitenregister.html#orthovano"
         },
         {
