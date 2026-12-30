@@ -7,7 +7,7 @@ window.BABEL_DATA = {
     "version": "v13",
     "title": "Eight Levels, One Mechanism",
     "subtitle": "Move outward step by step across eight distances to see why the same human pattern keeps returning under different names.",
-    "intro": "At every distance below, employees and organisations act in ways that look completely reasonable inside their own box and rulebook. Only when you zoom out step by step from zero metres on the daily workfloor to 10,000 kilometres do you see that the exact same blueprint runs across both public desks and private service chains, so the urge for anger or hunting individual culprits falls away on its own.",
+    "intro": "Living on a national border exposes the both-and paradox across all eight distances below: employees and organisations act reasonably inside their own box without bad intent, yet split handoffs still create standstill across the seams. Zooming out step by step from zero metres to 10,000 kilometres shows the same blueprint across both public desks and private service chains, so the urge for anger or hunting individual culprits falls away on its own.",
     "zoom_instruction": "Move outward distance by distance (Scale 1 to 8) and uncover on the final scale how all eight collapse into one mechanism.",
     "scale_badges": {
       "months": "18+ months",
@@ -564,7 +564,7 @@ window.BABEL_DATA = {
                 "flags_label": "IT · FR · CH",
                 "title": "Aosta Valley & Lys / Gressoney Valley",
                 "short": "Officially bilingual Italian-French autonomous region enclosing historic Walser-German mountain villages.",
-                "detail": "The Aosta Valley is an officially bilingual Italian and French autonomous region bordering France and Switzerland. Inside the same valley, the Lys and Gressoney municipalities preserve centuries-old Walser-German heritage and schooling, showing how multiple linguistic layers coexist within a few kilometres while cross-border workers still navigate separate Italian, French, and Swiss funds."
+                "detail": "The Aosta Valley is an officially bilingual Italian and French autonomous region bordering France and Switzerland. Inside the same valley, the Lys and Gressoney municipalities preserve centuries-old Walser-German heritage and schooling, showing how multiple linguistic traditions coexist within a few kilometres while cross-border workers still navigate separate Italian, French, and Swiss funds."
               },
               {
                 "id": "alsace_baden_basel",
@@ -1569,7 +1569,7 @@ window.BABEL_DATA = {
             "tag": "The Field Audit Proof",
             "title": "Cross-border medical incapacity (18+ mo · 1,200+ interactions · 75+ agencies)",
             "short": "Empirical proof on the BE–NL border when a worker falls between two systems.",
-            "detail": "The Field Audit documents across 18+ months and 1,200+ interactions with 65+ Belgian, Dutch, and European bodies how two well-functioning welfare states mutually exclude each other as soon as someone is disabled AND cross-border worker at the same time.",
+            "detail": "The Field Audit documents across 18+ months and 1,200+ interactions with 75+ Belgian, Dutch, and European bodies how two well-functioning welfare states mutually exclude each other as soon as someone is disabled AND cross-border worker at the same time.",
             "local_pattern_idx": 3,
             "read_more_id": "benelux_origin"
           },
@@ -2364,7 +2364,7 @@ window.BABEL_DATA = {
           "items": [
             "European Mobility, Commuters & Care Administration: Eurostat labour-mobility statistics, European Commission annual reports on intra-EU labour mobility (14M+ mobile EU citizens; 7M+ workers; 400,000+ Swiss frontier workers), and EU healthcare administrative-cost benchmarks.",
             "Regional Languages (Level 4): Statistics Netherlands (CBS Languages and Dialects 2021 / Netherlands in Figures 2025), Statistics Belgium (Statbel, the Belgian statistical office legal census ban of 24 July 1961), Dutch Language Union survey, and BRIO Brussels Language Barometer.",
-            "Empirical Field Record: Documented Netherlands–Belgium cross-border audit register spanning 18+ months, 1,200+ chronological records, and 65+ public and private authorities."
+            "Empirical Field Record: Documented Netherlands–Belgium cross-border audit register spanning 18+ months, 1,200+ verified case files, and 75+ public and private authorities."
           ]
         }
       }
