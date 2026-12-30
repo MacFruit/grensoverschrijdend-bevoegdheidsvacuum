@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
-  "generated_nl": "29-12-2026",
+  "generated_nl": "30-12-2026",
   "total_orgs": 79,
-  "total_records": 1213,
+  "total_records": 1218,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -507,14 +507,14 @@ window.ORGANIGRAM_DATA = {
           "org_key": "glasdraad",
           "label": "GlasDraad & Delta Fiber",
           "subtitle": "Glasvezelinfrastructuur buitengebied",
-          "record_count": 23,
+          "record_count": 24,
           "href": "feitenregister.html#glasdraad"
         },
         {
           "org_key": "freedominternet",
           "label": "Freedom Internet",
           "subtitle": "Internetprovider buitengebied",
-          "record_count": 24,
+          "record_count": 28,
           "href": "feitenregister.html#freedominternet"
         }
       ],
