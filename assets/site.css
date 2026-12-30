@@ -10673,3 +10673,91 @@ html[data-theme="hc"] {
   color: var(--au-text);
 }
 /* === END REVERSED DATA FLOW === */
+/* === CENTRAL READING COMPASS & PATTERNS GUIDE === */
+.reading-compass {
+  margin: 1rem 0 1.25rem 0;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid var(--au-border);
+  border-left: 4px solid var(--au-accent);
+  border-radius: 10px;
+  background: var(--au-surface-alt);
+}
+.reading-compass-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 0.9rem;
+  margin-bottom: 0.65rem;
+}
+.reading-compass-head h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--au-text);
+}
+.reading-compass-sub {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--au-text-muted);
+}
+.reading-compass-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.7rem;
+}
+.compass-step {
+  border: 1px solid var(--au-border);
+  border-radius: 8px;
+  background: var(--au-surface);
+  padding: 0.7rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+.compass-step-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--au-accent-strong);
+}
+.compass-step h3 {
+  margin: 0.1rem 0 0.25rem 0;
+  font-size: 0.95rem;
+  color: var(--au-text);
+}
+.compass-step p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: var(--au-text-muted);
+}
+.compass-step a.compass-link {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--au-accent-strong);
+  text-decoration: none;
+}
+.compass-step a.compass-link:hover,
+.compass-step a.compass-link:focus-visible {
+  text-decoration: underline;
+}
+.patterns-guide-box {
+  max-width: 860px;
+  margin: 0.85rem 0 0.35rem 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--au-border);
+  border-left: 4px solid var(--au-accent);
+  border-radius: 8px;
+  background: var(--au-surface-alt);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--au-text);
+}
+.patterns-guide-box p {
+  margin: 0;
+}
+/* === END CENTRAL READING COMPASS === */

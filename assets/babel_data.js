@@ -7,12 +7,12 @@ window.BABEL_DATA = {
     "version": "v13",
     "title": "Eight Levels, One Mechanism",
     "subtitle": "Move outward step by step across eight distances to see why the same human pattern keeps returning under different names.",
-    "intro": "Standing right up against a wall only shows a single brick. Only as you move outward pace by pace: from zero metres on the daily workfloor to above the rooftops, national tax and care silos, Europe's outer ring, and the human conclusion: do you see why the exact same friction keeps returning under different names.",
+    "intro": "At every distance below, employees and organisations act in ways that look completely reasonable inside their own box and rulebook. Only when you zoom out step by step from zero metres on the daily workfloor to 10,000 kilometres do you see that the exact same blueprint runs across both public desks and private service chains, so the urge for anger or hunting individual culprits falls away on its own.",
     "zoom_instruction": "Move outward distance by distance (Scale 1 to 8) and uncover on the final scale how all eight collapse into one mechanism.",
     "scale_badges": {
       "months": "18+ months",
-      "interactions": "1,000+ interactions",
-      "agencies": "65+ agencies",
+      "interactions": "1,200+ interactions",
+      "agencies": "75+ agencies",
       "hamlet": "a small European border village",
       "eu_mobile_citizens": "14M+ mobile EU citizens",
       "eu_mobile_workers": "7M+ cross-border & mobile workers",
@@ -48,7 +48,7 @@ window.BABEL_DATA = {
           "serial_rule": "EITHER you fit my fixed task code, OR your request does not belong at this desk: never both.",
           "build_up_line": "At zero metres, friction starts as an everyday workfloor clash between living craftsmanship and an imposed checklist."
         },
-        "summary": "Here you stand at zero metres, right inside one organisation. An administrative border does not begin at a national frontier: it starts right here between internal departments and fixed task checklists. Two teams looking at the same real-world situation each view it through their own flat lens, so a single human need can look like two completely unrelated tickets.",
+        "summary": "Here you stand at zero metres, right inside one organisation. Every staff member follows a checklist that feels reasonable inside that single role, so nobody needs bad intentions for a block to happen. An administrative border does not begin at a national frontier: it starts right here between internal departments and fixed task codes, where two teams looking at the same human situation turn it into two unrelated tickets.",
         "everyday_examples": [
           {
             "tag": "Primary Education · EU",
@@ -136,7 +136,7 @@ window.BABEL_DATA = {
         },
         "read_more_ids": [],
         "audit_jump": {
-          "label": "See how frontline roles collide in the Field Audit (65+ agencies)",
+          "label": "See how frontline roles collide in the Field Audit (75+ agencies)",
           "url": "../nl/organisaties.html"
         },
         "nomad_jump": {
@@ -175,13 +175,13 @@ window.BABEL_DATA = {
           "serial_rule": "EITHER it falls inside our partial contract, OR you must call the other desk: never together on one ticket.",
           "build_up_line": "At a distance of five metres, the same drive for strict demarcation turns into a clash between two organisations blocking each other serially around one household."
         },
-        "summary": "Move outward to a distance of five metres along the same street inside a single country. Even for households that never cross a national border, internal task lines between neighbouring desks, utility providers, and service chains split one daily issue into closed tickets where each office points politely to the desk next door.",
+        "summary": "Move outward to a distance of five metres along the same street inside a single country. Even for households that never cross a national border, separate contracts and ticket queues split one everyday need across desks that each act reasonably inside their own box while nobody owns the handoff. In the private fibre case documented in this audit, one domestic connection with a working optical signal (-23.4 dBm, TX -40.0 dBm) stalled for 7+ weeks across five separate ticket systems (provider, wholesale illuminator, network owner, contractor and an unnamed subcontractor), proving this is a general societal design rather than an isolated public-sector accident.",
         "everyday_examples": [
           {
             "tag": "Home Fibre & Telecom · EU",
-            "title": "Physical network operator versus retail internet provider",
-            "short": "Two separate tickets around one cable while the home connection stays dead.",
-            "detail": "Across Germany, France, Italy, and the Benelux, physical street fibre and retail internet subscriptions are managed by separate companies. Each desk tests only its own half, marks its ticket resolved, and points the household back to the other party.",
+            "title": "Five-link private fibre chain around one domestic cable",
+            "short": "One cable with a live optical signal stalls for 7+ weeks between 5 separate ticket systems.",
+            "detail": "Across European open-access fibre networks, retail provider, wholesale illuminator, physical network owner, field contractor and further subcontractors each run closed ticket systems without a shared handover file. In the documented Dutch rural fibre case, a live signal (-23.4 dBm, TX -40.0 dBm) remained offline for 7+ weeks while contact instructions vanished across five separate desks and the contractor closed the ticket unilaterally, proving the same structural design runs outside government too.",
             "local_pattern_idx": 0
           },
           {
@@ -263,8 +263,8 @@ window.BABEL_DATA = {
         },
         "read_more_ids": [],
         "audit_jump": {
-          "label": "See how utility, bank, and service desks respond in the Field Record",
-          "url": "../nl/feitenregister.html"
+          "label": "Inspect the 5-link private fibre chain in the org chart (NL)",
+          "url": "../nl/organigram.html#fiberChainCase"
         },
         "nomad_jump": {
           "label": "See how single end-to-end chain accountability works",
@@ -702,7 +702,7 @@ window.BABEL_DATA = {
           "be_origin"
         ],
         "audit_jump": {
-          "label": "View the border map and the 65+ agencies in the Netherlands and Belgium",
+          "label": "View the border map and the 75+ agencies in the Netherlands and Belgium",
           "url": "../nl/overzicht.html"
         },
         "nomad_jump": {
@@ -848,7 +848,7 @@ window.BABEL_DATA = {
         },
         "read_more_ids": [],
         "audit_jump": {
-          "label": "Search all 1,000+ interactions and sector connections in the Field Record",
+          "label": "Search all 1,200+ interactions and sector connections in the Field Record",
           "url": "../nl/feitenregister.html"
         },
         "nomad_jump": {
@@ -1312,8 +1312,8 @@ window.BABEL_DATA = {
           ],
           "audit_crown_stats": {
             "duration": "18+ months",
-            "interactions": "1,000+ interactions",
-            "agencies": "65+ agencies",
+            "interactions": "1,200+ interactions",
+            "agencies": "75+ agencies",
             "hamlet": "a small European border village"
           }
         },
@@ -1340,13 +1340,13 @@ window.BABEL_DATA = {
             "narrative": "Europeans consciously chose not to melt into a single federal nationality: they remained Belgian, French, Dutch, German, Polish, or Italian, preserving 27 social homes and own languages and traditions under core European treaty protections for national identity and citizenship [1], while granting 14M+ mobile EU citizens (including 7M+ workers) the right to live and work across borders as equals."
           },
           "crown_piece": {
-            "title": "Empirical Proof: The NL–BE Field Audit (18+ mo · 1,000+ interactions · 65+ agencies)",
+            "title": "Empirical Proof: The NL–BE Field Audit (18+ mo · 1,200+ interactions · 75+ agencies)",
             "stats_badges": [
               "18+ months",
-              "1,000+ interactions",
-              "65+ agencies"
+              "1,200+ interactions",
+              "75+ agencies"
             ],
-            "narrative": "The Field Audit documents across 18+ months, 1,000+ interactions, and 65+ contacted agencies what happens when a cross-border worker falls ill between two proud national systems: replacement income drops to zero euros on the threshold between two flags.",
+            "narrative": "The Field Audit documents across 18+ months, 1,200+ interactions, and 75+ contacted agencies what happens when a cross-border worker falls ill between two proud national systems: replacement income drops to zero euros on the threshold between two flags.",
             "nl_url": "../nl/overzicht.html",
             "eu_url": "../eu/proposal.html"
           }
@@ -1447,7 +1447,7 @@ window.BABEL_DATA = {
               "title": "Assimilating into 1 US passport versus moving as equals with your own luggage",
               "short": "In the US you become American; in Europe you stay Belgian, Dutch, or French: until 27 systems stall.",
               "us_detail": "Newcomers enter the US via a work visa or Green Card and, through the Oath of Allegiance, adopt one American nationality and one federal Social Security record.",
-              "eu_detail": "In Europe, you do not have to stop being Belgian, French, Dutch, or Italian to work across a border: you travel with your own cultural and legal luggage. Yet during medical incapacity, 27 serial EITHER/OR systems fracture on that promise (proven across 18+ months, 1,000+ interactions, and 65+ agencies).",
+              "eu_detail": "In Europe, you do not have to stop being Belgian, French, Dutch, or Italian to work across a border: you travel with your own cultural and legal luggage. Yet during medical incapacity, 27 serial EITHER/OR systems fracture on that promise (proven across 18+ months, 1,200+ interactions, and 75+ agencies).",
               "contrast_point": "A voluntary parallel track (EU-Nomad) fulfils Europe's promise: keep your own nationality and luggage without falling to zero income at the border."
             }
           ],
@@ -1567,9 +1567,9 @@ window.BABEL_DATA = {
           },
           {
             "tag": "The Field Audit Proof",
-            "title": "Cross-border medical incapacity (18+ mo · 1,000+ interactions · 65+ agencies)",
+            "title": "Cross-border medical incapacity (18+ mo · 1,200+ interactions · 75+ agencies)",
             "short": "Empirical proof on the BE–NL border when a worker falls between two systems.",
-            "detail": "The Field Audit documents across 18+ months and 1,000+ interactions with 65+ Belgian, Dutch, and European bodies how two well-functioning welfare states mutually exclude each other as soon as someone is disabled AND cross-border worker at the same time.",
+            "detail": "The Field Audit documents across 18+ months and 1,200+ interactions with 65+ Belgian, Dutch, and European bodies how two well-functioning welfare states mutually exclude each other as soon as someone is disabled AND cross-border worker at the same time.",
             "local_pattern_idx": 3,
             "read_more_id": "benelux_origin"
           },
@@ -1595,7 +1595,7 @@ window.BABEL_DATA = {
           },
           {
             "pattern_id": "p2",
-            "local_name": "Inter-state ping-pong across 65+ agencies",
+            "local_name": "Inter-state ping-pong across 75+ agencies",
             "unit": "the European electronic social-security messaging network [4] / treaty",
             "one_liner": "Tax data crosses the border automatically while social counters wait for each other."
           },
@@ -1635,7 +1635,7 @@ window.BABEL_DATA = {
           "benelux_origin"
         ],
         "audit_jump": {
-          "label": "Open the Field Audit (18+ mo, 1,000+ interactions, 65+ agencies)",
+          "label": "Open the Field Audit (18+ mo, 1,200+ interactions, 75+ agencies)",
           "url": "../nl/overzicht.html"
         },
         "nomad_jump": {
@@ -1848,7 +1848,7 @@ window.BABEL_DATA = {
           "benelux_origin"
         ],
         "audit_jump": {
-          "label": "Compare with the empirical NL–BE Field Audit (18+ mo, 1,000+ interactions)",
+          "label": "Compare with the empirical NL–BE Field Audit (18+ mo, 1,200+ interactions)",
           "url": "../nl/overzicht.html"
         },
         "nomad_jump": {
@@ -2364,7 +2364,7 @@ window.BABEL_DATA = {
           "items": [
             "European Mobility, Commuters & Care Administration: Eurostat labour-mobility statistics, European Commission annual reports on intra-EU labour mobility (14M+ mobile EU citizens; 7M+ workers; 400,000+ Swiss frontier workers), and EU healthcare administrative-cost benchmarks.",
             "Regional Languages (Level 4): Statistics Netherlands (CBS Languages and Dialects 2021 / Netherlands in Figures 2025), Statistics Belgium (Statbel, the Belgian statistical office legal census ban of 24 July 1961), Dutch Language Union survey, and BRIO Brussels Language Barometer.",
-            "Empirical Field Record: Documented Netherlands–Belgium cross-border audit register spanning 18+ months, 1,000+ chronological records, and 65+ public and private authorities."
+            "Empirical Field Record: Documented Netherlands–Belgium cross-border audit register spanning 18+ months, 1,200+ chronological records, and 65+ public and private authorities."
           ]
         }
       }
@@ -2511,7 +2511,7 @@ window.BABEL_DATA = {
         "subtitle": "Same mechanism, different names: each desk closes its own partial ticket while the whole chain stands still.",
         "mechanism": "When one lived reality is divided across separate organisations without shared end-to-end ownership, every counter points to the next.",
         "everyday_trace": "Two household service desks or municipal boards pointing to each other's closed ticket.",
-        "audit_trace": "65+ agencies in Belgium, the Netherlands, and the EU each stating that another authority must act first."
+        "audit_trace": "75+ agencies in Belgium, the Netherlands, and the EU each stating that another authority must act first."
       },
       {
         "id": "p3",
@@ -2529,7 +2529,7 @@ window.BABEL_DATA = {
         "subtitle": "Same mechanism, different names: the machine is not a computer, but a chain of humans executing older rules.",
         "mechanism": "Behind every automated freeze stand earlier decisions by lawmakers, policymakers, and software designers that the frontline clerk cannot override alone.",
         "everyday_trace": "The support agent bound to a script or the municipal clerk who can only hand out a form-filling leaflet.",
-        "audit_trace": "1,000+ interactions in which individual staff members show goodwill yet remain locked inside their domestic mandate."
+        "audit_trace": "1,200+ interactions in which individual staff members show goodwill yet remain locked inside their domestic mandate."
       },
       {
         "id": "p5",
