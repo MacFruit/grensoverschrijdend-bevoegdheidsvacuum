@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "30-12-2026",
+      "org_key": "uwv",
+      "org_label": "UWV",
+      "direction": "IN",
+      "title": "Fysieke uitnodiging spreekuur verzekeringsarts breda (04-01-2027, formulier smfwi01-01)",
+      "href_from_root": "nl/feitenregister.html#uwv",
+      "href_from_nl": "feitenregister.html#uwv"
+    },
+    {
+      "date": "30-12-2026",
       "org_key": "glasdraad",
       "org_label": "GlasDraad Zeeuws-Vlaanderen",
       "direction": "UIT",
@@ -20,6 +29,15 @@ window.LATEST_UPDATES = {
       "title": "Eenzijdige ticketsluiting circet, schuldomkering belichter en verwijzing naar naamloze onderaannemer...",
       "href_from_root": "nl/feitenregister.html#freedominternet",
       "href_from_nl": "feitenregister.html#freedominternet"
+    },
+    {
+      "date": "29-12-2026",
+      "org_key": "uwv",
+      "org_label": "UWV",
+      "direction": "IN",
+      "title": "Fysieke ontvangstbevestiging aanvraag wia-uitkering (formulier aiai02-005)",
+      "href_from_root": "nl/feitenregister.html#uwv",
+      "href_from_nl": "feitenregister.html#uwv"
     },
     {
       "date": "29-12-2026",
@@ -59,15 +77,6 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "29-12-2026",
-      "org_key": "uwv",
-      "org_label": "UWV",
-      "direction": "IN",
-      "title": "Fysieke ontvangstbevestiging aanvraag wia-uitkering (formulier aiai02-005)",
-      "href_from_root": "nl/feitenregister.html#uwv",
-      "href_from_nl": "feitenregister.html#uwv"
-    },
-    {
-      "date": "29-12-2026",
       "org_key": "orthovano",
       "org_label": "Orthovano",
       "direction": "UIT",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Tweede automatische melding mislukte incasso f332 en directe betaalsommatie (klantnr. 2011151954, eur 32,00)",
       "href_from_root": "nl/feitenregister.html#evides",
       "href_from_nl": "feitenregister.html#evides"
-    },
-    {
-      "date": "28-12-2026",
-      "org_key": "freedominternet",
-      "org_label": "Freedom Internet",
-      "direction": "IN",
-      "title": "Verwijzing naar rechtstreeks contact met aannemer circet (#92390601)",
-      "href_from_root": "nl/feitenregister.html#freedominternet",
-      "href_from_nl": "feitenregister.html#freedominternet"
     }
   ]
 };
