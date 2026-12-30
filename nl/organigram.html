@@ -142,6 +142,65 @@
 <noscript><p class="updates-noscript">Schakel JavaScript in om het hiërarchische organigram te bekijken, of raadpleeg direct het <a href="feitenregister.html">Chronologisch Feitenregister</a> en de <a href="organisaties.html">Instantie- en Ketenanalyse</a>.</p></noscript>
 </section>
 
+<section aria-labelledby="fiberChainHeading" class="audit-section" data-tts-skip="true" id="fiberChainCase">
+  <h2 id="fiberChainHeading">Ketenvoorbeeld in de praktijk: 5 schakels zonder eigenaar</h2>
+  <p style="margin:0.3rem 0 1rem 0;color:var(--au-text-muted);font-size:0.95rem;">Hoe 1 niet-werkende glasvezelaansluiting met bestaand optisch signaal (-23,4 dBm, TX -40,0 dBm) ruim 7 weken blijft hangen tussen 5 gescheiden ticketsystemen.</p>
+  <style>
+    .fc-grid { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 0.45rem; margin: 0.75rem 0 1rem 0; }
+    .fc-card { flex: 1 1 0; min-width: 0; border: 1px solid var(--au-border); border-top: 3px solid var(--au-accent); border-radius: 8px; background: var(--au-surface-alt); padding: 0.7rem 0.75rem; display: flex; flex-direction: column; gap: 0.25rem; }
+    .fc-step { font-size: 0.76rem; font-weight: 700; color: var(--au-accent-strong); text-transform: uppercase; letter-spacing: 0.03em; }
+    .fc-name { font-size: 0.92rem; font-weight: 700; color: var(--au-text); line-height: 1.25; }
+    .fc-role { font-size: 0.82rem; color: var(--au-text-muted); line-height: 1.38; }
+    .fc-arrow { display: flex; align-items: center; justify-content: center; color: var(--au-accent-strong); font-weight: 700; font-size: 1.15rem; flex: 0 0 auto; user-select: none; }
+    .fc-facts { border: 1px solid var(--au-border); border-left: 4px solid var(--au-accent); border-radius: 8px; background: var(--au-surface); padding: 0.75rem 0.95rem; font-size: 0.88rem; color: var(--au-text); line-height: 1.5; }
+    .fc-links { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.55rem; }
+    .fc-links a { font-size: 0.84rem; font-weight: 600; color: var(--au-accent-strong); text-decoration: none; }
+    .fc-links a:hover, .fc-links a:focus-visible { text-decoration: underline; }
+    @media (max-width: 900px) {
+      .fc-grid { flex-direction: column; }
+      .fc-arrow { transform: rotate(90deg); padding: 0.05rem 0; }
+    }
+  </style>
+  <div class="fc-grid" role="list">
+    <div class="fc-card" role="listitem">
+      <span class="fc-step">Schakel 1</span>
+      <span class="fc-name">Freedom Internet</span>
+      <span class="fc-role">Eerstelijnsprovider, geen toegang tot PoP of aannemer.</span>
+    </div>
+    <div aria-hidden="true" class="fc-arrow">→</div>
+    <div class="fc-card" role="listitem">
+      <span class="fc-step">Schakel 2</span>
+      <span class="fc-name">Fiber Operator B.V.</span>
+      <span class="fc-role">Wholesale-belichter PoP Vogelwaarde GRW-01; schuift 7 weken vertraging terug op klant.</span>
+    </div>
+    <div aria-hidden="true" class="fc-arrow">→</div>
+    <div class="fc-card" role="listitem">
+      <span class="fc-step">Schakel 3</span>
+      <span class="fc-name">GlasDraad Zeeuws-Vlaanderen B.V.</span>
+      <span class="fc-role">Netwerkeigenaar; gescheiden ticketsysteem zonder gedeeld opleverdossier.</span>
+    </div>
+    <div aria-hidden="true" class="fc-arrow">→</div>
+    <div class="fc-card" role="listitem">
+      <span class="fc-step">Schakel 4</span>
+      <span class="fc-name">Euronet Infratechniek / Circet</span>
+      <span class="fc-role">Uitvoerend aannemer; sluit storing eenzijdig op vermeende onbereikbaarheid.</span>
+    </div>
+    <div aria-hidden="true" class="fc-arrow">→</div>
+    <div class="fc-card" role="listitem">
+      <span class="fc-step">Schakel 5</span>
+      <span class="fc-name">Naamloze onderaannemer</span>
+      <span class="fc-role">Door Circet genoemd op 30-12-2026; geen naam, ticketnummer of rechtstreeks loket.</span>
+    </div>
+  </div>
+  <div class="fc-facts">
+    <strong>Informatieverlies in de keten (11-12, 29-12 en 30-12-2026):</strong> Contactinstructies (alternatief mobiel nummer, grensbereik en blokkade op anonieme oproepen) en eigen belpogingen naar Circet gaan verloren tussen vijf gescheiden ticketsystemen, gevolgd door eenzijdige ticketsluiting en schuldomkering richting de eindklant.
+    <div class="fc-links">
+      <a href="organisaties.html#glasdraad">Organisatiekaart GlasDraad →</a>
+      <a href="organisaties.html#freedominternet">Organisatiekaart Freedom Internet →</a>
+      <a href="feitenregister.html#glasdraad">Volledig tijdspoor in Feitenregister →</a>
+    </div>
+  </div>
+</section>
 <nav aria-label="Paginanavigatie" class="page-bottom-pager" data-tts-skip="true"><a class="pager-link is-prev" href="organisaties.html">← 2. Instanties (65+)</a><a class="pager-link is-next" href="feitenregister.html">3. Feitenregister (1.000+) →</a></nav>
 </main>
 <div aria-labelledby="globalSearchTitle" aria-modal="true" class="search-modal-backdrop" hidden="" id="globalSearchModal" role="dialog">

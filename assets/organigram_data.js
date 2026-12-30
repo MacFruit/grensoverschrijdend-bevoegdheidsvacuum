@@ -505,15 +505,15 @@ window.ORGANIGRAM_DATA = {
         },
         {
           "org_key": "glasdraad",
-          "label": "GlasDraad & Delta Fiber",
-          "subtitle": "Glasvezelinfrastructuur buitengebied",
+          "label": "GlasDraad Zeeuws-Vlaanderen",
+          "subtitle": "Glasvezelnetwerk (5 schakels, 0 eigenaar)",
           "record_count": 24,
           "href": "feitenregister.html#glasdraad"
         },
         {
           "org_key": "freedominternet",
           "label": "Freedom Internet",
-          "subtitle": "Internetprovider buitengebied",
+          "subtitle": "Provider (zonder regie over 5 schakels)",
           "record_count": 28,
           "href": "feitenregister.html#freedominternet"
         }

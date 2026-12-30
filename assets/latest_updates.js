@@ -6,7 +6,7 @@ window.LATEST_UPDATES = {
     {
       "date": "30-12-2026",
       "org_key": "glasdraad",
-      "org_label": "GlasDraad & Delta Fiber",
+      "org_label": "GlasDraad Zeeuws-Vlaanderen",
       "direction": "UIT",
       "title": "Eenzijdige sluiting storing circet, nieuwe melding glasdraad en verwijzing naar naamloze onderaannemer",
       "href_from_root": "nl/feitenregister.html#glasdraad",
@@ -24,7 +24,7 @@ window.LATEST_UPDATES = {
     {
       "date": "29-12-2026",
       "org_key": "glasdraad",
-      "org_label": "GlasDraad & Delta Fiber",
+      "org_label": "GlasDraad Zeeuws-Vlaanderen",
       "direction": "UIT",
       "title": "Telefonisch contact aannemer circet en voicemail terugbelverzoek glasvezelaansluiting",
       "href_from_root": "nl/feitenregister.html#glasdraad",
