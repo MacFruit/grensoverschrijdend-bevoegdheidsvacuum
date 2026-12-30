@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "30-12-2026",
   "total_orgs": 79,
-  "total_records": 1219,
+  "total_records": 1220,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -617,7 +617,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "zorgsaam",
           "label": "ZorgSaam",
           "subtitle": "Regionaal ziekenhuis Zeeuws-Vlaanderen",
-          "record_count": 24,
+          "record_count": 25,
           "href": "feitenregister.html#zorgsaam"
         },
         {
