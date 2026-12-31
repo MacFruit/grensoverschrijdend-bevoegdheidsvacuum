@@ -5,21 +5,21 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "31-12-2026",
-      "org_key": "freedominternet",
-      "org_label": "Freedom Internet",
-      "direction": "UIT",
-      "title": "Wachtstand van 1 week door belichter, telefoongesprek circet en bekendmaking vijfde schakel hvm (#92390601)",
-      "href_from_root": "nl/feitenregister.html#freedominternet",
-      "href_from_nl": "feitenregister.html#freedominternet"
-    },
-    {
-      "date": "31-12-2026",
       "org_key": "glasdraad",
       "org_label": "GlasDraad Zeeuws-Vlaanderen",
       "direction": "UIT",
       "title": "Circet kan zelf geen afspraak plannen, noemt glasdraad provider en schuift storing door naar onderaannemer hvm",
       "href_from_root": "nl/feitenregister.html#glasdraad",
       "href_from_nl": "feitenregister.html#glasdraad"
+    },
+    {
+      "date": "31-12-2026",
+      "org_key": "freedominternet",
+      "org_label": "Freedom Internet",
+      "direction": "UIT",
+      "title": "Wachtstand van 1 week door belichter, telefoongesprek circet en bekendmaking vijfde schakel hvm (#92390601)",
+      "href_from_root": "nl/feitenregister.html#freedominternet",
+      "href_from_nl": "feitenregister.html#freedominternet"
     },
     {
       "date": "31-12-2026",
@@ -32,21 +32,21 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "30-12-2026",
-      "org_key": "freedominternet",
-      "org_label": "Freedom Internet",
-      "direction": "IN",
-      "title": "Bevestiging hernieuwde navraag bij belichter en ketenafhankelijkheid zonder e-mailafspraken (#92390601)",
-      "href_from_root": "nl/feitenregister.html#freedominternet",
-      "href_from_nl": "feitenregister.html#freedominternet"
-    },
-    {
-      "date": "30-12-2026",
       "org_key": "glasdraad",
       "org_label": "GlasDraad Zeeuws-Vlaanderen",
       "direction": "UIT",
       "title": "Eenzijdige sluiting storing circet, nieuwe melding glasdraad en verwijzing naar naamloze onderaannemer",
       "href_from_root": "nl/feitenregister.html#glasdraad",
       "href_from_nl": "feitenregister.html#glasdraad"
+    },
+    {
+      "date": "30-12-2026",
+      "org_key": "freedominternet",
+      "org_label": "Freedom Internet",
+      "direction": "IN",
+      "title": "Bevestiging hernieuwde navraag bij belichter en ketenafhankelijkheid zonder e-mailafspraken (#92390601)",
+      "href_from_root": "nl/feitenregister.html#freedominternet",
+      "href_from_nl": "feitenregister.html#freedominternet"
     },
     {
       "date": "30-12-2026",
@@ -68,21 +68,21 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "29-12-2026",
-      "org_key": "freedominternet",
-      "org_label": "Freedom Internet",
-      "direction": "IN",
-      "title": "Melding mislukte belpoging circet en doorgeleiding naar fiber operator (#92390601)",
-      "href_from_root": "nl/feitenregister.html#freedominternet",
-      "href_from_nl": "feitenregister.html#freedominternet"
-    },
-    {
-      "date": "29-12-2026",
       "org_key": "glasdraad",
       "org_label": "GlasDraad Zeeuws-Vlaanderen",
       "direction": "UIT",
       "title": "Telefonisch contact aannemer circet en voicemail terugbelverzoek glasvezelaansluiting",
       "href_from_root": "nl/feitenregister.html#glasdraad",
       "href_from_nl": "feitenregister.html#glasdraad"
+    },
+    {
+      "date": "29-12-2026",
+      "org_key": "freedominternet",
+      "org_label": "Freedom Internet",
+      "direction": "IN",
+      "title": "Melding mislukte belpoging circet en doorgeleiding naar fiber operator (#92390601)",
+      "href_from_root": "nl/feitenregister.html#freedominternet",
+      "href_from_nl": "feitenregister.html#freedominternet"
     },
     {
       "date": "29-12-2026",
