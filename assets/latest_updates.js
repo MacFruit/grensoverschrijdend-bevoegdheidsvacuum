@@ -5,6 +5,15 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "30-12-2026",
+      "org_key": "freedominternet",
+      "org_label": "Freedom Internet",
+      "direction": "IN",
+      "title": "Bevestiging hernieuwde navraag bij belichter en ketenafhankelijkheid zonder e-mailafspraken (#92390601)",
+      "href_from_root": "nl/feitenregister.html#freedominternet",
+      "href_from_nl": "feitenregister.html#freedominternet"
+    },
+    {
+      "date": "30-12-2026",
       "org_key": "zorgsaam",
       "org_label": "ZorgSaam",
       "direction": "IN",
@@ -31,11 +40,11 @@ window.LATEST_UPDATES = {
       "href_from_nl": "feitenregister.html#glasdraad"
     },
     {
-      "date": "30-12-2026",
+      "date": "29-12-2026",
       "org_key": "freedominternet",
       "org_label": "Freedom Internet",
-      "direction": "UIT",
-      "title": "Eenzijdige ticketsluiting circet, schuldomkering belichter en verwijzing naar naamloze onderaannemer...",
+      "direction": "IN",
+      "title": "Melding mislukte belpoging circet en doorgeleiding naar fiber operator (#92390601)",
       "href_from_root": "nl/feitenregister.html#freedominternet",
       "href_from_nl": "feitenregister.html#freedominternet"
     },
@@ -56,15 +65,6 @@ window.LATEST_UPDATES = {
       "title": "Telefonisch contact aannemer circet en voicemail terugbelverzoek glasvezelaansluiting",
       "href_from_root": "nl/feitenregister.html#glasdraad",
       "href_from_nl": "feitenregister.html#glasdraad"
-    },
-    {
-      "date": "29-12-2026",
-      "org_key": "freedominternet",
-      "org_label": "Freedom Internet",
-      "direction": "IN",
-      "title": "Melding mislukte belpoging circet en doorgeleiding naar fiber operator (#92390601)",
-      "href_from_root": "nl/feitenregister.html#freedominternet",
-      "href_from_nl": "feitenregister.html#freedominternet"
     },
     {
       "date": "29-12-2026",

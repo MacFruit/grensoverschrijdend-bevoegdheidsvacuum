@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "31-12-2026",
   "total_orgs": 79,
-  "total_records": 1221,
+  "total_records": 1222,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -514,7 +514,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "freedominternet",
           "label": "Freedom Internet",
           "subtitle": "Provider (zonder regie over 5 schakels)",
-          "record_count": 28,
+          "record_count": 29,
           "href": "feitenregister.html#freedominternet"
         }
       ],
