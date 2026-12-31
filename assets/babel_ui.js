@@ -97,7 +97,7 @@
     revealEyebrow: "Eight Levels Synthesis · Level 8",
     revealTitle: "All 8 levels stacked together: six recurring patterns",
     revealLead: "For seven levels you saw a different world with its own working terms and units. Click below to overlay all eight levels and uncover how the exact same six rules recur everywhere.",
-    dropMaskOpen: "Hide the 8-scale comparison",
+    dropMaskOpen: "Hide the 8-level comparison",
     dropMaskClosed: "Overlay all 8 levels: uncover the 6 universal patterns",
     revealCascadeTitle: "Same mechanism across all 8 levels",
     revealGoTier: "Open Scale",
@@ -183,7 +183,7 @@
     t8WhyNomads: "Why mobile citizens remain",
     t8SerialFail: "Where a one-track lock breaks down",
     t8ParallelOut: "The parallel bridge forward",
-    t8TowerEyebrow: "Full 8-Scale Cross-Section",
+    t8TowerEyebrow: "Full 8-Level Cross-Section",
     t8TowerTitle: "All 8 levels in one cross-section (click any floor to jump, or tap frame to enlarge ⤢)",
     t8TowerAxis: "Moving outward from 0 m to Full 8-Level View ↑",
     hashPrefix: "scale-"
@@ -227,8 +227,13 @@
       .replace(/'/g, "&#39;");
   }
 
+  var ACRONYM_RX = /\b(EESSI|AVG|BKR|UWV|RIZIV|CAK|WMO|PETI|CPLT|DAC\/CRS|BSN|INSZ)\b/g;
+  function protectAcronymsHtml(escapedHtml) {
+    return String(escapedHtml).replace(ACRONYM_RX, '<span class="notranslate" translate="no">$1</span>');
+  }
+
   function escProse(str) {
-    return esc(str).replace(/\[(\d+)\]/g, '<sup class="babel-fn-ref" data-tts-skip="true"><button type="button" class="fn-trigger" data-fn-ref="$1" aria-expanded="false" aria-label="Footnote $1">[$1]</button></sup>');
+    return protectAcronymsHtml(esc(str)).replace(/\[(\d+)\]/g, '<sup class="babel-fn-ref" data-tts-skip="true"><button type="button" class="fn-trigger" data-fn-ref="$1" aria-expanded="false" aria-label="Footnote $1">[$1]</button></sup>');
   }
 
 
@@ -260,7 +265,7 @@
       return (
         '<li>' +
           '<span class="babel-fn-num">[' + esc(fn.ref) + ']</span> ' +
-          '<strong class="babel-fn-code">' + esc(fn.code) + ':</strong> ' +
+          '<strong class="babel-fn-code">' + protectAcronymsHtml(esc(fn.code)) + ':</strong> ' +
           '<span>' + esc(fn.text) + '</span>' +
         '</li>'
       );
@@ -418,8 +423,30 @@
       listenBtn.addEventListener("click", function () {
         var bEl = modal.querySelector("#babelPopupBody");
         var tEl = modal.querySelector("#babelPopupTitle");
-        var txt = ((tEl ? tEl.innerText : "") + ". " + (bEl ? bEl.innerText : "")).trim();
-        if (typeof window.siteSpeakPopup === "function") window.siteSpeakPopup(txt, listenBtn);
+        var titleTxt = (tEl ? (tEl.innerText || tEl.textContent || "") : "").trim();
+        var cleanBody = "";
+        var captionTxt = "";
+        if (bEl) {
+          var capNode = bEl.querySelector(".babel-modal-caption");
+          if (capNode) captionTxt = (capNode.innerText || capNode.textContent || "").trim();
+          var clone = bEl.cloneNode(true);
+          clone.querySelectorAll(".babel-modal-swipe-hint, svg, [data-tts-skip], [aria-hidden='true']").forEach(function (n) {
+            if (n.parentNode) n.parentNode.removeChild(n);
+          });
+          cleanBody = (clone.innerText || clone.textContent || "").replace(/\s+/g, " ").trim();
+        }
+        var svgAria = (modal.dataset && modal.dataset.svgAriaLabel) ? modal.dataset.svgAriaLabel.trim() : "";
+        var speakParts = [];
+        if (titleTxt) speakParts.push(titleTxt);
+        if (cleanBody && cleanBody.length >= 15) {
+          speakParts.push(cleanBody);
+        } else if (captionTxt) {
+          speakParts.push(captionTxt);
+        } else if (svgAria && svgAria !== titleTxt) {
+          speakParts.push(svgAria);
+        }
+        var txt = speakParts.join(". ").trim();
+        if (typeof window.siteSpeakPopup === "function" && txt) window.siteSpeakPopup(txt, listenBtn);
       });
     }
     var closeBtn = modal.querySelector("#babelPopupClose");
@@ -524,6 +551,7 @@
     var bodyEl = modal.querySelector("#babelPopupBody");
 
     if (badgeEl) badgeEl.textContent = DATA.tiers[state.tierIdx].scale_label || "Enlarged Diagram";
+    modal.dataset.svgAriaLabel = (svgEl.getAttribute("aria-label") || "").trim();
     if (titleEl) titleEl.textContent = titleText || svgEl.getAttribute("aria-label") || "Diagram View";
     if (bodyEl) {
       bodyEl.innerHTML = "";
@@ -559,6 +587,7 @@
     var modal = document.getElementById("babelPopupModal");
     if (!modal || modal.hidden) return;
     modal.hidden = true;
+    if (modal.dataset) delete modal.dataset.svgAriaLabel;
     var bodyEl = modal.querySelector("#babelPopupBody");
     if (bodyEl) bodyEl.innerHTML = "";
     if (lastPopupTrigger && document.contains(lastPopupTrigger) && typeof lastPopupTrigger.focus === "function") {
@@ -1002,6 +1031,7 @@
   }
 
 function openDoubleParadoxModal(cardIdx, triggerEl) {
+    if (typeof window.sitePauseGlobalAudio === "function") window.sitePauseGlobalAudio();
     var t4 = DATA.tiers[3];
     var dp = t4 && t4.nest_atlas && t4.nest_atlas.double_paradox;
     var card = dp && dp.cards ? dp.cards[cardIdx] : null;
@@ -1550,7 +1580,7 @@ function renderTier6Stage(tier) {
         '<div class="babel-t8-exit-head">' +
           '<span class="eyebrow">From Theory to Practice</span>' +
           '<h3>From Theory to Practice: what you can do at your level</h3>' +
-          '<p>Move directly from understanding the pattern to the four practical routes below: the policy solution, the European systems map, the empirical field audit, or the neutral mirroring method for citizens.</p>' +
+          '<p>Move directly from understanding the pattern to the four practical routes below: the policy solution, the European systems map, the empirical field audit, or the neutral documentation method for citizens.</p>' +
         '</div>' +
         '<div class="babel-t8-exit-grid">' +
           '<a class="babel-t8-exit-card" href="proposal.html">' +
@@ -1574,7 +1604,7 @@ function renderTier6Stage(tier) {
           '</div>' +
           '<a class="babel-t8-exit-card" href="method.html">' +
             '<span class="babel-t8-exit-tag">4. For Citizens</span>' +
-            '<strong>For citizens: the neutral mirroring method &#8594;</strong>' +
+            '<strong>For citizens: the neutral documentation method &#8594;</strong>' +
             '<p>Four calm steps to log written contradictions, escalate free of charge to independent oversight bodies, and protect household autonomy without burning out in court.</p>' +
           '</a>' +
         '</div>' +

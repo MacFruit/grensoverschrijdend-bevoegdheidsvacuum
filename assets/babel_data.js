@@ -8,7 +8,7 @@ window.BABEL_DATA = {
     "title": "Eight Levels, One Mechanism",
     "subtitle": "Move outward step by step across eight distances to see why the same human pattern keeps returning under different names.",
     "intro": "Living on a national border exposes the both-and paradox across all eight distances below: employees and organisations act reasonably inside their own box without bad intent, yet split handoffs still create standstill across the seams. Zooming out step by step from zero metres to 10,000 kilometres shows the same blueprint across both public desks and private service chains, so the urge for anger or hunting individual culprits falls away on its own.",
-    "zoom_instruction": "Move outward distance by distance (Scale 1 to 8) and uncover on the final scale how all eight collapse into one mechanism.",
+    "zoom_instruction": "Move outward distance by distance (Level 1 to 8) and uncover on the final level how all eight collapse into one mechanism.",
     "scale_badges": {
       "months": "18+ months",
       "interactions": "1,200+ interactions",
@@ -1241,7 +1241,7 @@ window.BABEL_DATA = {
         "enforcement_asymmetry": {
           "title": "One-Sided Enforcement Asymmetry",
           "body": "In an ordinary service relationship, paying customers are protected by reciprocity: when a provider fails to deliver on time, the customer can send a formal notice, suspend payment, or switch providers. Mandatory social insurance removes that exit while keeping enforcement strictly one-sided. Citizens finance these institutions through compulsory contributions and taxes, and a single missed payment date or missing form triggers automated reminders, penalties, or immediate suspension of rights. When the institution itself fails to decide or disburse on time, however, the contributing citizen holds no equivalent enforcement mechanism. Administrative delay carries zero automatic penalty for the agency, while the full financial and medical risk falls unilaterally on the person who funded the system.",
-          "mirror_label": "Symmetric Reminder Logging (Mirroring):",
+          "mirror_label": "Symmetric Reminder Logging:",
           "mirror_body": "Automated systems used by businesses and public agencies generate a first formal reminder in the file immediately after a payment or submission deadline expires. This audit applies the exact same procedural standard in reverse: when a contacted institution lets the stated 7-day response deadline pass without a substantive answer, a first reminder is factually logged in the dossier on day 1 past due, followed by a second reminder upon repeated non-compliance.",
           "time_label": "Unequal Processing Time and Broken Reciprocity:",
           "time_body": "In ordinary market services, reciprocity applies: a customer can inspect a product, return it, or exit when the provider fails to deliver. Mandatory social insurance removes that exit while inverting processing time: a citizen who misses a short deadline loses rights immediately, whereas public agencies can take months or years without legal consequence. The entire operational risk is thus shifted unilaterally onto the person who compulsorily funds the system.",
@@ -2233,7 +2233,7 @@ window.BABEL_DATA = {
           ]
         },
         "grand_synthesis": {
-          "eyebrow": "Eight-Scale Synthesis",
+          "eyebrow": "Eight-Level Synthesis",
           "title": "From Zero Metres to Ten Thousand Kilometres: The Exact Same Mechanism",
           "body": "Whether standing at 0 metres in front of one local desk, 50 metres at a village border, 5 kilometres between provinces, 100 kilometres across overlapping EU zones, 1,000 kilometres between the EU and the United States, or 10,000 kilometres across all 193 UN Member States: capital, supervision, and tax data move freely and automatically, while everyday human life stalls at invisible institutional borders.",
           "action_note": "No single global parliament can rebuild 193 national systems overnight: which is precisely why Europe is the one continent where a voluntary parallel track (EU-Nomad) can already be built concretely alongside 27 intact national homes."
@@ -2316,19 +2316,19 @@ window.BABEL_DATA = {
           "intro": "Grounded in documented cross-border audit findings, each scale can be unlocked with one targeted, legally feasible bridge that leaves existing national homes intact.",
           "steps": [
             {
-              "scale": "Scale 1 · 0 m · Workfloor",
+              "scale": "Level 1 · 0 m · Workfloor",
               "title": "Mandatory Human Fallback on Automated Forms",
               "body": "Require a real, reachable human override on every automated portal form and algorithmic desk decision so no citizen is trapped by a missing dropdown option [6].",
               "short_action": "Guarantee a reachable human override on every automated form and desk decision."
             },
             {
-              "scale": "Scale 2 · 5 m · Split Desks",
+              "scale": "Level 2 · 5 m · Split Desks",
               "title": "One Shared Case Transfer (Warm Handoff)",
               "body": "Desk A may only close a citizen's ticket once Desk B has actually accepted the file and confirmed active follow-up, ending endless desk-to-desk bouncing.",
               "short_action": "Keep Ticket A open until Desk B formally accepts the citizen's file."
             },
             {
-              "scale": "Scale 3 · 50 m · Municipality",
+              "scale": "Level 3 · 50 m · Municipality",
               "title": "Statutory Municipal Hardship & Border Clause",
               "body": "Adopt a binding local hardship and border clause so adapted transport, home-care assistance, and school support never halt abruptly at a municipal boundary.",
               "short_action": "Add a municipal border clause so care and transport never stop at town lines."
@@ -2500,7 +2500,7 @@ window.BABEL_DATA = {
         "number": "01",
         "title": "One-Track Locks Versus Parallel Reality",
         "subtitle": "Same mechanism, different names: systems accept EITHER box A OR box B, but lock up when life is BOTH/AND.",
-        "mechanism": "Whether it is a job code on Scale 1, a work status on Level 5, or two countries on Level 6: forms demand one single box and reject any life that touches two at once.",
+        "mechanism": "Whether it is a job code on Level 1, a work status on Level 5, or two countries on Level 6: forms demand one single box and reject any life that touches two at once.",
         "everyday_trace": "The teacher or nurse balancing screen rules and human care, or the worker combining two roles or two countries.",
         "audit_trace": "18+ months at zero income because a Dutch residence and a Belgian employment record mutually block each other."
       },

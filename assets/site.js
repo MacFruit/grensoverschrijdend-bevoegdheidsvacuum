@@ -816,9 +816,31 @@ if (resetBtn) {
       });
 
       menu.addEventListener("keydown", function (ev) {
+        var items = Array.prototype.slice.call(menu.querySelectorAll("a[role='menuitem'], a"));
+        var idx = items.indexOf(document.activeElement);
         if (ev.key === "Escape") {
           ev.preventDefault();
           setOpen(false, true);
+        } else if (ev.key === "ArrowDown" && items.length) {
+          ev.preventDefault();
+          items[(idx + 1) % items.length].focus();
+        } else if (ev.key === "ArrowUp" && items.length) {
+          ev.preventDefault();
+          items[(idx - 1 + items.length) % items.length].focus();
+        } else if (ev.key === "Home" && items.length) {
+          ev.preventDefault();
+          items[0].focus();
+        } else if (ev.key === "End" && items.length) {
+          ev.preventDefault();
+          items[items.length - 1].focus();
+        }
+      });
+
+      wrap.addEventListener("focusout", function (ev) {
+        if (menu.hidden) return;
+        var next = ev.relatedTarget;
+        if (!next || !wrap.contains(next)) {
+          setOpen(false, false);
         }
       });
 
@@ -2644,8 +2666,7 @@ if (resetBtn) {
       if (lb) return lb;
       lb = document.createElement("div");
       lb.id = "siteImgLightbox";
-      lb.className = "site-img-lightbox notranslate";
-      lb.setAttribute("translate", "no");
+      lb.className = "site-img-lightbox";
       lb.setAttribute("role", "dialog");
       lb.setAttribute("aria-modal", "true");
       lb.setAttribute("aria-label", "Enlarged image preview");
@@ -2653,7 +2674,8 @@ if (resetBtn) {
 
       var closeBtn = document.createElement("button");
       closeBtn.type = "button";
-      closeBtn.className = "site-img-lightbox-close";
+      closeBtn.className = "site-img-lightbox-close notranslate";
+      closeBtn.setAttribute("translate", "no");
       closeBtn.setAttribute("aria-label", "Close image preview");
       closeBtn.textContent = "✕";
       closeBtn.addEventListener("click", closeLightbox);
@@ -2684,6 +2706,7 @@ if (resetBtn) {
     }
 
     function openLightbox(img) {
+      if (typeof window.sitePauseGlobalAudio === "function") window.sitePauseGlobalAudio();
       ensureLightbox();
       lastFocus = img;
       prevOverflow = document.body.style.overflow || "";
@@ -2747,6 +2770,7 @@ if (resetBtn) {
   }
 
   function openSearchModal(initialQuery) {
+    if (typeof window.sitePauseGlobalAudio === "function") window.sitePauseGlobalAudio();
     const modal = document.getElementById("globalSearchModal");
     const input = document.getElementById("globalSearchInput");
     if (!modal || !input) return;
@@ -2779,7 +2803,7 @@ if (resetBtn) {
     if (hits.length === 0) {
       box.innerHTML = isEnDoc
         ? '<p class="muted">No direct overview hits. <a href="' + prefix + 'nl/feitenregister.html?q=' + encodeURIComponent(q) + '&mode=all">Search all 1,200+ Dutch source records →</a></p>'
-        : '<p class="muted">Geen directe treffers in het dossieroverzicht. <a href="' + prefix + 'nl/feitenregister.html?q=' + encodeURIComponent(q) + '&mode=all">Zoek door alle 1,200+ chronologische stukken →</a></p>';
+        : '<p class="muted">Geen directe treffers in het dossieroverzicht. <a href="' + prefix + 'nl/feitenregister.html?q=' + encodeURIComponent(q) + '&mode=all">Zoek door alle 1.200+ chronologische stukken →</a></p>';
       return;
     }
     box.innerHTML = hits.map(function (h) {
@@ -3299,6 +3323,7 @@ if (resetBtn) {
     }
 
     function openMediaModal(media, titleText, caller) {
+      if (typeof window.sitePauseGlobalAudio === "function") window.sitePauseGlobalAudio();
       triggerEl = caller || document.activeElement;
       const m = ensureMediaModal();
       const titleEl = m.querySelector("#siteMediaTitle");
@@ -3816,7 +3841,7 @@ if (resetBtn) {
         '  <div class="va-lightbox-head">' +
         '    <h3 class="va-lightbox-title" id="vaLightboxTitle"></h3>' +
         '    <div class="va-lightbox-controls">' +
-        '      <button type="button" class="pill-btn va-lb-out" aria-label="Zoom uit">&minus;</button>' +
+        '      <button type="button" class="pill-btn va-lb-out" aria-label="' + (isNl ? "Zoom uit" : "Zoom out") + '">&minus;</button>' +
         '      <button type="button" class="pill-btn va-lb-reset">100%</button>' +
         '      <button type="button" class="pill-btn va-lb-in" aria-label="Zoom in">+</button>' +
         '      <span class="va-lightbox-pct" id="vaLightboxPct">100%</span>' +
@@ -3874,6 +3899,7 @@ if (resetBtn) {
     }
 
     function openLightbox(svg, titleTxt, triggerEl) {
+      if (typeof window.sitePauseGlobalAudio === "function") window.sitePauseGlobalAudio();
       lastTrigger = triggerEl || document.activeElement;
       titleEl.textContent = titleTxt || (isNl ? "Schemaweergave" : "Diagram View");
       stage.innerHTML = "";
