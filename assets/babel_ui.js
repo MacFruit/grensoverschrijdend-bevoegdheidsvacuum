@@ -1566,7 +1566,7 @@ function renderTier6Stage(tier) {
           '<div class="babel-t8-exit-card babel-t8-exit-dual">' +
             '<span class="babel-t8-exit-tag">3. Field Audit &amp; Levers</span>' +
             '<strong>Empirical Dossier &amp; 2-Page Practical Guide</strong>' +
-            '<p>Inspect the full 18+ months fieldwork dossier (65+ authorities, 1,000+ records) or download the direct 2-page Practical Guide for advisers.</p>' +
+            '<p>Inspect the full 18+ months fieldwork dossier (75+ authorities, 1,200+ records) or download the direct 2-page Practical Guide for advisers.</p>' +
             '<div class="babel-t8-dual-links">' +
               '<a class="secondary-cta" href="../nl/overzicht.html" hreflang="nl">Open NL Field Audit &#8594;</a>' +
               '<a class="primary-cta" style="margin-top:0;" href="downloads.html#sec-practice-maps">2-Page Practical Guide (NL/EN/DE) &#8594;</a>' +

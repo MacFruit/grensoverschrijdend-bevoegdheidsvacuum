@@ -10819,3 +10819,10 @@ html[data-theme="hc"] {
   }
 }
 /* === END COMPASS & MOBILE FLOATING-BUTTON CLEARANCE === */
+
+/* P1-FIX: prevent .btt-dock overlapping .site-audio-bar on <= 640px */
+@media (max-width: 640px) {
+  html.audio-bar-open .btt-dock {
+    bottom: 4.8rem !important;
+  }
+}
