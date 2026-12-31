@@ -1435,6 +1435,10 @@ if (resetBtn) {
     }
 
     function pickVoice(langInfo) {
+      // Op Android / Chrome Mobile: forceer geen lokale/robotachtige stem via utt.voice,
+      // zodat Chrome automatisch de natuurlijke systeem-/Google-stem voor utt.lang gebruikt.
+      var ua = (typeof navigator !== "undefined" && navigator.userAgent) ? navigator.userAgent : "";
+      if (/Android/i.test(ua)) return null;
       var voices = synth.getVoices ? synth.getVoices() : [];
       if (!voices || !voices.length) return null;
       var base = langInfo.base;
