@@ -10826,3 +10826,166 @@ html[data-theme="hc"] {
     bottom: 4.8rem !important;
   }
 }
+
+/* === CITIZEN FIRST AID ROUTE (START) === */
+.help-frontdoor-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin: 0.9rem 0 1rem 0;
+  padding: 0.9rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid var(--au-accent);
+  border-left: 5px solid var(--au-accent);
+  background: var(--au-accent-bg);
+}
+.help-frontdoor-copy {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.help-frontdoor-copy strong {
+  display: block;
+  font-size: 1.02rem;
+  color: var(--au-text);
+  margin-bottom: 0.15rem;
+}
+.help-frontdoor-copy span {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--au-text-muted);
+}
+.help-frontdoor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+.help-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.8rem;
+}
+.help-rule-card {
+  border: 1px solid var(--au-border);
+  border-top: 3px solid var(--au-accent);
+  border-radius: 8px;
+  padding: 0.85rem 0.95rem;
+  background: var(--au-surface-alt);
+}
+.help-rule-num {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--au-accent-strong);
+  margin-bottom: 0.25rem;
+}
+.help-rule-card h3 {
+  margin: 0 0 0.3rem 0;
+  font-size: 1rem;
+}
+.help-rule-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.help-templates-stack {
+  display: grid;
+  gap: 0.95rem;
+  margin-top: 0.8rem;
+}
+.help-template-card {
+  border: 1px solid var(--au-border);
+  border-left: 4px solid var(--au-accent);
+  border-radius: 8px;
+  padding: 0.95rem 1rem;
+  background: var(--au-surface-alt);
+}
+.help-template-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.9rem;
+  margin-bottom: 0.5rem;
+}
+.help-template-head h3 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+.copy-template-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.8rem;
+  border-radius: 7px;
+  border: 1px solid var(--au-accent);
+  background: var(--au-surface);
+  color: var(--au-text);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 36px;
+}
+.copy-template-btn:hover,
+.copy-template-btn:focus-visible {
+  background: var(--au-accent-bg);
+  outline: 2px solid var(--au-accent);
+  outline-offset: 2px;
+}
+.copy-template-btn.is-copied {
+  background: var(--au-accent);
+  color: var(--au-btn-text);
+}
+.help-template-text {
+  margin: 0;
+  padding: 0.75rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid var(--au-border);
+  background: var(--au-surface);
+  color: var(--au-text);
+  font-family: inherit;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.help-desks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.8rem;
+}
+.help-desk-col {
+  border: 1px solid var(--au-border);
+  border-radius: 8px;
+  padding: 0.85rem 0.95rem;
+  background: var(--au-surface-alt);
+}
+.help-desk-col h3 {
+  margin: 0 0 0.45rem 0;
+  font-size: 1rem;
+  border-bottom: 1px solid var(--au-border);
+  padding-bottom: 0.3rem;
+}
+.help-desk-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+  line-height: 1.48;
+}
+.help-desk-list li {
+  margin-bottom: 0.45rem;
+}
+@media (max-width: 640px) {
+  .help-frontdoor-banner { padding: 0.8rem 0.85rem; }
+  .help-frontdoor-actions { width: 100%; }
+  .help-frontdoor-actions a { width: 100%; justify-content: center; text-align: center; }
+  .copy-template-btn { width: 100%; justify-content: center; min-height: 44px; }
+}
+/* === CITIZEN FIRST AID ROUTE (END) === */

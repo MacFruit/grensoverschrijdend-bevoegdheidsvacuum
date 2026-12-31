@@ -2748,6 +2748,53 @@ if (resetBtn) {
   }
   /* === END V23 UNIVERSAL IMAGE ZOOM LIGHTBOX === */
 
+  
+  /* === CITIZEN FIRST AID: 1-CLICK COPY TEMPLATE BUTTONS === */
+  function setupCopyTemplateButtons() {
+    document.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest(".copy-template-btn") : null;
+      if (!btn) return;
+      var targetId = btn.getAttribute("data-copy-target");
+      var src = targetId ? document.getElementById(targetId) : null;
+      if (!src) return;
+      var text = (src.innerText || src.textContent || "").trim();
+      if (!text) return;
+      var origLabel = btn.dataset.origLabel || btn.textContent.trim();
+      btn.dataset.origLabel = origLabel;
+      var doneLabel = btn.getAttribute("data-copied-label") || "Copied";
+
+      function showDone() {
+        btn.classList.add("is-copied");
+        btn.textContent = doneLabel;
+        window.setTimeout(function () {
+          btn.classList.remove("is-copied");
+          btn.textContent = origLabel;
+        }, 2000);
+      }
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).then(showDone).catch(function () {
+          fallbackCopy(text, showDone);
+        });
+      } else {
+        fallbackCopy(text, showDone);
+      }
+    });
+
+    function fallbackCopy(text, cb) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      if (cb) cb();
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     setupSiteImgLightbox();
     setupSiteAudioReader();
@@ -2758,6 +2805,7 @@ if (resetBtn) {
     setupSettingsAndAudio();
     setupMobileMenu();
     setupNavDropdowns();
+    setupCopyTemplateButtons();
     setupBackToTop();
     applyLanguageNodes();
     applyProfileFilter();
