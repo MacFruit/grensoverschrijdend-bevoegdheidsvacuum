@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "31-12-2026",
   "total_orgs": 79,
-  "total_records": 1222,
+  "total_records": 1225,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -500,21 +500,21 @@ window.ORGANIGRAM_DATA = {
           "org_key": "evides",
           "label": "Evides Waterbedrijf",
           "subtitle": "Drinkwatervoorziening Zeeland",
-          "record_count": 18,
+          "record_count": 19,
           "href": "feitenregister.html#evides"
         },
         {
           "org_key": "glasdraad",
           "label": "GlasDraad Zeeuws-Vlaanderen",
           "subtitle": "Glasvezelnetwerk (5 schakels, 0 eigenaar)",
-          "record_count": 24,
+          "record_count": 25,
           "href": "feitenregister.html#glasdraad"
         },
         {
           "org_key": "freedominternet",
           "label": "Freedom Internet",
           "subtitle": "Provider (zonder regie over 5 schakels)",
-          "record_count": 29,
+          "record_count": 30,
           "href": "feitenregister.html#freedominternet"
         }
       ],
