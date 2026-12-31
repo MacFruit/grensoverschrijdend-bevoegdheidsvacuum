@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "31-12-2026",
   "total_orgs": 79,
-  "total_records": 1220,
+  "total_records": 1221,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -259,7 +259,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "autoriteitpersoonsgegevens",
           "label": "Autoriteit Persoonsgegevens",
           "subtitle": "Nederlandse AVG-toezichthouder",
-          "record_count": 11,
+          "record_count": 12,
           "href": "feitenregister.html#autoriteitpersoonsgegevens"
         },
         {
