@@ -1,0 +1,27 @@
+# grensarbeid.org
+
+> Independent cross-border systems audit between the Netherlands and Belgium (18+ months of fieldwork, 75+ authorities, 1,200+ chronological dossier records). Neutral, factual, GDPR-compliant documentation of structural bottlenecks affecting cross-border workers and citizens in the EU.
+
+## Start & Citizen First Aid
+- [Eerste Hulp voor Grensburgers (NL)](https://grensarbeid.org/nl/hulp.html): 4 practical rules, 3 copy-ready neutral letters, and official free helpdesks (NL/BE/EU).
+- [The Citizen Method (EN)](https://grensarbeid.org/eu/method.html#first-aid): Step-by-step field guide and practical checklists.
+
+## Core Audit & Interactive Pages
+- [Overview / Start (EN)](https://grensarbeid.org/)
+- [NL-BE Praktijkdossier Overzicht (NL)](https://grensarbeid.org/nl/overzicht.html)
+- [Eight Levels, One Mechanism (EN)](https://grensarbeid.org/eu/patterns.html)
+- [Rechten & Blokkades (NL)](https://grensarbeid.org/nl/rechten-en-blokkades.html)
+- [Feitenregister 1.200+ stukken (NL)](https://grensarbeid.org/nl/feitenregister.html)
+- [Organisaties 75+ instanties (NL)](https://grensarbeid.org/nl/organisaties.html)
+- [Organigram (NL)](https://grensarbeid.org/nl/organigram.html)
+- [De Cyclus van de Grensarbeider (NL)](https://grensarbeid.org/nl/cyclus.html)
+- [EU-Nomad 2030 Policy Proposal (EN)](https://grensarbeid.org/eu/proposal.html)
+- [EU-27 Hotspots Map (EN)](https://grensarbeid.org/eu/countries.html)
+- [PDF Briefs & Practice Maps (NL/EN/DE)](https://grensarbeid.org/eu/downloads.html)
+- [RSS Feed](https://grensarbeid.org/feed.xml)
+
+## Open-Science Archives (4 Permanent Repositories)
+- Zenodo (DOI): https://doi.org/10.5281/zenodo.24223013
+- Internet Archive: https://archive.org/details/systeemaudit_be_nl
+- OSF.io: https://osf.io/cd9yb/
+- EUDAT B2SHARE: https://b2share.eudat.eu/records/tc0p6-3xa82

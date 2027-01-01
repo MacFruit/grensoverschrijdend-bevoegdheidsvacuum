@@ -5,21 +5,21 @@ window.LATEST_UPDATES = {
   "items": [
     {
       "date": "01-01-2027",
-      "org_key": "ingnederland",
-      "org_label": "ING Nederland",
-      "direction": "UIT",
-      "title": "Opvolging automatische achterstandsmelding ING-app en betaalpauze tot 01-02-2027 (creq:chv944mbq)",
-      "href_from_root": "nl/feitenregister.html#ingnederland",
-      "href_from_nl": "feitenregister.html#ingnederland"
-    },
-    {
-      "date": "01-01-2027",
       "org_key": "cmchristelijkemutualiteit",
       "org_label": "CM Mutualiteit",
       "direction": "UIT",
       "title": "Herinnering controle adviserende arts en beoordeling op stukken (dossier 139770)",
       "href_from_root": "nl/feitenregister.html#cmchristelijkemutualiteit",
       "href_from_nl": "feitenregister.html#cmchristelijkemutualiteit"
+    },
+    {
+      "date": "01-01-2027",
+      "org_key": "ingnederland",
+      "org_label": "ING Nederland",
+      "direction": "UIT",
+      "title": "Opvolging automatische achterstandsmelding ING-app en betaalpauze tot 01-02-2027 (creq:chv944mbq)",
+      "href_from_root": "nl/feitenregister.html#ingnederland",
+      "href_from_nl": "feitenregister.html#ingnederland"
     },
     {
       "date": "01-01-2027",
@@ -59,6 +59,15 @@ window.LATEST_UPDATES = {
     },
     {
       "date": "30-12-2026",
+      "org_key": "uwv",
+      "org_label": "UWV",
+      "direction": "IN",
+      "title": "Fysieke uitnodiging spreekuur verzekeringsarts breda (04-01-2027, formulier smfwi01-01)",
+      "href_from_root": "nl/feitenregister.html#uwv",
+      "href_from_nl": "feitenregister.html#uwv"
+    },
+    {
+      "date": "30-12-2026",
       "org_key": "freedominternet",
       "org_label": "Freedom Internet",
       "direction": "IN",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Intake huisbezoek ergotherapie aan huis en vervolgafspraak",
       "href_from_root": "nl/feitenregister.html#zorgsaam",
       "href_from_nl": "feitenregister.html#zorgsaam"
-    },
-    {
-      "date": "30-12-2026",
-      "org_key": "uwv",
-      "org_label": "UWV",
-      "direction": "IN",
-      "title": "Fysieke uitnodiging spreekuur verzekeringsarts breda (04-01-2027, formulier smfwi01-01)",
-      "href_from_root": "nl/feitenregister.html#uwv",
-      "href_from_nl": "feitenregister.html#uwv"
     }
   ]
 };
