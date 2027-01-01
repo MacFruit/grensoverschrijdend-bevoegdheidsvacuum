@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "01-01-2027",
   "total_orgs": 79,
-  "total_records": 1226,
+  "total_records": 1229,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -400,7 +400,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "cmchristelijkemutualiteit",
           "label": "CM Mutualiteit",
           "subtitle": "Ziekenfonds & verdragsaansluiting (BE)",
-          "record_count": 76,
+          "record_count": 77,
           "href": "feitenregister.html#cmchristelijkemutualiteit"
         },
         {
@@ -472,7 +472,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "ingnederland",
           "label": "ING Nederland",
           "subtitle": "Huisbank, krediet & BKR-registratie",
-          "record_count": 52,
+          "record_count": 53,
           "href": "feitenregister.html#ingnederland"
         },
         {
@@ -500,7 +500,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "evides",
           "label": "Evides Waterbedrijf",
           "subtitle": "Drinkwatervoorziening Zeeland",
-          "record_count": 19,
+          "record_count": 20,
           "href": "feitenregister.html#evides"
         },
         {
