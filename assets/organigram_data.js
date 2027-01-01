@@ -1,7 +1,7 @@
 window.ORGANIGRAM_DATA = {
   "generated_nl": "01-01-2027",
   "total_orgs": 79,
-  "total_records": 1225,
+  "total_records": 1226,
   "top": [
     {
       "org_key": "verenigdenaties",
@@ -472,7 +472,7 @@ window.ORGANIGRAM_DATA = {
           "org_key": "ingnederland",
           "label": "ING Nederland",
           "subtitle": "Huisbank, krediet & BKR-registratie",
-          "record_count": 51,
+          "record_count": 52,
           "href": "feitenregister.html#ingnederland"
         },
         {

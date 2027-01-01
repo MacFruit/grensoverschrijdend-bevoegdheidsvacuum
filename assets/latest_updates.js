@@ -1,8 +1,17 @@
 window.LATEST_UPDATES = {
-  "updated_iso": "2026-12-31",
-  "updated_nl": "31-12-2026",
-  "updated_en": "2026-12-31",
+  "updated_iso": "2027-01-01",
+  "updated_nl": "01-01-2027",
+  "updated_en": "2027-01-01",
   "items": [
+    {
+      "date": "01-01-2027",
+      "org_key": "ingnederland",
+      "org_label": "ING Nederland",
+      "direction": "IN",
+      "title": "Geautomatiseerde achterstandsmelding in ING-app (eur 280,55) ondanks betaalpauze tot 01-02-2027 en...",
+      "href_from_root": "nl/feitenregister.html#ingnederland",
+      "href_from_nl": "feitenregister.html#ingnederland"
+    },
     {
       "date": "31-12-2026",
       "org_key": "freedominternet",
@@ -83,15 +92,6 @@ window.LATEST_UPDATES = {
       "title": "Telefonisch contact aannemer circet en voicemail terugbelverzoek glasvezelaansluiting",
       "href_from_root": "nl/feitenregister.html#glasdraad",
       "href_from_nl": "feitenregister.html#glasdraad"
-    },
-    {
-      "date": "29-12-2026",
-      "org_key": "evides",
-      "org_label": "Evides Waterbedrijf",
-      "direction": "IN",
-      "title": "Tweede automatische melding mislukte incasso f332 en directe betaalsommatie (klantnr. 2011151954, eur 32,00)",
-      "href_from_root": "nl/feitenregister.html#evides",
-      "href_from_nl": "feitenregister.html#evides"
     }
   ]
 };
