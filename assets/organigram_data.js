@@ -1,5 +1,5 @@
 window.ORGANIGRAM_DATA = {
-  "generated_nl": "31-12-2026",
+  "generated_nl": "01-01-2027",
   "total_orgs": 79,
   "total_records": 1225,
   "top": [
